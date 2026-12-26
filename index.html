@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bharat Pracharak</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f0f2f5; color: #1c1e21; padding-bottom: 70px; }
+
+    /* ऊपर की हेडर पट्टी */
+    header {
+      background: linear-gradient(90deg, #ff6b00, #ff8c00);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-logo {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #fff; color: #ff6b00;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
+    .btn-login {
+      background: #fff; color: #ff6b00; border: none;
+      border-radius: 20px; padding: 7px 14px; font-weight: 700; cursor: pointer;
+    }
+
+    /* कैटेगरी टैब्स (YouTube / Instagram स्टाइल) */
+    .tabs {
+      display: flex;
+      background: #fff;
+      border-bottom: 1px solid #e4e6eb;
+      position: sticky;
+      top: 58px;
+      z-index: 90;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 12px 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #65676b;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      color: #ff6b00;
+      border-bottom-color: #ff6b00;
+    }
+
+    main { max-width: 540px; margin: 12px auto; padding: 0 10px; }
+
+    /* कार्ड बॉक्स */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* पोस्ट बनाने वाला बॉक्स */
+    .composer-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    select, input[type="text"], input[type="url"], textarea {
+      width: 100%;
+      border: 1px solid #ccd0d5;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    .btn-primary {
+      background: #ff6b00; color: #fff; border: none;
+      border-radius: 8px; padding: 10px 14px; font-weight: 700;
+      width: 100%; cursor: pointer; font-size: 0.98rem; margin-top: 8px;
+    }
+    .safety-note {
+      font-size: 0.78rem; color: #c5221f; background: #fce8e6;
+      padding: 6px 8px; border-radius: 6px; margin-top: 6px;
+    }
+
+    /* पोस्ट कार्ड (Instagram/YouTube स्टाइल) */
+    .post-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .user-info { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      object-fit: cover; background: #e4e6eb;
+    }
+    .author { font-weight: 700; font-size: 0.96rem; display: flex; align-items: center; gap: 6px; }
+    .badge {
+      font-size: 0.7rem; padding: 2px 6px; border-radius: 10px;
+      background: #fff3e0; color: #e65100; font-weight: 700;
+    }
+    .meta { font-size: 0.78rem; color: #65676b; }
+
+    /* फॉलो बटन */
+    .btn-follow {
+      background: #ff6b00; color: #fff; border: none;
+      border-radius: 18px; padding: 6px 14px; font-size: 0.82rem;
+      font-weight: 700; cursor: pointer;
+    }
+    .btn-follow.following {
+      background: #e4e6eb; color: #1c1e21;
+    }
+
+    .post-text { font-size: 0.96rem; line-height: 1.45; white-space: pre-wrap; margin-bottom: 10px; }
+    .media-box img, .media-box video, .media-box iframe {
+      width: 100%; border-radius: 10px; margin-bottom: 10px; background: #000;
+    }
+    .media-box iframe { height: 220px; border: none; }
+    .media-box.short-video iframe, .media-box.short-video video { height: 380px; }
+
+    /* लाइक और रिपोर्ट बटन पट्टी */
+    .actions-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid #f0f2f5; padding-top: 8px;
+    }
+    .action-btn {
+      background: none; border: none; color: #65676b;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px;
+    }
+    .action-btn:hover { background: #f0f2f5; }
+    .action-btn.liked { color: #e0245e; }
+    .action-btn.report { font-size: 0.8rem; color: #888; }
+
+    /* लाइव चैट बॉक्स */
+    #liveSection { display: none; }
+    .chat-box {
+      max-height: 300px; overflow-y: auto;
+      border: 1px solid #e4e6eb; border-radius: 8px;
+      padding: 10px; margin-bottom: 10px; background: #fafafa;
+    }
+    .chat-msg { margin-bottom: 8px; font-size: 0.9rem; }
+    .chat-msg strong { color: #ff6b00; }
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input-row button { width: auto; margin-top: 0; padding: 0 18px; }
+
+    /* स्टेटस व प्रोफ़ाइल कार्ड */
+    .stats-bar {
+      display: flex; justify-content: space-around; text-align: center;
+      background: #fff; padding: 10px; border-radius: 12px; margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .stat-num { font-size: 1.1rem; font-weight: 800; color: #ff6b00; }
+    .stat-label { font-size: 0.78rem; color: #65676b; }
+
+    .notice { text-align: center; color: #65676b; font-size: 0.9rem; padding: 10px; }
+    #composer { display: none; }
+    #myStats { display: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">BP</div>
+      <h1>Bharat Pracharak</h1>
+    </div>
+    <div id="authArea">
+      <button class="btn-login" id="loginBtn">Google से लॉगिन</button>
+    </div>
+  </header>
+
+  <!-- कैटेगरी टैब्स -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="all">होम</button>
+    <button class="tab-btn" data-tab="short">शॉर्ट वीडियो</button>
+    <button class="tab-btn" data-tab="long">लॉन्ग वीडियो</button>
+    <button class="tab-btn" data-tab="live">🔴 लाइव चैट</button>
+  </nav>
+
+  <main>
+    <p class="notice" id="loginNotice">लाइक, फॉलो, वीडियो पोस्ट और लाइव चैट के लिए ऊपर Google से लॉगिन करें।</p>
+
+    <!-- लॉगिन यूज़र के फॉलोअर्स/पोस्ट की गिनती -->
+    <div class="stats-bar" id="myStats">
+      <div>
+        <div class="stat-num" id="myFollowersCount">0</div>
+        <div class="stat-label">आपके फॉलोअर्स</div>
+      </div>
+      <div>
+        <div class="stat-num" id="myNameDisplay">—</div>
+        <div class="stat-label">प्रोफ़ाइल</div>
+      </div>
+    </div>
+
+    <!-- पोस्ट बनाने का फॉर्म -->
+    <div class="card" id="composer">
+      <div class="composer-row">
+        <select id="postCategory">
+          <option value="short">📱 शॉर्ट वीडियो (Short Video)</option>
+          <option value="long">🎬 लॉन्ग वीडियो (Long Video)</option>
+          <option value="photo">🖼️ फोटो / विचार (Photo / Post)</option>
+        </select>
+      </div>
+      <textarea id="postText" maxlength="1000" placeholder="वीडियो का टाइटल या अपने विचार यहाँ लिखें..."></textarea>
+      <input type="url" id="mediaUrl" style="margin-top:8px;" placeholder="फोटो या वीडियो लिंक (YouTube/MP4/Image URL) — ऑप्शनल" />
+      <p class="safety-note">सुरक्षा नियम: अश्लील, गाली-गलौज या गलत कंटेंट अपने आप रोक दिया जाएगा।</p>
+      <button class="btn-primary" id="submitPostBtn">पोस्ट अपलोड करें</button>
+    </div>
+
+    <!-- फीड (शॉर्ट, लॉन्ग, फोटो) -->
+    <div id="feed"></div>
+
+    <!-- लाइव चैट सेक्शन -->
+    <div class="card" id="liveSection">
+      <h3 style="margin-bottom:8px; color:#d93025;">🔴 Bharat Pracharak लाइव चैट</h3>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" maxlength="300" placeholder="लाइव चैट में संदेश लिखें..." />
+        <button class="btn-primary" id="sendChatBtn">भेजें</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, doc, getDoc, setDoc, deleteDoc,
+      updateDoc, increment, query, orderBy, onSnapshot, serverTimestamp, arrayUnion, arrayRemove
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBN-fH1PITODEvyiClhNXKC9Vd2AT6bSBI",
+      authDomain: "bharat-pracharak.firebaseapp.com",
+      projectId: "bharat-pracharak",
+      storageBucket: "bharat-pracharak.firebasestorage.app",
+      messagingSenderId: "522942182395",
+      appId: "1:522942182395:web:9cb3598dd311f26724515e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    // अश्लील/गलत शब्दों का ऑटोमैटिक फ़िल्टर
+    const blockedWords = [
+      "porn", "xxx", "nude", "naked", "sex", "nsfw", "18+",
+      "nanga", "nangi", "ashleel", "नंगा", "नंगी", "अश्लील", "गंदी"
+    ];
+    const hasBlockedContent = (text) => blockedWords.some(w => (text || "").toLowerCase().includes(w));
+
+    let currentTab = "all";
+    let allPosts = [];
+    let profilesMap = {};
+
+    const authArea = document.getElementById("authArea");
+    const composer = document.getElementById("composer");
+    const loginNotice = document.getElementById("loginNotice");
+    const myStats = document.getElementById("myStats");
+    const feed = document.getElementById("feed");
+    const liveSection = document.getElementById("liveSection");
+
+    // टैब बदलना
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        if (currentTab === "live") {
+          feed.style.display = "none";
+          liveSection.style.display = "block";
+        } else {
+          feed.style.display = "block";
+          liveSection.style.display = "none";
+          renderFeed();
+        }
+      };
+    });
+
+    // लॉगिन स्टेटस और यूज़र प्रोफ़ाइल बनाना
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        authArea.innerHTML = `<button class="btn-login" id="logoutBtn">लॉगआउट</button>`;
+        document.getElementById("logoutBtn").onclick = () => signOut(auth);
+        composer.style.display = "block";
+        loginNotice.style.display = "none";
+        myStats.style.display = "flex";
+        document.getElementById("myNameDisplay").textContent = (user.displayName || "यूज़र").split(" ")[0];
+
+        const userRef = doc(db, "profiles", user.uid);
+        const snap = await getDoc(userRef);
+        if (!snap.exists()) {
+          await setDoc(userRef, {
+            name: user.displayName || "यूज़र",
+            photo: user.photoURL || "",
+            followers: []
+          });
+        }
+      } else {
+        authArea.innerHTML = `<button class="btn-login" id="loginBtn">Google से लॉगिन</button>`;
+        document.getElementById("loginBtn").onclick = () => signInWithPopup(auth, provider);
+        composer.style.display = "none";
+        loginNotice.style.display = "block";
+        myStats.style.display = "none";
+      }
+      renderFeed();
+    });
+
+    // सभी प्रोफ़ाइल (फॉलोअर्स गिनती के लिए) लाइव सुनना
+    onSnapshot(collection(db, "profiles"), (snap) => {
+      profilesMap = {};
+      snap.forEach(d => { profilesMap[d.id] = d.data(); });
+      if (auth.currentUser && profilesMap[auth.currentUser.uid]) {
+        const myF = profilesMap[auth.currentUser.uid].followers || [];
+        document.getElementById("myFollowersCount").textContent = myF.length;
+      }
+      renderFeed();
+    });
+
+    // YouTube या सामान्य वीडियो/फोटो दिखाने का फ़ंक्शन
+    function buildMediaHTML(url, category) {
+      if (!url) return "";
+      const clean = url.trim();
+      const ytMatch = clean.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        return `<div class="media-box ${category === 'short' ? 'short-video' : ''}">
+          <iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe>
+        </div>`;
+      }
+      if (/\.(mp4|webm|ogg)$/i.test(clean)) {
+        return `<div class="media-box ${category === 'short' ? 'short-video' : ''}">
+          <video src="${clean}" controls playsinline></video>
+        </div>`;
+      }
+      return `<div class="media-box"><img src="${clean}" alt="post media" onerror="this.style.display='none'"/></div>`;
+    }
+
+    // नई पोस्ट अपलोड करना
+    document.getElementById("submitPostBtn").onclick = async () => {
+      const user = auth.currentUser;
+      if (!user) return alert("पहले Google से लॉगिन करें।");
+      const text = document.getElementById("postText").value.trim();
+      const mediaUrl = document.getElementById("mediaUrl").value.trim();
+      const category = document.getElementById("postCategory").value;
+      if (!text && !mediaUrl) return alert("कृपया कुछ लिखें या वीडियो/फोटो लिंक डालें।");
+      if (hasBlockedContent(text)) {
+        return alert("सुरक्षा नियम: आपकी पोस्ट में अनुचित या अश्लील शब्द हैं, इसे पोस्ट नहीं किया जा सकता।");
+      }
+
+      const btn = document.getElementById("submitPostBtn");
+      btn.disabled = true;
+      btn.textContent = "अपलोड हो रहा है...";
+      try {
+        await addDoc(collection(db, "posts"), {
+          text,
+          mediaUrl,
+          category,
+          authorName: user.displayName || "यूज़र",
+          authorPhoto: user.photoURL || "",
+          uid: user.uid,
+          likes: [],
+          reports: 0,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("postText").value = "";
+        document.getElementById("mediaUrl").value = "";
+      } catch (err) {
+        alert("पोस्ट करने में दिक्कत आई: " + err.message);
+      }
+      btn.disabled = false;
+      btn.textContent = "पोस्ट अपलोड करें";
+    };
+
+    // पोस्ट लाइव सुनना
+    onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => {
+      allPosts = [];
+      snap.forEach(d => allPosts.push({ id: d.id, ...d.data() }));
+      renderFeed();
+    });
+
+    // फीड स्क्रीन पर दिखाना
+    function renderFeed() {
+      if (currentTab === "live") return;
+      feed.innerHTML = "";
+      const filtered = currentTab === "all"
+        ? allPosts
+        : allPosts.filter(p => p.category === currentTab);
+
+      if (filtered.length === 0) {
+        feed.innerHTML = `<div class="card notice">इस कैटेगरी में अभी कोई पोस्ट नहीं है। पहली पोस्ट आप डालें!</div>`;
+        return;
+      }
+
+      const me = auth.currentUser;
+      filtered.forEach(p => {
+        const likes = Array.isArray(p.likes) ? p.likes : [];
+        const isLiked = me && likes.includes(me.uid);
+        const authorProf = profilesMap[p.uid] || {};
+        const followers = Array.isArray(authorProf.followers) ? authorProf.followers : [];
+        const isFollowing = me && followers.includes(me.uid);
+        const catLabel = p.category === "short" ? "शॉर्ट" : (p.category === "long" ? "लॉन्ग वीडियो" : "पोस्ट");
+        const timeStr = p.createdAt ? p.createdAt.toDate().toLocaleString("hi-IN") : "अभी-अभी";
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="post-header">
+            <div class="user-info">
+              <img class="avatar" src="${p.authorPhoto || 'https://via.placeholder.com/40'}" alt="" />
+              <div>
+                <div class="author">
+                  <span class="name-txt"></span>
+                  <span class="badge">${catLabel}</span>
+                </div>
+                <div class="meta">${followers.length} फॉलोअर्स • ${timeStr}</div>
+              </div>
+            </div>
+            ${(me && me.uid !== p.uid) ? `<button class="btn-follow ${isFollowing ? 'following' : ''}">${isFollowing ? 'Following ✓' : '+ Follow'}</button>` : ''}
+          </div>
+          <div class="post-text"></div>
+          ${buildMediaHTML(p.mediaUrl, p.category)}
+          <div class="actions-bar">
+            <button class="action-btn like-btn ${isLiked ? 'liked' : ''}">${isLiked ? '❤️' : '🤍'} <span>${likes.length} लाइक</span></button>
+            <button class="action-btn report">⚠️ रिपोर्ट</button>
+          </div>
+        `;
+
+        card.querySelector(".name-txt").textContent = p.authorName || "यूज़र";
+        card.querySelector(".post-text").textContent = p.text || "";
+
+        // लाइक बटन
+        card.querySelector(".like-btn").onclick = async () => {
+          if (!me) return alert("लाइक करने के लिए Google से लॉगिन करें।");
+          const postRef = doc(db, "posts", p.id);
+          await updateDoc(postRef, {
+            likes: isLiked ? arrayRemove(me.uid) : arrayUnion(me.uid)
+          });
+        };
+
+        // फॉलो बटन
+        const fBtn = card.querySelector(".btn-follow");
+        if (fBtn) {
+          fBtn.onclick = async () => {
+            const profRef = doc(db, "profiles", p.uid);
+            await setDoc(profRef, {
+              name: p.authorName || "यूज़र",
+              photo: p.authorPhoto || ""
+            }, { merge: true });
+            await updateDoc(profRef, {
+              followers: isFollowing ? arrayRemove(me.uid) : arrayUnion(me.uid)
+            });
+          };
+        }
+
+        // रिपोर्ट बटन
+        card.querySelector(".report").onclick = async () => {
+          await updateDoc(doc(db, "posts", p.id), { reports: increment(1) });
+          alert("धन्यवाद! इस पोस्ट की रिपोर्ट एडमिन को भेज दी गई है।");
+        };
+
+        feed.appendChild(card);
+      });
+    }
+
+    // लाइव चैट भेजना और देखना
+    document.getElementById("sendChatBtn").onclick = async () => {
+      const user = auth.currentUser;
+      if (!user) return alert("चैट करने के लिए पहले Google से लॉगिन करें।");
+      const input = document.getElementById("chatInput");
+      const msg = input.value.trim();
+      if (!msg) return;
+      if (hasBlockedContent(msg)) return alert("अश्लील या गलत भाषा चैट में नहीं भेज सकते।");
+      await addDoc(collection(db, "live_chat"), {
+        text: msg,
+        authorName: user.displayName || "यूज़र",
+        createdAt: serverTimestamp()
+      });
+      input.value = "";
+    };
+
+    onSnapshot(query(collection(db, "live_chat"), orderBy("createdAt", "asc")), (snap) => {
+      const box = document.getElementById("chatBox");
+      box.innerHTML = "";
+      snap.forEach(d => {
+        const m = d.data();
+        const div = document.createElement("div");
+        div.className = "chat-msg";
+        const strong = document.createElement("strong");
+        strong.textContent = (m.authorName || "यूज़र") + ": ";
+        div.appendChild(strong);
+        div.appendChild(document.createTextNode(m.text || ""));
+        box.appendChild(div);
+      });
+      box.scrollTop = box.scrollHeight;
+    });
+  </script>
+</body>
+</html>
