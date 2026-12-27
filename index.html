@@ -4,7 +4,7 @@
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>भारत प्रचारक — वीडियो, Shorts और चैनल</title>
+  <title>भारत प्रचारक — वीडियो, बी क्लिप और चैनल</title>
   <link rel="manifest" href="manifest.json"/>
   <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -152,8 +152,10 @@
 
   /* Studio बॉटम बार */
   .studio-nav{display:flex;justify-content:space-around;background:#121212;border-top:1px solid #2a2a2a;padding:8px 4px;margin-top:14px;border-radius:10px}
-  .sn-btn{background:none;border:none;color:#aaa;font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-  .sn-btn.active{color:#fff;font-weight:700}
+  .sn-btn{background:none;border:none;color:#aaa;font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 6px}
+  .sn-btn.active{color:#ffab40;font-weight:700}
+  .st-list-item{display:flex;gap:10px;align-items:center;background:#121212;border:1px solid #262626;border-radius:10px;padding:8px;margin-top:8px}
+  .st-list-item img{width:64px;height:40px;object-fit:cover;border-radius:6px;background:#222;flex-shrink:0}
 
   /* मोडल */
   .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:500;align-items:flex-end;justify-content:center}
@@ -239,7 +241,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     <span class="brand-name">भारत प्रचारक</span>
   </div>
   <div class="h-search-desk">
-    <input type="text" id="deskSearchInput" placeholder="भारत प्रचारक में वीडियो, Shorts खोजें..."/>
+    <input type="text" id="deskSearchInput" placeholder="भारत प्रचारक में वीडियो, बी क्लिप खोजें..."/>
     <button id="deskSearchBtn">🔍</button>
   </div>
   <div class="h-right">
@@ -256,7 +258,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 <div class="app-body">
   <aside class="desk-sidebar">
     <button class="d-item active" data-nav="all">🏠 होम पेज</button>
-    <button class="d-item" data-nav="short">⚡ Shorts</button>
+    <button class="d-item" data-nav="short">⚡ बी क्लिप</button>
     <button class="d-item" data-nav="you">👤 आप / स्टूडियो</button>
     <div class="d-sep"></div>
     <button class="d-item" id="deskPlusBtn">➕ बनाएं / अपलोड</button>
@@ -265,7 +267,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   <main>
     <div class="chips" id="chipsBar">
       <button class="chip active" data-c="all">होम पेज</button>
-      <button class="chip" data-c="short">Shorts</button>
+      <button class="chip" data-c="short">बी क्लिप</button>
       <button class="chip" data-c="long">वीडियो</button>
       <button class="chip" data-c="photo">पोस्टर / पोस्ट</button>
       <button class="chip" data-c="community">कम्युनिटी</button>
@@ -303,7 +305,7 @@ window.addEventListener('DOMContentLoaded',()=>{
       <div class="acc-ico">🎬</div><div><div>वीडियो अपलोड करें</div><small style="color:#aaa;">5-10 मिनट या लॉन्ग वीडियो बिना रुके डालें</small></div>
     </button>
     <button class="acc-row" data-create="short">
-      <div class="acc-ico">⚡</div><div><div>शॉर्ट वीडियो (Shorts)</div><small style="color:#aaa;">छोटा वीडियो बनाएं/डालें</small></div>
+      <div class="acc-ico">⚡</div><div><div>बी क्लिप (B Clip)</div><small style="color:#aaa;">छोटा वीडियो बनाएं/डालें</small></div>
     </button>
     <button class="acc-row" id="plusLiveBtn">
       <div class="acc-ico">🔴</div><div><div>लाइव जाएं</div><small id="plusLiveSub" style="color:#ffd54f;">100 सब्सक्राइबर के बाद ऑटो अनलॉक</small></div>
@@ -369,7 +371,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     <label class="lbl">अपलोड का प्रकार</label>
     <select id="postCat">
       <option value="long">🎬 लॉन्ग वीडियो (5-10 मिनट+)</option>
-      <option value="short">⚡ शॉर्ट वीडियो (Shorts)</option>
+      <option value="short">⚡ बी क्लिप (B Clip)</option>
       <option value="photo">🖼️ पोस्टर / इमेज</option>
       <option value="community">💬 कम्युनिटी पोस्ट</option>
     </select>
@@ -381,7 +383,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     <input type="url" id="mediaUrl" placeholder="https://..."/>
     <label class="lbl">गैलरी से फोटो / थंबनेल चुनें</label>
     <input type="file" id="imgIn" accept="image/*" style="margin-top:6px;color:#ccc;font-size:.82rem;"/>
-    <label class="lbl">🎵 Shorts / रील के लिए म्यूज़िक चुनें (वैकल्पिक)</label>
+    <label class="lbl">🎵 बी क्लिप / रील के लिए म्यूज़िक चुनें (वैकल्पिक)</label>
     <select id="musicSelect">
       <option value="">-- बिना म्यूज़िक के --</option>
       <option value="music/track1.mp3">राजस्थानी धुन 1 (अपनी लाइब्रेरी)</option>
@@ -405,7 +407,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 <!-- मोबाइल बॉटम नेविगेशन -->
 <nav class="bnav">
   <button class="nbtn active" data-nav="all"><span class="i">🏠</span>होम</button>
-  <button class="nbtn" data-nav="short"><span class="i">⚡</span>Shorts</button>
+  <button class="nbtn" data-nav="short"><span class="i">⚡</span>बी क्लिप</button>
   <button class="nplus" id="openPlusBtn">+</button>
   <button class="nbtn" data-nav="you" id="youNavBtn">
     <img class="nav-av" id="navAvatar" src="logo.png" alt="" onerror="this.style.display='none'"/>
@@ -440,7 +442,7 @@ const $=id=>document.getElementById(id);
 
 const OWNER_EMAIL = "bharatpracharak.official@gmail.com";
 
-let curView="all",chip="all",searchQ="",posts=[],profiles={},photoData="",chTab="all";
+let curView="all",chip="all",searchQ="",posts=[],profiles={},photoData="",chTab="all",studioTab="earn";
 const badWords=["porn","xxx","nude","sex","nsfw","18+","kill","murder","rape","bomb","abuse",
 "गाली","नंगा","नंगी","अश्लील","मारना","हत्या","बम","आतंक","गंदी","हरामी","कमीना","चूतिया","मादरचोद","बहनचोद"];
 const isUnsafe=t=>badWords.some(w=>(t||"").toLowerCase().includes(w));
@@ -747,13 +749,13 @@ function renderFeed(){
     if(curView==="short"||chip==="short"){
       const c=document.createElement("div");c.className="s-card";
       c.innerHTML=`${thumbHTML(p)}<div class="s-over"><b style="font-size:.86rem;"></b><div style="font-size:.74rem;color:#ccc;">${prof.name||p.authorName||'चैनल'} • ❤️ ${likes.length}</div></div>`;
-      c.querySelector("b").textContent=p.title||"Short";
+      c.querySelector("b").textContent=p.title||"बी क्लिप";
       wrap.appendChild(c);return;
     }
 
     const c=document.createElement("div");c.className="v-card";
     c.innerHTML=`
-      <div class="v-thumb">${thumbHTML(p)}<span class="v-badge">${p.category==="short"?"SHORT":(p.category==="community"?"कम्युनिटी":(p.isAI==="yes"?"AI":"ओरिजिनल"))}</span></div>
+      <div class="v-thumb">${thumbHTML(p)}<span class="v-badge">${p.category==="short"?"बी क्लिप":(p.category==="community"?"कम्युनिटी":(p.isAI==="yes"?"AI":"ओरिजिनल"))}</span></div>
       <div class="v-info">
         <img class="av" src="${prof.photo||p.authorPhoto||'logo.png'}" onerror="this.src='logo.png'"/>
         <div style="flex:1">
@@ -817,14 +819,14 @@ function renderChannelView(){
     <div class="ch-tabs">
       <button class="ch-tab ${chTab==='all'?'active':''}" data-ct="all">होम पेज</button>
       <button class="ch-tab ${chTab==='long'?'active':''}" data-ct="long">वीडियो</button>
-      <button class="ch-tab ${chTab==='short'?'active':''}" data-ct="short">Shorts</button>
+      <button class="ch-tab ${chTab==='short'?'active':''}" data-ct="short">बी क्लिप</button>
       <button class="ch-tab ${chTab==='community'?'active':''}" data-ct="community">पोस्ट</button>
     </div>
     <div id="chPostsArea" class="feed-grid"></div>
   `;
 
   $("chBackBtn").onclick=()=>go("you");
-  $("chStatsBtn").onclick=()=>go("studio");
+  $("chStatsBtn").onclick=()=>{studioTab="ana";go("studio");};
   $("chGoEditBtn").onclick=()=>go("editProfile");
   $("chCommBtn").onclick=()=>{chTab="community";renderChannelView();};
   $("chLiveBtn").onclick=()=>{
@@ -954,20 +956,119 @@ function renderEditProfile(){
   $("togPriv").onchange=async e=>updateDoc(doc(db,"profiles",u.uid),{privateSubs:e.target.checked});
 }
 
-// ===== क्रिएटर स्टूडियो =====
+// ===== क्रिएटर स्टूडियो (सभी 5 टैब चालू) =====
 function renderStudio(){
   const box=$("studioView"),u=auth.currentUser;
   if(!u){go("you");return;}
   const p=profiles[u.uid]||{};
   const fol=Array.isArray(p.followers)?p.followers.length:0;
-  const myPosts=posts.filter(x=>x.uid===u.uid).length;
+  const myPostsList=posts.filter(x=>x.uid===u.uid);
+  const myPosts=myPostsList.length;
+  const totalLikes=myPostsList.reduce((sum,pt)=>sum+(Array.isArray(pt.likes)?pt.likes.length:0),0);
   const wh=Number(p.watchHours||0),sViews=Number(p.shortViews||0);
 
-  const fPct=Math.min(100,Math.round((fol/500)*100));
-  const vPct=Math.min(100,Math.round((myPosts/3)*100));
-  const wPct=Math.min(100,Math.round((wh/3000)*100));
-  const sPct=Math.min(100,Math.round((sViews/3000000)*100));
-  const eligible = fol>=500 && myPosts>=3 && (wh>=3000 || sViews>=3000000);
+  let bodyHTML="";
+
+  if(studioTab==="dash"){
+    const latest=myPostsList[0];
+    bodyHTML=`
+      <h3 style="margin-bottom:6px;">डैशबोर्ड</h3>
+      <div class="st-grid">
+        <div class="st-box"><b>${fol}</b><small>कुल सदस्य</small></div>
+        <div class="st-box"><b>${myPosts}</b><small>कुल अपलोड</small></div>
+        <div class="st-box"><b>${totalLikes}</b><small>कुल लाइक</small></div>
+      </div>
+      <div style="margin-top:14px;background:#121212;border:1px solid #262626;border-radius:10px;padding:12px;">
+        <div style="font-size:.82rem;color:#ffd54f;font-weight:700;margin-bottom:6px;">ताज़ा अपलोड</div>
+        ${latest
+          ? `<div style="font-weight:700;font-size:.94rem;">${latest.title||latest.text||'पोस्ट'}</div><div style="font-size:.76rem;color:#aaa;margin-top:4px;">प्रकार: ${latest.category==='short'?'बी क्लिप':(latest.category==='community'?'कम्युनिटी':(latest.category==='photo'?'पोस्टर':'वीडियो'))} • ❤️ ${(latest.likes||[]).length}</div>`
+          : `<div style="font-size:.84rem;color:#aaa;">अभी कोई वीडियो या बी क्लिप अपलोड नहीं है।</div>`
+        }
+      </div>
+      <button class="btn-p" id="stUploadBtn">+ नया वीडियो / बी क्लिप डालें</button>
+    `;
+  }else if(studioTab==="cont"){
+    bodyHTML=`
+      <h3 style="margin-bottom:6px;">कॉन्टेंट (${myPosts})</h3>
+      ${myPostsList.length
+        ? myPostsList.map(pt=>`
+            <div class="st-list-item">
+              <img src="${pt.photoData||pt.thumbData||'logo.png'}" onerror="this.src='logo.png'"/>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:.86rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pt.title||pt.text||'पोस्ट'}</div>
+                <div style="font-size:.74rem;color:#aaa;margin-top:2px;">${pt.category==='short'?'⚡ बी क्लिप':(pt.category==='community'?'💬 कम्युनिटी':(pt.category==='photo'?'🖼️ पोस्टर':'🎬 वीडियो'))} • ❤️ ${(pt.likes||[]).length}</div>
+              </div>
+            </div>`).join("")
+        : `<div class="notice">अभी कोई कॉन्टेंट अपलोड नहीं किया गया है।</div>`
+      }
+      <button class="btn-p" id="stUploadBtn">+ नया अपलोड करें</button>
+    `;
+  }else if(studioTab==="ana"){
+    bodyHTML=`
+      <h3 style="margin-bottom:6px;">Analytics (आंकड़े)</h3>
+      <div class="st-grid">
+        <div class="st-box"><b>${wh}</b><small>वॉच टाइम (घंटे)</small></div>
+        <div class="st-box"><b>${sViews.toLocaleString('en-IN')}</b><small>बी क्लिप व्यूज़</small></div>
+        <div class="st-box"><b>${totalLikes}</b><small>कुल लाइक</small></div>
+      </div>
+      <div class="you-card" style="margin:12px 0 0;background:#121212;">
+        <div style="font-size:.84rem;color:#fff;font-weight:700;margin-bottom:6px;">चैनल ग्रोथ स्थिति</div>
+        <div style="font-size:.8rem;color:#aaa;line-height:1.5;">
+          • कुल सदस्य: <b style="color:#ffab40;">${fol}</b><br/>
+          • कुल अपलोड: <b style="color:#ffab40;">${myPosts}</b><br/>
+          • कुल लाइक: <b style="color:#ffab40;">${totalLikes}</b>
+        </div>
+      </div>
+    `;
+  }else if(studioTab==="comm"){
+    const commPosts=myPostsList.filter(pt=>pt.category==="community"||pt.category==="text");
+    bodyHTML=`
+      <h3 style="margin-bottom:6px;">कम्युनिटी</h3>
+      <p style="font-size:.8rem;color:#aaa;margin-bottom:10px;">अपनी कम्युनिटी पोस्ट और लाइव चैट यहाँ देखें।</p>
+      ${commPosts.length
+        ? commPosts.map(pt=>`
+            <div class="st-list-item">
+              <div style="flex:1;">
+                <div style="font-size:.86rem;font-weight:700;">${pt.title||'कम्युनिटी पोस्ट'}</div>
+                <div style="font-size:.76rem;color:#bbb;margin-top:2px;">${pt.text||''}</div>
+              </div>
+            </div>`).join("")
+        : `<div class="notice" style="padding:14px;">अभी कोई कम्युनिटी पोस्ट नहीं है।</div>`
+      }
+      <button class="btn-p" id="stOpenChatBtn">💬 लाइव चैट खोलें</button>
+    `;
+  }else{
+    // earn टैब (नई शर्तें: 1,500 सदस्य, 5 वीडियो, 4,500 घंटे / 50 लाख बी क्लिप व्यूज़)
+    const fPct=Math.min(100,Math.round((fol/1500)*100));
+    const vPct=Math.min(100,Math.round((myPosts/5)*100));
+    const wPct=Math.min(100,Math.round((wh/4500)*100));
+    const sPct=Math.min(100,Math.round((sViews/5000000)*100));
+    const eligible = fol>=1500 && myPosts>=5 && (wh>=4500 || sViews>=5000000);
+
+    bodyHTML=`
+      <h3 style="margin-bottom:8px;">ज़रूरी शर्तें</h3>
+      <div class="plbl"><span>${fol} सदस्य</span><span>1,500</span></div>
+      <div class="pbg"><div class="pfill" style="width:${fPct}%"></div></div>
+
+      <div class="plbl"><span>${myPosts} वीडियो अपलोड किया गया</span><span>5</span></div>
+      <div class="psub">पिछले 90 दिनों में</div>
+      <div class="pbg"><div class="pfill" style="width:${vPct}%"></div></div>
+
+      <div style="text-align:center;color:#aaa;font-size:.78rem;margin:14px 0 4px;">इनमें से कोई एक शर्त पूरी होनी चाहिए</div>
+
+      <div class="plbl"><span>देखने का मान्य घंटा ${wh}</span><span>4,500</span></div>
+      <div class="psub">पिछले 365 दिनों में</div>
+      <div class="pbg"><div class="pfill" style="width:${wPct}%"></div></div>
+
+      <div class="plbl"><span>बी क्लिप को मिला मान्य व्यू ${sViews.toLocaleString('en-IN')}</span><span>50 लाख</span></div>
+      <div class="psub">पिछले 90 दिनों में</div>
+      <div class="pbg"><div class="pfill" style="width:${sPct}%"></div></div>
+
+      <h4 style="margin-top:16px;margin-bottom:8px;">अगले चरण</h4>
+      <button class="btn-pill-dark" style="width:100%;margin-bottom:8px;" id="applyInfoBtn">आवेदन करने के बारे में ज़्यादा जानें</button>
+      <button class="btn-p" id="applyNowBtn" ${eligible?'':'style="background:#444;color:#aaa;"'}>अभी आवेदन करें</button>
+    `;
+  }
 
   box.innerHTML=`
     <div class="you-top">
@@ -975,40 +1076,26 @@ function renderStudio(){
       <b style="flex:1;font-size:1.05rem;">▶️ Studio</b>
     </div>
     <div class="you-card">
-      <h3 style="margin-bottom:8px;">ज़रूरी शर्तें</h3>
-      <div class="plbl"><span>${fol} सदस्य</span><span>500</span></div>
-      <div class="pbg"><div class="pfill" style="width:${fPct}%"></div></div>
-
-      <div class="plbl"><span>${myPosts} वीडियो अपलोड किया गया</span><span>3</span></div>
-      <div class="psub">पिछले 90 दिनों में</div>
-      <div class="pbg"><div class="pfill" style="width:${vPct}%"></div></div>
-
-      <div style="text-align:center;color:#aaa;font-size:.78rem;margin:14px 0 4px;">इनमें से कोई एक शर्त पूरी होनी चाहिए</div>
-
-      <div class="plbl"><span>देखने का मान्य घंटा ${wh}</span><span>3,000</span></div>
-      <div class="psub">पिछले 365 दिनों में</div>
-      <div class="pbg"><div class="pfill" style="width:${wPct}%"></div></div>
-
-      <div class="plbl"><span>शॉर्ट वीडियो को मिला मान्य व्यू ${sViews.toLocaleString('en-IN')}</span><span>30 लाख</span></div>
-      <div class="psub">पिछले 90 दिनों में</div>
-      <div class="pbg"><div class="pfill" style="width:${sPct}%"></div></div>
-
-      <h4 style="margin-top:16px;margin-bottom:8px;">अगले चरण</h4>
-      <button class="btn-pill-dark" style="width:100%;margin-bottom:8px;" id="applyInfoBtn">आवेदन करने के बारे में ज़्यादा जानें</button>
-      <button class="btn-p" id="applyNowBtn" ${eligible?'':'style="background:#444;color:#aaa;"'}>अभी आवेदन करें</button>
-
+      ${bodyHTML}
       <div class="studio-nav">
-        <button class="sn-btn" data-st="dash">▦<span>डैशबोर्ड</span></button>
-        <button class="sn-btn" data-st="cont">▶<span>कॉन्टेंट</span></button>
-        <button class="sn-btn" data-st="ana">📊<span>Analytics</span></button>
-        <button class="sn-btn" data-st="comm">👥<span>कम्यूनिटी</span></button>
-        <button class="sn-btn active" data-st="earn">💲<span>कमाई करें</span></button>
+        <button class="sn-btn ${studioTab==='dash'?'active':''}" data-st="dash">▦<span>डैशबोर्ड</span></button>
+        <button class="sn-btn ${studioTab==='cont'?'active':''}" data-st="cont">▶<span>कॉन्टेंट</span></button>
+        <button class="sn-btn ${studioTab==='ana'?'active':''}" data-st="ana">📊<span>Analytics</span></button>
+        <button class="sn-btn ${studioTab==='comm'?'active':''}" data-st="comm">👥<span>कम्युनिटी</span></button>
+        <button class="sn-btn ${studioTab==='earn'?'active':''}" data-st="earn">💲<span>कमाई करें</span></button>
       </div>
     </div>
   `;
+
   $("stBackBtn").onclick=()=>go("you");
-  $("applyInfoBtn").onclick=()=>alert("जब आपकी ज़रूरी शर्तें पूरी हो जाती हैं, तो आप कमाई के लिए आवेदन कर सकते हैं। एडमिन जांच कर पेमेंट चालू करेगा।");
-  $("applyNowBtn").onclick=()=>{
+  box.querySelectorAll("[data-st]").forEach(btn=>{
+    btn.onclick=()=>{studioTab=btn.dataset.st;renderStudio();};
+  });
+  if($("stUploadBtn"))$("stUploadBtn").onclick=openPlusMenu;
+  if($("stOpenChatBtn"))$("stOpenChatBtn").onclick=()=>go("live");
+  if($("applyInfoBtn"))$("applyInfoBtn").onclick=()=>alert("जब आपकी ज़रूरी शर्तें (1,500 सदस्य, 5 वीडियो और 4,500 घंटे या 50 लाख बी क्लिप व्यूज़) पूरी हो जाती हैं, तो आप कमाई के लिए आवेदन कर सकते हैं। एडमिन जांच कर पेमेंट चालू करेगा।");
+  if($("applyNowBtn"))$("applyNowBtn").onclick=()=>{
+    const eligible = fol>=1500 && myPosts>=5 && (wh>=4500 || sViews>=5000000);
     if(!eligible){alert("अभी सभी ज़रूरी शर्तें पूरी नहीं हुई हैं।");return;}
     alert("आपका आवेदन एडमिन के पास भेज दिया गया है!");
   };
