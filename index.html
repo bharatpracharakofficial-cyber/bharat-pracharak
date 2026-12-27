@@ -156,6 +156,8 @@
   .sn-btn.active{color:#ffab40;font-weight:700}
   .st-list-item{display:flex;gap:10px;align-items:center;background:#121212;border:1px solid #262626;border-radius:10px;padding:8px;margin-top:8px}
   .st-list-item img{width:64px;height:40px;object-fit:cover;border-radius:6px;background:#222;flex-shrink:0}
+  .del-btn{background:#2c1515;color:#ff8a80;border:1px solid #5c2a2a;border-radius:8px;padding:6px 10px;font-size:.9rem;cursor:pointer;flex-shrink:0}
+  .del-btn:hover{background:#4d1f1f;color:#fff}
 
   /* मोडल */
   .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;align-items:flex-end;justify-content:center}
@@ -415,10 +417,10 @@ window.addEventListener('DOMContentLoaded',()=>{
       <button class="xbtn" id="closePlusMenu">✕</button>
     </div>
     <button class="acc-row" data-create="long">
-      <div class="acc-ico">🎬</div><div><div>वीडियो अपलोड करें</div><small style="color:#aaa;">सीधे गैलरी से चुनकर अपलोड करें</small></div>
+      <div class="acc-ico">🎬</div><div><div>वीडियो अपलोड करें</div><small style="color:#aaa;">सीधे गैलरी से चुनकर लॉन्ग वीडियो अपलोड करें</small></div>
     </button>
     <button class="acc-row" data-create="short">
-      <div class="acc-ico">⚡</div><div><div>बी क्लिप (B Clip)</div><small style="color:#aaa;">गैलरी से चुनें + फ़िल्टर व साउंड लगाएं</small></div>
+      <div class="acc-ico">⚡</div><div><div>बी क्लिप (B Clip)</div><small style="color:#aaa;">30 से 60 सेकंड का छोटा वीडियो + फ़िल्टर</small></div>
     </button>
     <button class="acc-row" id="plusLiveBtn">
       <div class="acc-ico">🔴</div><div><div>लाइव जाएं</div><small id="plusLiveSub" style="color:#ffd54f;">100 सब्सक्राइबर के बाद ऑटो अनलॉक</small></div>
@@ -532,7 +534,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     <div class="det-footer">
       <div class="up-prog" id="upProgBox">
         <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:4px;color:#ffd54f;">
-          <span>अपलोड हो रहा है...</span><span id="upProgPct">0%</span>
+          <span>अपलोड हो रहा है (Cloudinary)...</span><span id="upProgPct">0%</span>
         </div>
         <div class="pbg"><div class="pfill" id="upProgFill" style="width:0%;background:#ff6b00;"></div></div>
       </div>
@@ -546,8 +548,9 @@ window.addEventListener('DOMContentLoaded',()=>{
   <div class="sheet">
     <div class="m-top"><h3>यह तय करें कि वीडियो किसको दिखाई दे</h3><button class="xbtn" id="closeVisModal">✕</button></div>
     <button class="acc-row" data-vis="सार्वजनिक"><div><div>🌐 सार्वजनिक</div><small style="color:#aaa;">कोई भी व्यक्ति खोज सकता है और देख सकता है</small></div></button>
-    <button class="acc-row" data-vis="सबके लिए मौजूद नहीं"><div><div>🔗 सबके लिए मौजूद नहीं</div><small style="color:#aaa;">सिर्फ़ वही देख सकता है जिसके पास लिंक हो</small></div></button>
+    <button class="acc-row" data-vis="सिर्फ़ सब्सक्राइबर"><div><div>⭐ सिर्फ़ सब्सक्राइबर</div><small style="color:#aaa;">केवल वही देख सकते हैं जिन्होंने आपको फ़ॉलो/सब्सक्राइब किया है</small></div></button>
     <button class="acc-row" data-vis="निजी"><div><div>🔒 निजी</div><small style="color:#aaa;">सिर्फ़ आप ही देख सकते हैं</small></div></button>
+    <button class="acc-row" data-vis="सबके लिए मौजूद नहीं"><div><div>🔗 सबके लिए मौजूद नहीं</div><small style="color:#aaa;">सिर्फ़ वही देख सकता है जिसके पास लिंक हो</small></div></button>
     <button class="acc-row" data-vis="शेड्यूल"><div><div>📅 शेड्यूल</div><small style="color:#aaa;">बाद के समय के लिए तय करें</small></div></button>
   </div>
 </div>
@@ -657,12 +660,9 @@ import {
   signInWithEmailAndPassword,createUserWithEmailAndPassword,updateProfile,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  getFirestore,collection,addDoc,doc,getDoc,setDoc,updateDoc,
+  getFirestore,collection,addDoc,deleteDoc,doc,getDoc,setDoc,updateDoc,
   query,orderBy,onSnapshot,serverTimestamp,arrayUnion,arrayRemove
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {
-  getStorage,ref as sRef,uploadBytesResumable,getDownloadURL
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyBN-fH1PITODEvyiClhNXKC9Vd2AT6bSBI",
@@ -675,9 +675,12 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-const storage=getStorage(app);
 const provider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id);
+
+// ===== Cloudinary फ्री वीडियो स्टोरेज सेटअप =====
+const CLOUDINARY_CLOUD_NAME = "g3wmuxyw";
+const CLOUDINARY_UPLOAD_PRESET = "bharat_clip";
 
 const OWNER_EMAIL = "bharatpracharak.official@gmail.com";
 
@@ -788,12 +791,40 @@ document.querySelectorAll("[data-create]").forEach(btn=>btn.onclick=()=>{
   }
 });
 
-// गैलरी से वीडियो चुनते ही स्टेप 2 (एडिट व लाइव फ़िल्टर स्क्रीन) खुलेगी
+// गैलरी से वीडियो चुनते ही 30–60 सेकंड चेक + स्टेप 2 (एडिट व लाइव फ़िल्टर स्क्रीन)
 $("galleryVideoIn").onchange=e=>{
   const f=e.target.files[0];if(!f)return;
+  const tempUrl=URL.createObjectURL(f);
+
+  if(draft.category==="short"){
+    const probe=document.createElement("video");
+    probe.preload="metadata";
+    probe.onloadedmetadata=()=>{
+      const dur=probe.duration||0;
+      if(dur>60.5){
+        URL.revokeObjectURL(tempUrl);
+        $("galleryVideoIn").value="";
+        alert("⚠️ बी क्लिप अधिकतम 60 सेकंड का हो सकता है। कृपया 30 से 60 सेकंड का छोटा वीडियो चुनें या इसे 'वीडियो अपलोड करें' (लॉन्ग वीडियो) में डालें।");
+        return;
+      }
+      draft.videoFile=f;
+      if(draft.videoObjUrl)URL.revokeObjectURL(draft.videoObjUrl);
+      draft.videoObjUrl=tempUrl;
+      openEditorScreen();
+    };
+    probe.onerror=()=>{
+      draft.videoFile=f;
+      if(draft.videoObjUrl)URL.revokeObjectURL(draft.videoObjUrl);
+      draft.videoObjUrl=tempUrl;
+      openEditorScreen();
+    };
+    probe.src=tempUrl;
+    return;
+  }
+
   draft.videoFile=f;
   if(draft.videoObjUrl)URL.revokeObjectURL(draft.videoObjUrl);
-  draft.videoObjUrl=URL.createObjectURL(f);
+  draft.videoObjUrl=tempUrl;
   openEditorScreen();
 };
 
@@ -975,7 +1006,41 @@ $("detAiRow").onclick=()=>{
   $("detAiVal").textContent=draft.isAI==="yes"?"AI द्वारा बनाया गया":"ओरिजिनल कंटेंट";
 };
 
-// फ़ाइनल अपलोड सबमिट (Firebase Storage + Firestore)
+// ===== Cloudinary पर वीडियो अपलोड करने का फ़ंक्शन =====
+function uploadVideoToCloudinary(file, onProgress){
+  return new Promise((resolve, reject)=>{
+    const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/video/upload`;
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", url, true);
+    xhr.upload.onprogress = e => {
+      if(e.lengthComputable && onProgress){
+        onProgress(Math.round((e.loaded / e.total) * 100));
+      }
+    };
+    xhr.onload = () => {
+      if(xhr.status >= 200 && xhr.status < 300){
+        try{
+          const res = JSON.parse(xhr.responseText);
+          if(res.secure_url) resolve(res.secure_url);
+          else reject(new Error("वीडियो लिंक नहीं मिला"));
+        }catch(err){reject(err);}
+      }else{
+        try{
+          const errRes = JSON.parse(xhr.responseText);
+          reject(new Error(errRes.error?.message || "Cloudinary अपलोड फेल"));
+        }catch(_){reject(new Error("अपलोड एरर: " + xhr.status));}
+      }
+    };
+    xhr.onerror = () => reject(new Error("इंटरनेट कनेक्शन एरर"));
+    xhr.send(formData);
+  });
+}
+
+// फ़ाइनल अपलोड सबमिट (Cloudinary + Firestore)
 $("finalUploadBtn").onclick=async()=>{
   const u=auth.currentUser;if(!u)return $("loginModal").style.display="flex";
   const title=$("detTitleIn").value.trim();
@@ -990,18 +1055,9 @@ $("finalUploadBtn").onclick=async()=>{
   try{
     if(draft.videoFile){
       $("upProgBox").classList.add("show");
-      const filePath=`videos/${u.uid}/${Date.now()}_${draft.videoFile.name.replace(/[^a-zA-Z0-9._-]/g,"")}`;
-      const storageRef=sRef(storage,filePath);
-      const task=uploadBytesResumable(storageRef,draft.videoFile);
-      uploadedVideoUrl=await new Promise((resolve,reject)=>{
-        task.on("state_changed",snap=>{
-          const pct=Math.round((snap.bytesTransferred/snap.totalBytes)*100);
-          $("upProgFill").style.width=pct+"%";
-          $("upProgPct").textContent=pct+"%";
-        },err=>reject(err),async()=>{
-          const url=await getDownloadURL(task.snapshot.ref);
-          resolve(url);
-        });
+      uploadedVideoUrl = await uploadVideoToCloudinary(draft.videoFile, pct=>{
+        $("upProgFill").style.width=pct+"%";
+        $("upProgPct").textContent=pct+"%";
       });
     }
 
@@ -1021,7 +1077,7 @@ $("finalUploadBtn").onclick=async()=>{
     alert("✅ आपका वीडियो / पोस्ट सफलतापूर्वक अपलोड हो गया!");
     go(draft.category==="short"?"short":"all");
   }catch(err){
-    alert("अपलोड एरर: "+(err.message||err.code||"कृपया Firebase Storage चेक करें"));
+    alert("अपलोड एरर: "+(err.message||err.code||"कृपया इंटरनेट और Cloudinary सेटिंग्स चेक करें"));
   }finally{
     btn.disabled=false;
     $("upProgBox").classList.remove("show");
@@ -1037,14 +1093,7 @@ function openReelPlayer(p){
   const fol=Array.isArray(prof.followers)?prof.followers:[];
 
   const rv=$("reelVideo"),ri=$("reelImg");
-  if(p.mediaUrl && !p.photoData){
-    ri.style.display="none";rv.style.display="block";
-    rv.src=p.mediaUrl;
-    rv.style.filter=p.filter||"none";
-    rv.playbackRate=Number(p.speed||1);
-    rv.muted=false;
-    rv.play().catch(()=>{});
-  }else if(p.mediaUrl && /\.(mp4|webm|ogg)/i.test(p.mediaUrl)){
+  if(p.mediaUrl && (!p.photoData || /\.(mp4|webm|ogg|mov)/i.test(p.mediaUrl) || p.mediaUrl.includes("cloudinary.com"))){
     ri.style.display="none";rv.style.display="block";
     rv.src=p.mediaUrl;
     rv.style.filter=p.filter||"none";
@@ -1306,7 +1355,8 @@ function thumbHTML(p){
   if(p.thumbData)return `<img src="${p.thumbData}" ${fStyle}/>`;
   if(p.photoData)return `<img src="${p.photoData}" ${fStyle}/>`;
   if(p.mediaUrl){
-    if(/\.(mp4|webm|ogg)/i.test(p.mediaUrl)||p.mediaUrl.includes("firebasestorage"))return `<video src="${p.mediaUrl}" ${fStyle} muted playsinline preload="metadata"></video>`;
+    if(/\.(mp4|webm|ogg|mov)/i.test(p.mediaUrl)||p.mediaUrl.includes("cloudinary.com")||p.mediaUrl.includes("firebasestorage"))
+      return `<video src="${p.mediaUrl}" ${fStyle} muted playsinline preload="metadata"></video>`;
     return `<img src="${p.mediaUrl}" ${fStyle} onerror="this.src='logo.png'"/>`;
   }
   return `<img src="logo.png"/>`;
@@ -1314,7 +1364,21 @@ function thumbHTML(p){
 
 function renderFeed(){
   const box=$("feedView");box.innerHTML="";
-  let list=[...posts];
+  const me=auth.currentUser;
+
+  // प्राइवेसी फ़िल्टर (निजी / सिर्फ़ सब्सक्राइबर)
+  let list=posts.filter(p=>{
+    const vis=p.visibility||"सार्वजनिक";
+    if(vis==="निजी") return Boolean(me && p.uid===me.uid);
+    if(vis==="सिर्फ़ सब्सक्राइबर"){
+      if(me && p.uid===me.uid) return true;
+      const prof=profiles[p.uid]||{};
+      const fol=Array.isArray(prof.followers)?prof.followers:[];
+      return Boolean(me && fol.includes(me.uid));
+    }
+    return true;
+  });
+
   if(curView==="short"||chip==="short")list=list.filter(p=>p.category==="short");
   else if(chip==="long")list=list.filter(p=>p.category==="long");
   else if(chip==="photo")list=list.filter(p=>p.category==="photo");
@@ -1326,7 +1390,6 @@ function renderFeed(){
     return;
   }
 
-  const me=auth.currentUser;
   const wrap=document.createElement("div");
   wrap.className=(curView==="short"||chip==="short")?"shorts-grid":"feed-grid";
 
@@ -1342,9 +1405,10 @@ function renderFeed(){
       wrap.appendChild(c);return;
     }
 
+    const visBadge = p.visibility==="सिर्फ़ सब्सक्राइबर" ? " ⭐ सब्सक्राइबर" : (p.visibility==="निजी" ? " 🔒 निजी" : "");
     const c=document.createElement("div");c.className="v-card";
     c.innerHTML=`
-      <div class="v-thumb">${thumbHTML(p)}<span class="v-badge">${p.category==="short"?"बी क्लिप":(p.category==="community"?"कम्युनिटी":(p.isAI==="yes"?"AI":"ओरिजिनल"))}</span></div>
+      <div class="v-thumb">${thumbHTML(p)}<span class="v-badge">${p.category==="short"?"बी क्लिप":(p.category==="community"?"कम्युनिटी":(p.isAI==="yes"?"AI":"ओरिजिनल"))}${visBadge}</span></div>
       <div class="v-info">
         <img class="av" src="${prof.photo||p.authorPhoto||'logo.png'}" onerror="this.src='logo.png'"/>
         <div style="flex:1">
@@ -1542,7 +1606,7 @@ function renderEditProfile(){
   $("togPriv").onchange=async e=>updateDoc(doc(db,"profiles",u.uid),{privateSubs:e.target.checked});
 }
 
-// ===== क्रिएटर स्टूडियो (सभी 5 टैब चालू) =====
+// ===== क्रिएटर स्टूडियो (सभी 5 टैब + डिलीट बटन चालू) =====
 function renderStudio(){
   const box=$("studioView"),u=auth.currentUser;
   if(!u){go("you");return;}
@@ -1582,8 +1646,9 @@ function renderStudio(){
               <img src="${pt.photoData||pt.thumbData||'logo.png'}" onerror="this.src='logo.png'"/>
               <div style="flex:1;min-width:0;">
                 <div style="font-size:.86rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pt.title||pt.text||'पोस्ट'}</div>
-                <div style="font-size:.74rem;color:#aaa;margin-top:2px;">${pt.category==='short'?'⚡ बी क्लिप':(pt.category==='community'?'💬 कम्युनिटी':(pt.category==='photo'?'🖼️ पोस्टर':'🎬 वीडियो'))} • ❤️ ${(pt.likes||[]).length}</div>
+                <div style="font-size:.74rem;color:#aaa;margin-top:2px;">${pt.category==='short'?'⚡ बी क्लिप':(pt.category==='community'?'💬 कम्युनिटी':(pt.category==='photo'?'🖼️ पोस्टर':'🎬 वीडियो'))} • ${pt.visibility||'सार्वजनिक'} • ❤️ ${(pt.likes||[]).length}</div>
               </div>
+              <button class="del-btn" data-del="${pt.id}" title="डिलीट करें">🗑️</button>
             </div>`).join("")
         : `<div class="notice">अभी कोई कॉन्टेंट अपलोड नहीं किया गया है।</div>`
       }
@@ -1618,6 +1683,7 @@ function renderStudio(){
                 <div style="font-size:.86rem;font-weight:700;">${pt.title||'कम्युनिटी पोस्ट'}</div>
                 <div style="font-size:.76rem;color:#bbb;margin-top:2px;">${pt.text||''}</div>
               </div>
+              <button class="del-btn" data-del="${pt.id}" title="डिलीट करें">🗑️</button>
             </div>`).join("")
         : `<div class="notice" style="padding:14px;">अभी कोई कम्युनिटी पोस्ट नहीं है।</div>`
       }
@@ -1675,6 +1741,18 @@ function renderStudio(){
   $("stBackBtn").onclick=()=>go("you");
   box.querySelectorAll("[data-st]").forEach(btn=>{
     btn.onclick=()=>{studioTab=btn.dataset.st;renderStudio();};
+  });
+  box.querySelectorAll("[data-del]").forEach(btn=>{
+    btn.onclick=async()=>{
+      const id=btn.dataset.del;
+      if(!confirm("क्या आप वाकई इस पोस्ट को हमेशा के लिए डिलीट करना चाहते हैं?"))return;
+      try{
+        await deleteDoc(doc(db,"posts",id));
+        alert("✅ पोस्ट डिलीट हो गई!");
+      }catch(err){
+        alert("डिलीट नहीं हो पाया: "+(err.message||err.code));
+      }
+    };
   });
   if($("stUploadBtn"))$("stUploadBtn").onclick=openPlusMenu;
   if($("stOpenChatBtn"))$("stOpenChatBtn").onclick=()=>go("live");
