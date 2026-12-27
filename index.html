@@ -176,7 +176,8 @@
     position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
     color:#fff;font-size:1.5rem;font-weight:800;text-align:center;
     text-shadow:0 2px 10px rgba(0,0,0,.9);padding:6px 14px;border-radius:10px;
-    background:rgba(0,0,0,.25);pointer-events:none;max-width:86%;word-break:break-word;
+    background:rgba(0,0,0,.25);pointer-events:auto;touch-action:none;cursor:move;
+    max-width:86%;word-break:break-word;z-index:15;user-select:none;
   }
   .ed-top{
     position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;
@@ -585,8 +586,8 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
-<!-- कमेंट बॉक्स मोडल (बी क्लिप के लिए) -->
-<div class="modal" id="reelCommModal">
+<!-- कमेंट बॉक्स मोडल (बी क्लिप के लिए — z-index:700 ताकि वीडियो के ऊपर खुले) -->
+<div class="modal" id="reelCommModal" style="z-index:700;">
   <div class="sheet">
     <div class="m-top"><h3>कमेंट्स</h3><button class="xbtn" id="closeReelComm">✕</button></div>
     <div class="chat-box" id="reelCommList" style="max-height:240px;"></div>
@@ -690,7 +691,7 @@ let curView="all",chip="all",searchQ="",posts=[],profiles={},chTab="all",studioT
 let draft = {
   category:"short", videoFile:null, videoObjUrl:"", imageFile:null, imageData:"",
   thumbData:"", soundFile:null, soundName:"", filter:"none", speed:1,
-  overlayText:"", visibility:"सार्वजनिक", forKids:false, desc:"", loc:"", isAI:"no"
+  overlayText:"", overlayX:50, overlayY:50, visibility:"सार्वजनिक", forKids:false, desc:"", loc:"", isAI:"no"
 };
 let activeReelPost = null;
 let savedIds = JSON.parse(localStorage.getItem("bp_saved")||"[]");
@@ -777,7 +778,7 @@ document.querySelectorAll("[data-create]").forEach(btn=>btn.onclick=()=>{
   draft = {
     category:btn.dataset.create, videoFile:null, videoObjUrl:"", imageFile:null, imageData:"",
     thumbData:"", soundFile:null, soundName:"", filter:"none", speed:1,
-    overlayText:"", visibility:"सार्वजनिक", forKids:false, desc:"", loc:"", isAI:"no"
+    overlayText:"", overlayX:50, overlayY:50, visibility:"सार्वजनिक", forKids:false, desc:"", loc:"", isAI:"no"
   };
 
   if(draft.category==="long" || draft.category==="short"){
@@ -852,6 +853,8 @@ function openEditorScreen(){
   $("filterStrip").classList.remove("show");
   $("edOverlayText").style.display=draft.overlayText?"block":"none";
   $("edOverlayText").textContent=draft.overlayText;
+  $("edOverlayText").style.left=(draft.overlayX??50)+"%";
+  $("edOverlayText").style.top=(draft.overlayY??50)+"%";
   $("edSoundLbl").textContent=draft.soundName||"साउंड जोड़ें";
   $("edSpeedLbl").textContent=draft.speed+"x";
 
@@ -907,6 +910,34 @@ $("edEmojiBtn").onclick=()=>{
     $("edOverlayText").style.display="block";
   }
 };
+
+// टेक्स्ट व इमोजी को उंगली या माउस से ऊपर-नीचे/इधर-उधर खिसकाएं
+(function makeOverlayDraggable(){
+  const el = $("edOverlayText");
+  let dragging = false;
+  const moveAt = (clientX, clientY) => {
+    const stage = el.parentElement.getBoundingClientRect();
+    let x = ((clientX - stage.left) / stage.width) * 100;
+    let y = ((clientY - stage.top) / stage.height) * 100;
+    x = Math.max(8, Math.min(92, x));
+    y = Math.max(8, Math.min(92, y));
+    draft.overlayX = Math.round(x);
+    draft.overlayY = Math.round(y);
+    el.style.left = draft.overlayX + "%";
+    el.style.top = draft.overlayY + "%";
+  };
+  el.addEventListener("touchstart", () => { dragging = true; }, { passive: true });
+  el.addEventListener("touchmove", e => {
+    if (!dragging || !e.touches[0]) return;
+    e.preventDefault();
+    moveAt(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+  el.addEventListener("touchend", () => { dragging = false; });
+  el.addEventListener("mousedown", () => { dragging = true; });
+  window.addEventListener("mousemove", e => { if (dragging) moveAt(e.clientX, e.clientY); });
+  window.addEventListener("mouseup", () => { dragging = false; });
+})();
+
 $("edFilterBtn").onclick=()=>$("filterStrip").classList.toggle("show");
 document.querySelectorAll(".f-chip").forEach(ch=>{
   ch.onclick=()=>{
@@ -1066,6 +1097,7 @@ $("finalUploadBtn").onclick=async()=>{
       photoData:draft.imageData||"",thumbData:draft.thumbData||"",
       category:draft.category,isAI:draft.isAI,
       filter:draft.filter,speed:draft.speed,overlayText:draft.overlayText,
+      overlayX:draft.overlayX??50,overlayY:draft.overlayY??50,
       visibility:draft.visibility,forKids:draft.forKids,location:draft.loc,
       uid:u.uid,
       authorName:(profiles[u.uid]&&profiles[u.uid].name)||u.displayName||"चैनल",
@@ -1109,6 +1141,8 @@ function openReelPlayer(p){
 
   $("reelOvText").textContent=p.overlayText||"";
   $("reelOvText").style.display=p.overlayText?"block":"none";
+  $("reelOvText").style.left=(p.overlayX??50)+"%";
+  $("reelOvText").style.top=(p.overlayY??50)+"%";
   $("reelChAv").src=prof.photo||p.authorPhoto||"logo.png";
   $("reelChName").textContent=prof.name||p.authorName||"चैनल";
   $("reelTitleTxt").textContent=(p.title||"")+(p.text?" • "+p.text:"");
