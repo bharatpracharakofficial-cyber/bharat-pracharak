@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.bharatpracharakofficial_cyber.twa",
+        "sha256_cert_fingerprints": ["22:A9:89:EC:2D:31:46:AC:00:36:6E:57:B0:14:26:0A:11:31:AA:C3:AC:46:31:6E:EB:A7:55:6F:F7:1F:74:49"]
+      }
+    }]
