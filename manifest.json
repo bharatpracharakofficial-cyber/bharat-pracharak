@@ -1,11 +1,17 @@
 {
   "name": "भारत प्रचारक",
   "short_name": "भारत प्रचारक",
+  "description": "भारत प्रचारक - वीडियो, Shorts, लाइव चैट और चैनल बनाने का प्लेटफॉर्म।",
   "start_url": "/bharat-pracharak/",
   "display": "standalone",
   "background_color": "#0f0f0f",
   "theme_color": "#ff6b00",
   "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
     {
       "src": "logo.png",
       "sizes": "512x512",
