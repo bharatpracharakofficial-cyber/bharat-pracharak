@@ -3,7 +3,7 @@
 <head>
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,interactive-widget=resizes-content"/>
   <title>भारत प्रचारक — वीडियो, बी क्लिप और चैनल</title>
   <link rel="manifest" href="manifest.json"/>
   <style>
@@ -89,7 +89,7 @@
     position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.85);color:#fff;
     font-size:.68rem;font-weight:700;padding:2px 6px;border-radius:4px;
   }
-  .v-info{display:flex;gap:10px;padding:10px 12px 6px}
+  .v-info{display:flex;gap:10px;padding:10px 12px 6px;cursor:pointer}
   .av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#333;flex-shrink:0}
   .v-title{font-size:.95rem;font-weight:700;color:#fff;line-height:1.3;margin-bottom:3px}
   .v-meta{font-size:.77rem;color:#aaa}
@@ -103,13 +103,13 @@
   .s-over{position:absolute;left:0;right:0;bottom:0;padding:20px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.92))}
 
   /* आप / प्रोफ़ाइल / चैनल / Studio / Admin */
-  .you-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #222}
+  .you-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #222;gap:8px}
   .acct-btn{background:#222;color:#fff;border:1px solid #383838;border-radius:20px;padding:6px 14px;font-size:.86rem;font-weight:700;cursor:pointer}
   .you-head{display:flex;align-items:center;gap:14px;padding:16px 14px 12px}
   .you-head img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #ff6b00;background:#222}
   .you-head h2{font-size:1.3rem;font-weight:800;line-height:1.25}
   .you-head small{color:#aaa;font-size:.84rem;display:block;margin-top:2px}
-  .you-btns{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap;max-width:520px}
+  .you-btns{display:flex;gap:8px;padding:0 14px 12px;flex-wrap:wrap;max-width:520px}
   .btn-pill-light{flex:1;min-width:120px;background:#f1f1f1;color:#0f0f0f;border:none;border-radius:22px;padding:9px 12px;font-size:.84rem;font-weight:700;cursor:pointer}
   .btn-pill-dark{flex:1;min-width:120px;background:#272727;color:#fff;border:1px solid #3f3f3f;border-radius:22px;padding:9px 12px;font-size:.84rem;font-weight:700;cursor:pointer}
   .you-card{background:#1a1a1a;border:1px solid #2b2b2b;border-radius:12px;margin:0 14px 12px;padding:14px}
@@ -127,10 +127,44 @@
   .ch-banner img{width:100%;height:100%;object-fit:cover}
   .ch-head{display:flex;gap:14px;padding:14px 14px 8px;align-items:flex-start}
   .ch-head img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #ff6b00;background:#222;flex-shrink:0}
-  .ch-bio{font-size:.84rem;color:#ccc;padding:0 14px 12px;line-height:1.4}
+  .ch-bio{font-size:.84rem;color:#ccc;padding:0 14px 10px;line-height:1.45;cursor:pointer}
+  .ch-more{color:#fff;font-weight:700}
+  .ch-link-line{display:flex;align-items:center;gap:6px;padding:0 14px 10px;font-size:.82rem;color:#3ea6ff}
   .ch-tabs{display:flex;border-bottom:1px solid #262626;margin:6px 0 12px;overflow-x:auto}
   .ch-tab{flex:1;background:none;border:none;color:#aaa;padding:10px 8px;font-size:.86rem;font-weight:700;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
   .ch-tab.active{color:#fff;border-bottom-color:#fff}
+
+  /* ===== नया Analytics (आंकड़े) डैशबोर्ड (अपडेट #1 & #2) ===== */
+  .ana-wrap{padding:14px;max-width:700px;margin:0 auto}
+  .ana-sub-row{display:flex;align-items:center;gap:12px;margin:14px 0 18px}
+  .ana-sub-row img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #ff6b00;background:#222}
+  .ana-sub-cnt{font-size:1.5rem;font-weight:900;line-height:1.1}
+  .ana-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid #262626}
+  .ana-m-item{border-right:1px solid #262626;padding-right:6px}
+  .ana-m-item:last-child{border-right:none}
+  .ana-m-ico{font-size:1.25rem;margin-bottom:6px;display:block;color:#ddd}
+  .ana-m-val{font-size:1.05rem;font-weight:800;color:#fff}
+  .ana-m-lbl{font-size:.74rem;color:#aaa;margin-top:2px}
+  .ana-latest-card{background:#181818;border:1px solid #2a2a2a;border-radius:14px;overflow:hidden;margin:10px 0 22px;cursor:pointer}
+  .ana-latest-card .lt{width:100%;aspect-ratio:16/9;background:#111;position:relative;overflow:hidden}
+  .ana-latest-card .lt img,.ana-latest-card .lt video{width:100%;height:100%;object-fit:cover;display:block}
+  .ana-latest-info{padding:12px 14px}
+  .ana-hscroll{display:flex;gap:10px;overflow-x:auto;padding:8px 0 12px;scrollbar-width:none}
+  .ana-hscroll::-webkit-scrollbar{display:none}
+  .ana-short-item{min-width:116px;width:116px;aspect-ratio:9/15;border-radius:10px;overflow:hidden;background:#151515;position:relative;flex-shrink:0;border:1px solid #2a2a2a;cursor:pointer}
+  .ana-short-item img,.ana-short-item video{width:100%;height:100%;object-fit:cover;display:block}
+  .ana-short-ov{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 6px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-size:.7rem;font-weight:700}
+
+  /* ===== चैनल ब्यौरा (About) पेज (अपडेट #2) ===== */
+  .about-wrap{padding:16px 14px;max-width:680px;margin:0 auto}
+  .about-h{font-size:1.12rem;font-weight:800;margin:18px 0 10px;color:#fff}
+  .about-h:first-child{margin-top:4px}
+  .about-desc{font-size:.9rem;color:#ddd;line-height:1.55;white-space:pre-wrap}
+  .about-link-row{display:flex;align-items:center;gap:12px;padding:10px 0;text-decoration:none;color:#3ea6ff}
+  .about-link-row .al-ico{font-size:1.25rem;width:28px;text-align:center;flex-shrink:0}
+  .about-info-row{display:flex;align-items:center;gap:12px;padding:11px 0;font-size:.9rem;color:#e5e5e5}
+  .about-info-row .ai-ico{font-size:1.2rem;width:28px;text-align:center;flex-shrink:0;color:#aaa}
+  .about-info-row a{color:#3ea6ff;text-decoration:none;word-break:break-all}
 
   /* चैनल प्रोफ़ाइल में बदलाव पेज */
   .ep-banner{position:relative;height:140px;background:linear-gradient(135deg,#2a2a2a,#121212);display:flex;align-items:center;justify-content:center;border-radius:0 0 12px 12px;margin-bottom:10px;overflow:hidden}
@@ -167,6 +201,62 @@
   .modal.center .sheet{border-radius:14px;border:1px solid #3a3a3a}
   .m-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
   .xbtn{background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer}
+
+  /* ===== नया लॉन्ग वीडियो वॉच पेज (अपडेट #4) ===== */
+  .watch-wrap{width:100%;height:100%;background:#0f0f0f;display:flex;flex-direction:column;overflow-y:auto}
+  .watch-player-box{position:relative;width:100%;background:#000;aspect-ratio:16/9;flex-shrink:0}
+  .watch-player-box video,.watch-player-box img{width:100%;height:100%;object-fit:contain;display:block}
+  .watch-back-float{position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;border:none;font-size:1.15rem;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center}
+  .watch-body{padding:12px 14px 24px;max-width:860px;margin:0 auto;width:100%}
+  .watch-title{font-size:1.08rem;font-weight:800;line-height:1.35;color:#fff;margin-bottom:5px}
+  .watch-meta{font-size:.8rem;color:#aaa;margin-bottom:12px}
+  .watch-meta span.more{color:#fff;font-weight:700;cursor:pointer;margin-left:4px}
+  .watch-ch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 12px;flex-wrap:wrap}
+  .watch-ch-left{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .watch-ch-left img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #ff6b00;background:#222}
+  .btn-sub{background:#f1f1f1;color:#0f0f0f;border:none;border-radius:20px;padding:8px 14px;font-size:.82rem;font-weight:800;cursor:pointer;white-space:nowrap}
+  .btn-sub.on{background:#272727;color:#fff;border:1px solid #444}
+  .watch-acts{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none;align-items:center}
+  .watch-acts::-webkit-scrollbar{display:none}
+  .w-pill{background:#272727;color:#fff;border:none;border-radius:20px;padding:8px 14px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+  .w-pill.on{color:#3ea6ff}
+  .watch-comm-preview{background:#1f1f1f;border-radius:12px;padding:12px 14px;margin-top:4px;cursor:pointer;border:1px solid #2b2b2b}
+  .watch-comm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.88rem;font-weight:800}
+  .watch-comm-sample{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#ddd}
+  .watch-comm-sample img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#333;flex-shrink:0}
+
+  /* ===== नया YouTube जैसा कमेंट शीट (Android + Apple कीबोर्ड फ्रेंडली) ===== */
+  .comm-modal{display:none;position:fixed;inset:0;z-index:750;background:rgba(0,0,0,.55);flex-direction:column;justify-content:flex-end}
+  .comm-modal.show{display:flex}
+  .comm-sheet{
+    background:#121212;width:100%;max-width:600px;margin:0 auto;
+    height:68vh;max-height:68dvh;border-radius:16px 16px 0 0;
+    display:flex;flex-direction:column;border-top:1px solid #2e2e2e;overflow:hidden;
+  }
+  .comm-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #242424;flex-shrink:0}
+  .comm-filters{display:flex;gap:8px;padding:10px 14px 6px;flex-shrink:0}
+  .cf-btn{background:#272727;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:.8rem;font-weight:700;cursor:pointer}
+  .cf-btn.active{background:#f1f1f1;color:#0f0f0f}
+  .comm-list{flex:1;overflow-y:auto;padding:8px 14px 12px;-webkit-overflow-scrolling:touch}
+  .cm-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #1d1d1d}
+  .cm-item img.cm-av{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#333;flex-shrink:0}
+  .cm-body{flex:1;min-width:0}
+  .cm-meta{font-size:.76rem;color:#aaa;margin-bottom:2px}
+  .cm-text{font-size:.88rem;color:#f1f1f1;line-height:1.4;word-break:break-word}
+  .cm-acts{display:flex;gap:16px;margin-top:6px;align-items:center}
+  .cm-act-btn{background:none;border:none;color:#aaa;font-size:.78rem;cursor:pointer;display:flex;align-items:center;gap:4px;padding:2px 0}
+  .cm-act-btn.on{color:#3ea6ff}
+  .cm-replies{margin-top:6px;padding-left:10px;border-left:2px solid #2e2e2e;font-size:.8rem;color:#ccc}
+  .comm-input-bar{
+    display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:#1a1a1a;border-top:1px solid #2e2e2e;flex-shrink:0;
+  }
+  .comm-input-bar img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#333;flex-shrink:0}
+  .comm-input-bar input{
+    flex:1;background:#272727;color:#fff;border:none;border-radius:20px;
+    padding:9px 14px;font-size:.9rem;outline:none;margin-top:0;
+  }
+  .comm-send-btn{background:#3ea6ff;color:#000;border:none;border-radius:20px;padding:8px 14px;font-size:.84rem;font-weight:800;cursor:pointer;flex-shrink:0}
 
   /* ===== नया 3-स्टेप एडिट व अपलोड स्क्रीन ===== */
   .editor-wrap{position:relative;width:100%;height:100%;background:#000;display:flex;flex-direction:column;overflow:hidden}
@@ -345,7 +435,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 
-<!-- छिपे हुए गैलरी फ़ाइल पिकर (सीधे गैलरी खोलने के लिए) -->
+<!-- छिपे हुए गैलरी फ़ाइल पिकर -->
 <input type="file" id="galleryVideoIn" accept="video/*" style="display:none"/>
 <input type="file" id="galleryImageIn" accept="image/*" style="display:none"/>
 <input type="file" id="customThumbIn" accept="image/*" style="display:none"/>
@@ -405,6 +495,8 @@ window.addEventListener('DOMContentLoaded',()=>{
 
     <section id="youView" style="display:none;"></section>
     <section id="channelView" style="display:none;"></section>
+    <section id="analyticsView" style="display:none;"></section>
+    <section id="aboutView" style="display:none;"></section>
     <section id="editProfileView" style="display:none;"></section>
     <section id="studioView" style="display:none;"></section>
   </main>
@@ -556,6 +648,50 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
+<!-- ===== नया लॉन्ग वीडियो वॉच पेज (अपडेट #4) ===== -->
+<div class="modal full" id="longWatchModal">
+  <div class="watch-wrap">
+    <div class="watch-player-box">
+      <button class="watch-back-float" id="lwBackBtn" title="वापस">←</button>
+      <video id="lwVideo" playsinline controls autoplay style="display:none;"></video>
+      <img id="lwImg" style="display:none;" alt=""/>
+    </div>
+    <div class="watch-body">
+      <div class="watch-title" id="lwTitle"></div>
+      <div class="watch-meta" id="lwMeta"></div>
+
+      <div class="watch-ch-row">
+        <div class="watch-ch-left" id="lwChClick">
+          <img id="lwChAv" src="logo.png" onerror="this.src='logo.png'"/>
+          <div>
+            <b id="lwChName" style="font-size:.94rem;">चैनल</b>
+            <div id="lwChSubs" style="font-size:.76rem;color:#aaa;">0 सदस्य</div>
+          </div>
+        </div>
+        <button class="btn-sub" id="lwSubBtn">सदस्य बनें</button>
+      </div>
+
+      <div class="watch-acts">
+        <button class="w-pill" id="lwLikeBtn">👍 <span id="lwLikeCnt">0</span></button>
+        <button class="w-pill" id="lwDislikeBtn">👎</button>
+        <button class="w-pill" id="lwShareBtn">↗️ शेयर करें</button>
+        <button class="w-pill" id="lwSaveBtn">🔖 <span id="lwSaveLbl">सेव</span></button>
+      </div>
+
+      <div class="watch-comm-preview" id="lwCommOpenBtn">
+        <div class="watch-comm-head">
+          <span>टिप्पणियां <span id="lwCommCnt" style="color:#aaa;font-weight:600;">0</span></span>
+          <span style="color:#aaa;font-size:.8rem;">सब देखें ›</span>
+        </div>
+        <div class="watch-comm-sample" id="lwCommSample">
+          <img src="logo.png" onerror="this.src='logo.png'"/>
+          <span>पहली टिप्पणी लिखें...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ===== फुल-स्क्रीन Facebook Reels स्टाइल "बी क्लिप" प्लेयर ===== -->
 <div class="modal full" id="reelPlayerModal">
   <div class="reel-wrap">
@@ -586,14 +722,22 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
-<!-- कमेंट बॉक्स मोडल (बी क्लिप के लिए — z-index:700 ताकि वीडियो के ऊपर खुले) -->
-<div class="modal" id="reelCommModal" style="z-index:700;">
-  <div class="sheet">
-    <div class="m-top"><h3>कमेंट्स</h3><button class="xbtn" id="closeReelComm">✕</button></div>
-    <div class="chat-box" id="reelCommList" style="max-height:240px;"></div>
-    <div class="row">
-      <input type="text" id="reelCommIn" maxlength="200" placeholder="अपना कमेंट लिखें..." style="margin-top:0;"/>
-      <button class="btn-p" id="sendReelCommBtn" style="width:auto;margin-top:0;padding:10px 16px;">भेजें</button>
+<!-- ===== नया YouTube जैसा कमेंट बॉक्स (लॉन्ग + बी क्लिप दोनों के लिए, Android/iPhone कीबोर्ड फ्रेंडली) ===== -->
+<div class="comm-modal" id="reelCommModal">
+  <div class="comm-sheet">
+    <div class="comm-top">
+      <div><b style="font-size:1.05rem;">टिप्पणियां</b> <span id="commHeaderCnt" style="color:#aaa;font-size:.88rem;margin-left:6px;">0</span></div>
+      <button class="xbtn" id="closeReelComm">✕</button>
+    </div>
+    <div class="comm-filters">
+      <button class="cf-btn active" data-csort="top">सबसे लोकप्रिय</button>
+      <button class="cf-btn" data-csort="new">सबसे नई</button>
+    </div>
+    <div class="comm-list" id="reelCommList"></div>
+    <div class="comm-input-bar">
+      <img id="commMeAv" src="logo.png" onerror="this.src='logo.png'"/>
+      <input type="text" id="reelCommIn" maxlength="300" placeholder="टिप्पणी करें... / अपने विचार रखें..."/>
+      <button class="comm-send-btn" id="sendReelCommBtn">भेजें</button>
     </div>
   </div>
 </div>
@@ -662,7 +806,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getFirestore,collection,addDoc,deleteDoc,doc,getDoc,setDoc,updateDoc,
-  query,orderBy,onSnapshot,serverTimestamp,arrayUnion,arrayRemove
+  query,orderBy,onSnapshot,serverTimestamp,arrayUnion,arrayRemove,increment
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
@@ -682,12 +826,13 @@ const $=id=>document.getElementById(id);
 // ===== Cloudinary फ्री वीडियो स्टोरेज सेटअप =====
 const CLOUDINARY_CLOUD_NAME = "g3wmuxyw";
 const CLOUDINARY_UPLOAD_PRESET = "bharat_clip";
-
 const OWNER_EMAIL = "bharatpracharak.official@gmail.com";
 
 let curView="all",chip="all",searchQ="",posts=[],profiles={},chTab="all",studioTab="earn";
+let viewTargetUid = null;
+let commentSort = "top";
+let currentComments = [];
 
-// अपलोड ड्राफ्ट स्टेट
 let draft = {
   category:"short", videoFile:null, videoObjUrl:"", imageFile:null, imageData:"",
   thumbData:"", soundFile:null, soundName:"", filter:"none", speed:1,
@@ -699,6 +844,88 @@ let savedIds = JSON.parse(localStorage.getItem("bp_saved")||"[]");
 const badWords=["porn","xxx","nude","sex","nsfw","18+","kill","murder","rape","bomb","abuse",
 "गाली","नंगा","नंगी","अश्लील","मारना","हत्या","बम","आतंक","गंदी","हरामी","कमीना","चूतिया","मादरचोद","बहनचोद"];
 const isUnsafe=t=>badWords.some(w=>(t||"").toLowerCase().includes(w));
+
+// संख्या को हिंदी में छोटा दिखाएं (जैसे 1.6 लाख, 6.1 हज़ार)
+function fmtCount(n){
+  n = Number(n||0);
+  if(n>=100000) return (n/100000).toFixed(1).replace(/\.0$/,"")+" लाख";
+  if(n>=1000) return (n/1000).toFixed(1).replace(/\.0$/,"")+" हज़ार";
+  return String(n);
+}
+function fmtDate(ts){
+  try{
+    const d = ts?.toDate ? ts.toDate() : (ts ? new Date(ts) : new Date());
+    return d.toLocaleDateString("hi-IN",{day:"numeric",month:"short",year:"numeric"});
+  }catch(_){return "नया";}
+}
+
+// ===== अपडेट #3: स्टेप-बाय-स्टेप बैक बटन (History API) =====
+let _popping = false;
+function pushNavState(stateName){
+  if(_popping) return;
+  try{ history.pushState({bpState: stateName}, ""); }catch(_){}
+}
+function closeTopOverlayOrGoBack(){
+  if($("reelCommModal").classList.contains("show")){
+    $("reelCommModal").classList.remove("show");
+    return true;
+  }
+  if($("visModal").style.display==="flex"){
+    $("visModal").style.display="none";
+    return true;
+  }
+  if($("accountModal").style.display==="flex"){
+    $("accountModal").style.display="none";
+    return true;
+  }
+  if($("loginModal").style.display==="flex"){
+    $("loginModal").style.display="none";
+    return true;
+  }
+  if($("channelModal").style.display==="flex"){
+    $("channelModal").style.display="none";
+    return true;
+  }
+  if($("plusMenuModal").style.display==="flex"){
+    $("plusMenuModal").style.display="none";
+    return true;
+  }
+  if($("detailsModal").style.display==="flex"){
+    $("detailsModal").style.display="none";
+    return true;
+  }
+  if($("editorModal").style.display==="flex"){
+    $("editorVideo").pause();
+    $("editorModal").style.display="none";
+    return true;
+  }
+  if($("longWatchModal").style.display==="flex"){
+    $("lwVideo").pause();
+    $("longWatchModal").style.display="none";
+    return true;
+  }
+  if($("reelPlayerModal").style.display==="flex"){
+    $("reelVideo").pause();
+    $("reelPlayerModal").style.display="none";
+    return true;
+  }
+  if(curView==="editProfile"){ go("channel", true); return true; }
+  if(curView==="analytics"){ go("channel", true); return true; }
+  if(curView==="about"){ go("channel", true); return true; }
+  if(curView==="studio"){ go("you", true); return true; }
+  if(curView==="channel"){ go(viewTargetUid && auth.currentUser && viewTargetUid!==auth.currentUser.uid ? "all" : "you", true); return true; }
+  if(curView==="live"){ go("you", true); return true; }
+  if(curView==="you" || curView==="short"){ chip="all"; go("all", true); return true; }
+  return false;
+}
+window.addEventListener("popstate", ()=>{
+  _popping = true;
+  const handled = closeTopOverlayOrGoBack();
+  _popping = false;
+  if(!handled && curView!=="all"){
+    go("all", true);
+  }
+});
 
 // ऐप डाउनलोड / इंस्टॉल
 let deferredPrompt=null;
@@ -718,7 +945,8 @@ $("installBtn").onclick=async()=>{
 getRedirectResult(auth).catch(()=>{});
 
 // व्यू स्विच
-function go(v){
+function go(v, skipPush=false){
+  if(!skipPush && v!==curView) pushNavState(v);
   curView=v;
   document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===v));
   $("chipsBar").style.display=(v==="all"||v==="short")?"flex":"none";
@@ -726,11 +954,15 @@ function go(v){
   $("liveView").style.display=(v==="live")?"block":"none";
   $("youView").style.display=(v==="you")?"block":"none";
   $("channelView").style.display=(v==="channel")?"block":"none";
+  $("analyticsView").style.display=(v==="analytics")?"block":"none";
+  $("aboutView").style.display=(v==="about")?"block":"none";
   $("editProfileView").style.display=(v==="editProfile")?"block":"none";
   $("studioView").style.display=(v==="studio")?"block":"none";
 
   if(v==="you")renderYou();
   else if(v==="channel")renderChannelView();
+  else if(v==="analytics")renderAnalyticsView();
+  else if(v==="about")renderAboutView();
   else if(v==="editProfile")renderEditProfile();
   else if(v==="studio")renderStudio();
   else if(v==="live")renderLiveGate();
@@ -756,13 +988,14 @@ document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
   else go(n);
 });
 
-// ===== + बटन क्रिएट मेन्यू (सीधे गैलरी ओपन करेगा) =====
+// ===== + बटन क्रिएट मेन्यू =====
 function openPlusMenu(){
   const u=auth.currentUser;
   const p=u?(profiles[u.uid]||{}):{};
   const fol=Array.isArray(p.followers)?p.followers.length:0;
   $("plusLiveSub").textContent=fol>=100?"✅ लाइव अनलॉक हो चुका है — अभी लाइव जाएं!":`🔒 100 सब्सक्राइबर के बाद ऑटो अनलॉक (अभी: ${fol}/100)`;
   $("plusMenuModal").style.display="flex";
+  pushNavState("plus");
 }
 $("openPlusBtn").onclick=openPlusMenu;
 $("deskPlusBtn").onclick=openPlusMenu;
@@ -771,7 +1004,7 @@ $("closePlusMenu").onclick=()=>$("plusMenuModal").style.display="none";
 document.querySelectorAll("[data-create]").forEach(btn=>btn.onclick=()=>{
   $("plusMenuModal").style.display="none";
   const u=auth.currentUser;
-  if(!u){$("loginModal").style.display="flex";return;}
+  if(!u){$("loginModal").style.display="flex";pushNavState("login");return;}
   const p=profiles[u.uid]||{};
   if(!p.channelCreated){openChannelSetup();return;}
 
@@ -792,7 +1025,7 @@ document.querySelectorAll("[data-create]").forEach(btn=>btn.onclick=()=>{
   }
 });
 
-// गैलरी से वीडियो चुनते ही 30–60 सेकंड चेक + स्टेप 2 (एडिट व लाइव फ़िल्टर स्क्रीन)
+// गैलरी से वीडियो चुनते ही 30–60 सेकंड चेक + स्टेप 2
 $("galleryVideoIn").onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   const tempUrl=URL.createObjectURL(f);
@@ -829,7 +1062,7 @@ $("galleryVideoIn").onchange=e=>{
   openEditorScreen();
 };
 
-// गैलरी से फ़ोटो चुनते ही स्टेप 2 (एडिट व लाइव फ़िल्टर स्क्रीन) खुलेगी
+// गैलरी से फ़ोटो चुनते ही स्टेप 2
 $("galleryImageIn").onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   draft.imageFile=f;
@@ -874,6 +1107,7 @@ function openEditorScreen(){
     im.style.filter=draft.filter;
   }
   $("editorModal").style.display="flex";
+  pushNavState("editor");
 }
 
 $("edBackBtn").onclick=()=>{$("editorVideo").pause();$("editorModal").style.display="none";};
@@ -991,6 +1225,7 @@ function openDetailsScreen(){
   const labelMap={short:"बी क्लिप अपलोड करें",long:"वीडियो अपलोड करें",photo:"पोस्टर पब्लिश करें",community:"पोस्ट पब्लिश करें"};
   $("finalUploadBtn").textContent=labelMap[draft.category]||"अपलोड करें";
   $("detailsModal").style.display="flex";
+  pushNavState("details");
 }
 
 $("detBackBtn").onclick=()=>{
@@ -1013,7 +1248,7 @@ $("customThumbIn").onchange=e=>{
     };im.src=ev.target.result;
   };r.readAsDataURL(f);
 };
-$("detVisRow").onclick=()=>$("visModal").style.display="flex";
+$("detVisRow").onclick=()=>{$("visModal").style.display="flex";pushNavState("vis");};
 $("closeVisModal").onclick=()=>$("visModal").style.display="none";
 document.querySelectorAll("[data-vis]").forEach(b=>b.onclick=()=>{
   draft.visibility=b.dataset.vis;
@@ -1037,7 +1272,7 @@ $("detAiRow").onclick=()=>{
   $("detAiVal").textContent=draft.isAI==="yes"?"AI द्वारा बनाया गया":"ओरिजिनल कंटेंट";
 };
 
-// ===== Cloudinary पर वीडियो अपलोड करने का फ़ंक्शन =====
+// ===== Cloudinary वीडियो अपलोड =====
 function uploadVideoToCloudinary(file, onProgress){
   return new Promise((resolve, reject)=>{
     const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/video/upload`;
@@ -1071,9 +1306,9 @@ function uploadVideoToCloudinary(file, onProgress){
   });
 }
 
-// फ़ाइनल अपलोड सबमिट (Cloudinary + Firestore)
+// फ़ाइनल अपलोड सबमिट
 $("finalUploadBtn").onclick=async()=>{
-  const u=auth.currentUser;if(!u)return $("loginModal").style.display="flex";
+  const u=auth.currentUser;if(!u){$("loginModal").style.display="flex";pushNavState("login");return;}
   const title=$("detTitleIn").value.trim();
   if(!title)return alert("कृपया टाइटल लिखें।");
   if(!$("detPolicyChk").checked)return alert("कृपया सुरक्षा नियमों वाले बॉक्स पर टिक करें।");
@@ -1102,7 +1337,7 @@ $("finalUploadBtn").onclick=async()=>{
       uid:u.uid,
       authorName:(profiles[u.uid]&&profiles[u.uid].name)||u.displayName||"चैनल",
       authorPhoto:(profiles[u.uid]&&profiles[u.uid].photo)||u.photoURL||"",
-      likes:[],createdAt:serverTimestamp()
+      likes:[],views:0,shares:0,commentsCount:0,createdAt:serverTimestamp()
     });
 
     $("detailsModal").style.display="none";
@@ -1116,7 +1351,134 @@ $("finalUploadBtn").onclick=async()=>{
   }
 };
 
-// ===== फुल-स्क्रीन Facebook Reels स्टाइल "बी क्लिप" प्लेयर लॉजिक =====
+// ===== पोस्ट खोलने का स्मार्ट फ़ंक्शन (लॉन्ग -> वॉच पेज, बी क्लिप -> रील्स प्लेयर) =====
+function openPost(p){
+  activeReelPost = p;
+  // व्यू काउंट +1 करें
+  if(p.id){
+    updateDoc(doc(db,"posts",p.id),{views:increment(1)}).catch(()=>{});
+  }
+  if(p.category==="short"){
+    openReelPlayer(p);
+  }else{
+    openLongWatchPage(p);
+  }
+}
+
+// ===== नया लॉन्ग वीडियो वॉच पेज (अपडेट #4) =====
+function openLongWatchPage(p){
+  activeReelPost = p;
+  const prof = profiles[p.uid]||{};
+  const me = auth.currentUser;
+  const likes = Array.isArray(p.likes)?p.likes:[];
+  const fol = Array.isArray(prof.followers)?prof.followers:[];
+  const views = Number(p.views||0)+1;
+
+  const lv=$("lwVideo"), li=$("lwImg");
+  if(p.mediaUrl && (!p.photoData || /\.(mp4|webm|ogg|mov)/i.test(p.mediaUrl) || p.mediaUrl.includes("cloudinary.com"))){
+    li.style.display="none"; lv.style.display="block";
+    lv.src=p.mediaUrl;
+    lv.style.filter=p.filter||"none";
+    lv.playbackRate=Number(p.speed||1);
+    lv.play().catch(()=>{});
+  }else{
+    lv.style.display="none"; lv.pause();
+    li.style.display="block";
+    li.src=p.photoData||p.thumbData||"logo.png";
+    li.style.filter=p.filter||"none";
+  }
+
+  $("lwTitle").textContent = p.title || "भारत प्रचारक वीडियो";
+  $("lwMeta").innerHTML = `${fmtCount(views)} व्यू • ${fmtDate(p.createdAt)} <span class="more" id="lwMoreInfo">...ज़्यादा जानकारी</span>`;
+  $("lwChAv").src = prof.photo || p.authorPhoto || "logo.png";
+  $("lwChName").textContent = prof.name || p.authorName || "चैनल";
+  $("lwChSubs").textContent = `${fmtCount(fol.length)} सदस्य`;
+
+  const isFol = Boolean(me && fol.includes(me.uid));
+  $("lwSubBtn").textContent = isFol ? "सदस्य ✓" : "सदस्य बनें";
+  $("lwSubBtn").classList.toggle("on", isFol);
+
+  $("lwLikeCnt").textContent = fmtCount(likes.length);
+  $("lwLikeBtn").classList.toggle("on", Boolean(me && likes.includes(me.uid)));
+
+  const isSaved = savedIds.includes(p.id);
+  $("lwSaveLbl").textContent = isSaved ? "सेव ✓" : "सेव";
+  $("lwSaveBtn").classList.toggle("on", isSaved);
+
+  $("lwCommCnt").textContent = p.commentsCount || 0;
+  $("lwCommSample").innerHTML = `<img src="${me?.photoURL||'logo.png'}" onerror="this.src='logo.png'"/><span>${p.text ? p.text.slice(0,42) : "पहली टिप्पणी लिखें..."}</span>`;
+
+  $("lwMoreInfo").onclick = ()=>{
+    alert(`${p.title||""}\n\n${p.text||"कोई अतिरिक्त ब्यौरा नहीं है।"}${p.location?"\n📍 "+p.location:""}`);
+  };
+  $("lwChClick").onclick = ()=>{
+    $("lwVideo").pause();
+    $("longWatchModal").style.display="none";
+    viewTargetUid = p.uid;
+    chTab="all";
+    go("channel");
+  };
+
+  $("longWatchModal").style.display="flex";
+  pushNavState("longWatch");
+  listenCommentsPreview(p.id);
+}
+
+let unsubPreview = null;
+function listenCommentsPreview(postId){
+  if(unsubPreview) unsubPreview();
+  unsubPreview = onSnapshot(query(collection(db,"posts",postId,"comments"),orderBy("createdAt","desc")), snap=>{
+    $("lwCommCnt").textContent = snap.size;
+    $("reelCommCnt").textContent = snap.size;
+    if(snap.size>0){
+      const first = snap.docs[0].data();
+      $("lwCommSample").innerHTML = `<img src="${first.authorPhoto||'logo.png'}" onerror="this.src='logo.png'"/><span><b>${first.authorName||'यूज़र'}:</b> ${(first.text||'').slice(0,55)}</span>`;
+    }else{
+      $("lwCommSample").innerHTML = `<img src="logo.png" onerror="this.src='logo.png'"/><span>अभी कोई टिप्पणी नहीं है। पहली टिप्पणी लिखें...</span>`;
+    }
+  });
+}
+
+$("lwBackBtn").onclick=()=>{ $("lwVideo").pause(); $("longWatchModal").style.display="none"; };
+$("lwSubBtn").onclick=async()=>{
+  const me=auth.currentUser;if(!me){$("loginModal").style.display="flex";pushNavState("login");return;}
+  if(!activeReelPost||!activeReelPost.uid)return;
+  const targetUid=activeReelPost.uid;
+  const prof=profiles[targetUid]||{};
+  const fol=Array.isArray(prof.followers)?prof.followers:[];
+  const isFol=fol.includes(me.uid);
+  await updateDoc(doc(db,"profiles",targetUid),{followers:isFol?arrayRemove(me.uid):arrayUnion(me.uid)});
+  $("lwSubBtn").textContent=!isFol?"सदस्य ✓":"सदस्य बनें";
+  $("lwSubBtn").classList.toggle("on",!isFol);
+};
+$("lwLikeBtn").onclick=async()=>{
+  const me=auth.currentUser;if(!me){$("loginModal").style.display="flex";pushNavState("login");return;}
+  if(!activeReelPost)return;
+  const likes=Array.isArray(activeReelPost.likes)?activeReelPost.likes:[];
+  const liked=likes.includes(me.uid);
+  await updateDoc(doc(db,"posts",activeReelPost.id),{likes:liked?arrayRemove(me.uid):arrayUnion(me.uid)});
+  activeReelPost.likes=liked?likes.filter(id=>id!==me.uid):[...likes,me.uid];
+  $("lwLikeCnt").textContent=fmtCount(activeReelPost.likes.length);
+  $("lwLikeBtn").classList.toggle("on",!liked);
+};
+$("lwDislikeBtn").onclick=()=>{ $("lwDislikeBtn").classList.toggle("on"); };
+$("lwShareBtn").onclick=()=>{
+  if(activeReelPost?.id) updateDoc(doc(db,"posts",activeReelPost.id),{shares:increment(1)}).catch(()=>{});
+  if(navigator.share)navigator.share({title:activeReelPost?.title||"भारत प्रचारक",url:location.href}).catch(()=>{});
+  else{navigator.clipboard?.writeText(location.href);alert("लिंक कॉपी हो गया!");}
+};
+$("lwSaveBtn").onclick=()=>{
+  if(!activeReelPost)return;
+  if(savedIds.includes(activeReelPost.id))savedIds=savedIds.filter(x=>x!==activeReelPost.id);
+  else savedIds.push(activeReelPost.id);
+  localStorage.setItem("bp_saved",JSON.stringify(savedIds));
+  const isSaved=savedIds.includes(activeReelPost.id);
+  $("lwSaveLbl").textContent=isSaved?"सेव ✓":"सेव";
+  $("lwSaveBtn").classList.toggle("on",isSaved);
+};
+$("lwCommOpenBtn").onclick=()=>openCommentsSheet();
+
+// ===== फुल-स्क्रीन Facebook Reels स्टाइल "बी क्लिप" प्लेयर =====
 function openReelPlayer(p){
   activeReelPost=p;
   const prof=profiles[p.uid]||{};
@@ -1146,7 +1508,7 @@ function openReelPlayer(p){
   $("reelChAv").src=prof.photo||p.authorPhoto||"logo.png";
   $("reelChName").textContent=prof.name||p.authorName||"चैनल";
   $("reelTitleTxt").textContent=(p.title||"")+(p.text?" • "+p.text:"");
-  $("reelLikeCnt").textContent=likes.length;
+  $("reelLikeCnt").textContent=fmtCount(likes.length);
   $("reelLikeBtn").classList.toggle("on",Boolean(me&&likes.includes(me.uid)));
 
   const isFol=Boolean(me&&fol.includes(me.uid));
@@ -1158,6 +1520,8 @@ function openReelPlayer(p){
   $("reelSaveBtn").classList.toggle("on",isSaved);
 
   $("reelPlayerModal").style.display="flex";
+  pushNavState("reel");
+  listenCommentsPreview(p.id);
 }
 
 $("reelVideo").onclick=()=>{
@@ -1170,17 +1534,17 @@ $("reelMuteBtn").onclick=()=>{
   $("reelMuteBtn").textContent=v.muted?"🔇":"🔊";
 };
 $("reelLikeBtn").onclick=async()=>{
-  const me=auth.currentUser;if(!me){$("loginModal").style.display="flex";return;}
+  const me=auth.currentUser;if(!me){$("loginModal").style.display="flex";pushNavState("login");return;}
   if(!activeReelPost)return;
   const likes=Array.isArray(activeReelPost.likes)?activeReelPost.likes:[];
   const liked=likes.includes(me.uid);
   await updateDoc(doc(db,"posts",activeReelPost.id),{likes:liked?arrayRemove(me.uid):arrayUnion(me.uid)});
   activeReelPost.likes=liked?likes.filter(id=>id!==me.uid):[...likes,me.uid];
-  $("reelLikeCnt").textContent=activeReelPost.likes.length;
+  $("reelLikeCnt").textContent=fmtCount(activeReelPost.likes.length);
   $("reelLikeBtn").classList.toggle("on",!liked);
 };
 $("reelFollowBtn").onclick=async()=>{
-  const me=auth.currentUser;if(!me){$("loginModal").style.display="flex";return;}
+  const me=auth.currentUser;if(!me){$("loginModal").style.display="flex";pushNavState("login");return;}
   if(!activeReelPost||!activeReelPost.uid)return;
   const targetUid=activeReelPost.uid;
   const prof=profiles[targetUid]||{};
@@ -1191,6 +1555,7 @@ $("reelFollowBtn").onclick=async()=>{
   $("reelFollowBtn").classList.toggle("on",!isFol);
 };
 $("reelShareBtn").onclick=()=>{
+  if(activeReelPost?.id) updateDoc(doc(db,"posts",activeReelPost.id),{shares:increment(1)}).catch(()=>{});
   if(navigator.share)navigator.share({title:activeReelPost?.title||"भारत प्रचारक",url:location.href}).catch(()=>{});
   else{navigator.clipboard?.writeText(location.href);alert("लिंक कॉपी हो गया!");}
 };
@@ -1204,40 +1569,112 @@ $("reelSaveBtn").onclick=()=>{
   $("reelSaveBtn").classList.toggle("on",isSaved);
 };
 
-// बी क्लिप कमेंट बॉक्स
+// ===== नया YouTube जैसा कमेंट बॉक्स (लॉन्ग + बी क्लिप) =====
 let unsubReelComm=null;
-$("reelCommBtn").onclick=()=>{
-  if(!activeReelPost)return;
-  $("reelCommModal").style.display="flex";
-  if(unsubReelComm)unsubReelComm();
-  unsubReelComm=onSnapshot(query(collection(db,"posts",activeReelPost.id,"comments"),orderBy("createdAt","asc")),snap=>{
-    const b=$("reelCommList");b.innerHTML="";
-    $("reelCommCnt").textContent=snap.size;
-    if(!snap.size){b.innerHTML=`<div style="color:#aaa;text-align:center;padding:14px;">अभी कोई कमेंट नहीं है। पहला कमेंट करें!</div>`;return;}
-    snap.forEach(d=>{
-      const x=d.data(),div=document.createElement("div");div.className="c-msg";
-      const s=document.createElement("b");s.textContent=(x.authorName||"यूज़र")+": ";
-      div.appendChild(s);div.appendChild(document.createTextNode(x.text||""));b.appendChild(div);
-    });
-    b.scrollTop=b.scrollHeight;
+function openCommentsSheet(){
+  if(!activeReelPost) return;
+  const me = auth.currentUser;
+  const myP = me ? (profiles[me.uid]||{}) : {};
+  $("commMeAv").src = myP.photo || me?.photoURL || "logo.png";
+  $("reelCommModal").classList.add("show");
+  pushNavState("comments");
+
+  if(unsubReelComm) unsubReelComm();
+  unsubReelComm = onSnapshot(query(collection(db,"posts",activeReelPost.id,"comments"),orderBy("createdAt","desc")), snap=>{
+    currentComments = [];
+    snap.forEach(d=>currentComments.push({id:d.id,...d.data()}));
+    $("commHeaderCnt").textContent = currentComments.length;
+    $("reelCommCnt").textContent = currentComments.length;
+    $("lwCommCnt").textContent = currentComments.length;
+    renderCommentsList();
   });
-};
-$("closeReelComm").onclick=()=>$("reelCommModal").style.display="none";
+}
+function renderCommentsList(){
+  const b = $("reelCommList"); b.innerHTML = "";
+  const me = auth.currentUser;
+  if(!currentComments.length){
+    b.innerHTML = `<div style="color:#aaa;text-align:center;padding:24px 12px;font-size:.88rem;">अभी कोई टिप्पणी नहीं है। पहली टिप्पणी आप लिखें!</div>`;
+    return;
+  }
+  const list = [...currentComments];
+  if(commentSort==="top"){
+    list.sort((a,b)=>(Array.isArray(b.likes)?b.likes.length:0)-(Array.isArray(a.likes)?a.likes.length:0));
+  }
+  list.forEach(x=>{
+    const likes = Array.isArray(x.likes)?x.likes:[];
+    const liked = me && likes.includes(me.uid);
+    const replies = Array.isArray(x.replies)?x.replies:[];
+    const item = document.createElement("div");
+    item.className = "cm-item";
+    item.innerHTML = `
+      <img class="cm-av" src="${x.authorPhoto||'logo.png'}" onerror="this.src='logo.png'"/>
+      <div class="cm-body">
+        <div class="cm-meta"><b>${x.authorName||'यूज़र'}</b> • ${fmtDate(x.createdAt)}</div>
+        <div class="cm-text"></div>
+        <div class="cm-acts">
+          <button class="cm-act-btn c-like ${liked?'on':''}">👍 ${likes.length}</button>
+          <button class="cm-act-btn c-reply">💬 जवाब दें</button>
+        </div>
+        ${replies.length ? `<div class="cm-replies">${replies.map(r=>`<div style="margin-top:4px;"><b>${r.authorName||'यूज़र'}:</b> ${r.text||''}</div>`).join("")}</div>` : ""}
+      </div>
+    `;
+    item.querySelector(".cm-text").textContent = x.text || "";
+    item.querySelector(".c-like").onclick = async()=>{
+      if(!me){$("loginModal").style.display="flex";pushNavState("login");return;}
+      await updateDoc(doc(db,"posts",activeReelPost.id,"comments",x.id),{
+        likes: liked ? arrayRemove(me.uid) : arrayUnion(me.uid)
+      });
+    };
+    item.querySelector(".c-reply").onclick = async()=>{
+      if(!me){$("loginModal").style.display="flex";pushNavState("login");return;}
+      const rt = prompt(`${x.authorName||'यूज़र'} को जवाब लिखें:`);
+      if(!rt || !rt.trim()) return;
+      if(isUnsafe(rt)) return alert("सुरक्षा चेतावनी: यह शब्द ब्लॉक है।");
+      await updateDoc(doc(db,"posts",activeReelPost.id,"comments",x.id),{
+        replies: arrayUnion({
+          text: rt.trim(),
+          authorName: (profiles[me.uid]&&profiles[me.uid].name)||me.displayName||"यूज़र"
+        })
+      });
+    };
+    b.appendChild(item);
+  });
+}
+
+document.querySelectorAll("[data-csort]").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll("[data-csort]").forEach(x=>x.classList.remove("active"));
+    btn.classList.add("active");
+    commentSort = btn.dataset.csort;
+    renderCommentsList();
+  };
+});
+
+$("reelCommBtn").onclick=()=>openCommentsSheet();
+$("closeReelComm").onclick=()=>$("reelCommModal").classList.remove("show");
+$("reelCommModal").addEventListener("click",e=>{
+  if(e.target===$("reelCommModal")) $("reelCommModal").classList.remove("show");
+});
 $("sendReelCommBtn").onclick=async()=>{
-  const u=auth.currentUser;if(!u){$("loginModal").style.display="flex";return;}
+  const u=auth.currentUser;if(!u){$("loginModal").style.display="flex";pushNavState("login");return;}
   if(!activeReelPost)return;
   const m=$("reelCommIn").value.trim();if(!m)return;
-  if(isUnsafe(m))return alert("सुरक्षा चेतावनी: यह कमेंट ब्लॉक है।");
+  if(isUnsafe(m))return alert("सुरक्षा चेतावनी: यह टिप्पणी ब्लॉक है।");
   await addDoc(collection(db,"posts",activeReelPost.id,"comments"),{
-    text:m,authorName:(profiles[u.uid]&&profiles[u.uid].name)||u.displayName||"यूज़र",uid:u.uid,createdAt:serverTimestamp()
+    text:m,
+    authorName:(profiles[u.uid]&&profiles[u.uid].name)||u.displayName||"यूज़र",
+    authorPhoto:(profiles[u.uid]&&profiles[u.uid].photo)||u.photoURL||"",
+    uid:u.uid,likes:[],replies:[],createdAt:serverTimestamp()
   });
+  await updateDoc(doc(db,"posts",activeReelPost.id),{commentsCount:increment(1)}).catch(()=>{});
   $("reelCommIn").value="";
 };
+$("reelCommIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendReelCommBtn").click();});
 
 $("plusLiveBtn").onclick=()=>{
   $("plusMenuModal").style.display="none";
   const u=auth.currentUser;
-  if(!u){$("loginModal").style.display="flex";return;}
+  if(!u){$("loginModal").style.display="flex";pushNavState("login");return;}
   const p=profiles[u.uid]||{};
   const fol=Array.isArray(p.followers)?p.followers.length:0;
   if(fol<100){
@@ -1268,9 +1705,10 @@ function openAccountMenu(){
     $("accIncogText").textContent="गुप्त मोड पहले से चालू है";
   }
   $("accountModal").style.display="flex";
+  pushNavState("account");
 }
 $("closeAccountModal").onclick=()=>$("accountModal").style.display="none";
-$("accAddBtn").onclick=()=>{$("accountModal").style.display="none";$("loginModal").style.display="flex";};
+$("accAddBtn").onclick=()=>{$("accountModal").style.display="none";$("loginModal").style.display="flex";pushNavState("login");};
 $("accIncogBtn").onclick=async()=>{
   $("accountModal").style.display="none";
   if(auth.currentUser){await signOut(auth);go("all");}
@@ -1310,6 +1748,7 @@ function openChannelSetup(){
   $("newChBio").value=p.description||"";
   $("chErr").textContent="";
   $("channelModal").style.display="flex";
+  pushNavState("channelSetup");
 }
 $("closeChannelModal").onclick=()=>$("channelModal").style.display="none";
 $("saveChannelBtn").onclick=async()=>{
@@ -1328,6 +1767,8 @@ $("saveChannelBtn").onclick=async()=>{
   const data={
     name,handle,photo:(profiles[u.uid]&&profiles[u.uid].photo)||u.photoURL||"",email:u.email||"",
     channelCreated:true,description,communityEnabled:true,privateSubs:false,
+    country:"भारत",extraLinkTitle:"",extraLinkUrl:"",phoneVerified:true,
+    joinedAt: serverTimestamp(),
     followers:[],watchHours:0,shortViews:0,earningsINR:0
   };
   try{
@@ -1353,7 +1794,9 @@ onAuthStateChanged(auth,async u=>{
           name:u.displayName||"नया उपयोगकर्ता",
           handle:"@"+((u.displayName||"user").replace(/\s+/g,"").toLowerCase()||"user"),
           photo:u.photoURL||"",banner:"",email:u.email||"",channelCreated:false,
-          description:"",communityEnabled:true,privateSubs:false,
+          description:"",country:"भारत",extraLinkTitle:"",extraLinkUrl:"",phoneVerified:true,
+          joinedAt:serverTimestamp(),
+          communityEnabled:true,privateSubs:false,
           followers:[],watchHours:0,shortViews:0,earningsINR:0
         });
         $("navAvatar").src=u.photoURL||"logo.png";
@@ -1363,7 +1806,7 @@ onAuthStateChanged(auth,async u=>{
       }
     }catch(_){$("navAvatar").src=u.photoURL||"logo.png";}
   }else{$("navAvatar").src="logo.png";}
-  go(curView);
+  go(curView, true);
 });
 
 onSnapshot(collection(db,"profiles"),snap=>{
@@ -1372,6 +1815,8 @@ onSnapshot(collection(db,"profiles"),snap=>{
   if(u&&profiles[u.uid]&&profiles[u.uid].photo){$("navAvatar").src=profiles[u.uid].photo;}
   if(curView==="you")renderYou();
   else if(curView==="channel")renderChannelView();
+  else if(curView==="analytics")renderAnalyticsView();
+  else if(curView==="about")renderAboutView();
   else if(curView==="studio")renderStudio();
   else if(curView==="live")renderLiveGate();
   else if(curView==="all"||curView==="short")renderFeed();
@@ -1380,6 +1825,8 @@ onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc")),snap=>{
   posts=[];snap.forEach(d=>posts.push({id:d.id,...d.data()}));
   if(curView==="you")renderYou();
   else if(curView==="channel")renderChannelView();
+  else if(curView==="analytics")renderAnalyticsView();
+  else if(curView==="about")renderAboutView();
   else if(curView==="studio")renderStudio();
   else if(curView==="all"||curView==="short")renderFeed();
 });
@@ -1400,7 +1847,6 @@ function renderFeed(){
   const box=$("feedView");box.innerHTML="";
   const me=auth.currentUser;
 
-  // प्राइवेसी फ़िल्टर (निजी / सिर्फ़ सब्सक्राइबर)
   let list=posts.filter(p=>{
     const vis=p.visibility||"सार्वजनिक";
     if(vis==="निजी") return Boolean(me && p.uid===me.uid);
@@ -1435,7 +1881,7 @@ function renderFeed(){
       const c=document.createElement("div");c.className="s-card";
       c.innerHTML=`${thumbHTML(p)}<div class="s-over"><b style="font-size:.86rem;"></b><div style="font-size:.74rem;color:#ccc;">${prof.name||p.authorName||'चैनल'} • ❤️ ${likes.length}</div></div>`;
       c.querySelector("b").textContent=p.title||"बी क्लिप";
-      c.onclick=()=>openReelPlayer(p);
+      c.onclick=()=>openPost(p);
       wrap.appendChild(c);return;
     }
 
@@ -1447,7 +1893,7 @@ function renderFeed(){
         <img class="av" src="${prof.photo||p.authorPhoto||'logo.png'}" onerror="this.src='logo.png'"/>
         <div style="flex:1">
           <div class="v-title"></div>
-          <div class="v-meta">${prof.name||p.authorName||'चैनल'} • ${fol.length} सब्सक्राइबर</div>
+          <div class="v-meta">${prof.name||p.authorName||'चैनल'} • ${fmtCount(p.views||0)} व्यू • ${fol.length} सब्सक्राइबर</div>
         </div>
       </div>
       <div class="v-acts">
@@ -1456,13 +1902,22 @@ function renderFeed(){
         <button class="abtn cm">💬 कमेंट</button>
       </div>`;
     c.querySelector(".v-title").textContent=p.title||p.text||"भारत प्रचारक वीडियो";
-    c.querySelector(".v-thumb").onclick=()=>openReelPlayer(p);
+    c.querySelector(".v-thumb").onclick=()=>openPost(p);
+    c.querySelector(".v-info .av").onclick=e=>{
+      e.stopPropagation();
+      viewTargetUid = p.uid;
+      chTab="all";
+      go("channel");
+    };
     c.querySelector(".lk").onclick=async()=>{
-      if(!me){$("loginModal").style.display="flex";return;}
+      if(!me){$("loginModal").style.display="flex";pushNavState("login");return;}
       await updateDoc(doc(db,"posts",p.id),{likes:liked?arrayRemove(me.uid):arrayUnion(me.uid)});
     };
-    c.querySelector(".sh").onclick=()=>{navigator.clipboard?.writeText(location.href);alert("लिंक कॉपी हो गया!");};
-    c.querySelector(".cm").onclick=()=>openReelPlayer(p);
+    c.querySelector(".sh").onclick=()=>{
+      updateDoc(doc(db,"posts",p.id),{shares:increment(1)}).catch(()=>{});
+      navigator.clipboard?.writeText(location.href);alert("लिंक कॉपी हो गया!");
+    };
+    c.querySelector(".cm").onclick=()=>{ openPost(p); setTimeout(()=>openCommentsSheet(),150); };
     wrap.appendChild(c);
   });
   box.appendChild(wrap);
@@ -1473,36 +1928,45 @@ function renderLiveGate(){
   $("liveGateMsg").textContent=me?(fol>=100?"✅ लाइव स्ट्रीमिंग चालू है (100+ सब्सक्राइबर ऑटो अनलॉक)।":`🔒 लाइव ऑटो अनलॉक के लिए 100 सब्सक्राइबर चाहिए (अभी: ${fol}/100)।`):"🔒 चैट करने के लिए पहले 'आप' में जाकर अपना खाता जोड़ें।";
 }
 
-// ===== "चैनल देखें" पेज =====
+// ===== "चैनल देखें" पेज (अपडेट #1 & #2) =====
 function renderChannelView(){
-  const box=$("channelView"),u=auth.currentUser;
-  if(!u){go("you");return;}
-  const p=profiles[u.uid]||{};
+  const box=$("channelView"), me=auth.currentUser;
+  const targetUid = viewTargetUid || (me && me.uid);
+  if(!targetUid){go("you");return;}
+  const isMyChannel = Boolean(me && targetUid===me.uid);
+  const p=profiles[targetUid]||{};
   const fol=Array.isArray(p.followers)?p.followers.length:0;
-  const myPosts=posts.filter(x=>x.uid===u.uid);
+  const myPosts=posts.filter(x=>x.uid===targetUid);
   const tabPosts=chTab==="all"?myPosts:myPosts.filter(x=>chTab==="community"?(x.category==="community"||x.category==="text"):x.category===chTab);
+  const isFol = Boolean(me && Array.isArray(p.followers) && p.followers.includes(me.uid));
 
   box.innerHTML=`
     <div class="you-top">
       <button class="ep-ico" id="chBackBtn">←</button>
-      <b style="flex:1;font-size:1rem;">${p.name||u.displayName||'मेरा चैनल'}</b>
+      <b style="flex:1;font-size:1rem;">${p.name||'मेरा चैनल'}</b>
     </div>
     <div class="ch-banner"><img src="${p.banner||'logo.png'}" alt=""/></div>
     <div class="ch-head">
-      <img src="${p.photo||u.photoURL||'logo.png'}" onerror="this.src='logo.png'"/>
+      <img src="${p.photo||'logo.png'}" onerror="this.src='logo.png'"/>
       <div style="flex:1">
-        <h2 style="font-size:1.3rem;">${p.name||u.displayName||'नया चैनल'}</h2>
-        <div style="color:#aaa;font-size:.82rem;margin-top:2px;">${p.handle||'@creator'} • ${fol} सदस्य • ${myPosts.length} अपलोड</div>
+        <h2 style="font-size:1.3rem;">${p.name||'नया चैनल'}</h2>
+        <div style="color:#aaa;font-size:.82rem;margin-top:2px;">${p.handle||'@creator'} • ${fmtCount(fol)} सदस्य • ${myPosts.length} अपलोड</div>
       </div>
     </div>
-    <div class="ch-bio">${p.description||'चैनल पर आपका स्वागत है। अपने बारे में लिखने के लिए प्रोफ़ाइल में बदलाव करें।'}</div>
+    <div class="ch-bio" id="chAboutTrigger">
+      ${(p.description||'चैनल पर आपका स्वागत है। अपने बारे में लिखने के लिए प्रोफ़ाइल में बदलाव करें।').slice(0,95)} <span class="ch-more">...और देखें</span>
+    </div>
+    ${p.extraLinkUrl ? `<div class="ch-link-line">🔗 <a href="${p.extraLinkUrl}" target="_blank" style="color:#3ea6ff;text-decoration:none;">${p.extraLinkTitle||p.extraLinkUrl}</a></div>` : ""}
     <div class="you-btns">
-      <button class="btn-pill-dark" id="chStatsBtn">📊 आंकड़े</button>
-      <button class="btn-pill-light" id="chGoEditBtn">✏️ चैनल की प्रोफ़ाइल में बदलाव</button>
+      ${isMyChannel
+        ? `<button class="btn-pill-dark" id="chStatsBtn">📊 आंकड़े</button>
+           <button class="btn-pill-light" id="chGoEditBtn">✏️ चैनल की प्रोफ़ाइल में बदलाव</button>`
+        : `<button class="btn-pill-light" id="chSubOtherBtn">${isFol?'सदस्य ✓':'सदस्य बनें'}</button>`
+      }
     </div>
     <div class="you-btns" style="padding-top:0;">
       <button class="btn-pill-dark" id="chCommBtn">👥 कम्यूनिटी</button>
-      <button class="btn-pill-dark" id="chLiveBtn">${fol>=100?'🔴 लाइव जाएं':'🔒 लाइव (100 पर अनलॉक)'}</button>
+      ${isMyChannel ? `<button class="btn-pill-dark" id="chLiveBtn">${fol>=100?'🔴 लाइव जाएं':'🔒 लाइव (100 पर अनलॉक)'}</button>` : ""}
     </div>
     <div class="ch-tabs">
       <button class="ch-tab ${chTab==='all'?'active':''}" data-ct="all">होम पेज</button>
@@ -1513,11 +1977,16 @@ function renderChannelView(){
     <div id="chPostsArea" class="feed-grid"></div>
   `;
 
-  $("chBackBtn").onclick=()=>go("you");
-  $("chStatsBtn").onclick=()=>{studioTab="ana";go("studio");};
-  $("chGoEditBtn").onclick=()=>go("editProfile");
+  $("chBackBtn").onclick=()=>closeTopOverlayOrGoBack();
+  $("chAboutTrigger").onclick=()=>go("about");
+  if($("chStatsBtn"))$("chStatsBtn").onclick=()=>go("analytics");
+  if($("chGoEditBtn"))$("chGoEditBtn").onclick=()=>go("editProfile");
+  if($("chSubOtherBtn"))$("chSubOtherBtn").onclick=async()=>{
+    if(!me){$("loginModal").style.display="flex";pushNavState("login");return;}
+    await updateDoc(doc(db,"profiles",targetUid),{followers:isFol?arrayRemove(me.uid):arrayUnion(me.uid)});
+  };
   $("chCommBtn").onclick=()=>{chTab="community";renderChannelView();};
-  $("chLiveBtn").onclick=()=>{
+  if($("chLiveBtn"))$("chLiveBtn").onclick=()=>{
     if(fol<100){alert(`🔒 100 सब्सक्राइबर पूरे होते ही लाइव ऑटो अनलॉक हो जाएगा (अभी: ${fol}/100)।`);return;}
     go("live");
   };
@@ -1525,18 +1994,150 @@ function renderChannelView(){
 
   const area=$("chPostsArea");
   if(!tabPosts.length){
-    area.innerHTML=`<div class="notice">इस टैब में अभी कोई पोस्ट नहीं है। <b>+</b> दबाकर अपलोड करें।</div>`;
+    area.innerHTML=`<div class="notice">इस टैब में अभी कोई पोस्ट नहीं है।</div>`;
   }else{
     tabPosts.forEach(pt=>{
       const c=document.createElement("div");c.className="v-card";
       c.innerHTML=`<div class="v-thumb">${thumbHTML(pt)}</div><div class="v-info"><div class="v-title">${pt.title||pt.text||'पोस्ट'}</div></div>`;
-      c.onclick=()=>openReelPlayer(pt);
+      c.onclick=()=>openPost(pt);
       area.appendChild(c);
     });
   }
 }
 
-// ===== "चैनल की प्रोफ़ाइल में बदलाव" पेज =====
+// ===== नया Analytics (आंकड़े) डैशबोर्ड पेज (अपडेट #1 & #2) =====
+function renderAnalyticsView(){
+  const box=$("analyticsView"), me=auth.currentUser;
+  const targetUid = viewTargetUid || (me && me.uid);
+  if(!targetUid){go("you");return;}
+  const p = profiles[targetUid]||{};
+  const fol = Array.isArray(p.followers)?p.followers.length:0;
+  const myPosts = posts.filter(x=>x.uid===targetUid);
+
+  const totalViews = myPosts.reduce((s,pt)=>s+Number(pt.views||0),0);
+  const totalLikes = myPosts.reduce((s,pt)=>s+(Array.isArray(pt.likes)?pt.likes.length:0),0);
+  const totalComments = myPosts.reduce((s,pt)=>s+Number(pt.commentsCount||0),0);
+  const totalShares = myPosts.reduce((s,pt)=>s+Number(pt.shares||0),0);
+
+  const latestVideo = myPosts.find(x=>x.category==="long") || myPosts[0];
+  const topShorts = myPosts.filter(x=>x.category==="short").sort((a,b)=>Number(b.views||0)-Number(a.views||0));
+
+  box.innerHTML = `
+    <div class="you-top">
+      <button class="ep-ico" id="anaBackBtn">←</button>
+      <b style="flex:1;font-size:1.05rem;">Analytics</b>
+    </div>
+    <div class="ana-wrap">
+      <h2 style="font-size:1.5rem;font-weight:900;">Analytics</h2>
+      <div style="font-size:.82rem;color:#aaa;">अब तक का कुल डेटा</div>
+
+      <div class="ana-sub-row">
+        <img src="${p.photo||'logo.png'}" onerror="this.src='logo.png'"/>
+        <div>
+          <div class="ana-sub-cnt">${fol.toLocaleString("en-IN")}</div>
+          <div style="font-size:.84rem;color:#aaa;">सदस्य</div>
+        </div>
+      </div>
+
+      <div class="ana-metrics">
+        <div class="ana-m-item">
+          <span class="ana-m-ico">👁️</span>
+          <div class="ana-m-val">${fmtCount(totalViews)}</div>
+          <div class="ana-m-lbl">व्यू</div>
+        </div>
+        <div class="ana-m-item">
+          <span class="ana-m-ico">👍</span>
+          <div class="ana-m-val">${fmtCount(totalLikes)}</div>
+          <div class="ana-m-lbl">पसंद</div>
+        </div>
+        <div class="ana-m-item">
+          <span class="ana-m-ico">💬</span>
+          <div class="ana-m-val">${fmtCount(totalComments)}</div>
+          <div class="ana-m-lbl">टिप्पणियां</div>
+        </div>
+        <div class="ana-m-item">
+          <span class="ana-m-ico">↗️</span>
+          <div class="ana-m-val">${fmtCount(totalShares)}</div>
+          <div class="ana-m-lbl">शेयर</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.05rem;font-weight:800;">नया वीडियो</h3>
+      ${latestVideo
+        ? `<div class="ana-latest-card" id="anaLatestClick">
+             <div class="lt">${thumbHTML(latestVideo)}</div>
+             <div class="ana-latest-info">
+               <div style="font-size:.96rem;font-weight:800;margin-bottom:4px;">${latestVideo.title||'वीडियो'}</div>
+               <div style="font-size:.82rem;color:#aaa;">${fmtDate(latestVideo.createdAt)} • 👁️ ${fmtCount(latestVideo.views||0)} व्यू</div>
+             </div>
+           </div>`
+        : `<div class="notice" style="padding:14px;">अभी कोई वीडियो अपलोड नहीं किया गया है।</div>`
+      }
+
+      <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:6px;">सबसे ज़्यादा देखे गए शॉर्ट वीडियो (बी क्लिप)</h3>
+      ${topShorts.length
+        ? `<div class="ana-hscroll" id="anaShortsRow">
+             ${topShorts.map((sp,i)=>`
+               <div class="ana-short-item" data-sidx="${i}">
+                 ${thumbHTML(sp)}
+                 <div class="ana-short-ov">👁️ ${fmtCount(sp.views||0)}</div>
+               </div>`).join("")}
+           </div>`
+        : `<div style="font-size:.84rem;color:#aaa;padding:10px 0;">अभी कोई बी क्लिप अपलोड नहीं है।</div>`
+      }
+    </div>
+  `;
+
+  $("anaBackBtn").onclick=()=>closeTopOverlayOrGoBack();
+  if($("anaLatestClick") && latestVideo){
+    $("anaLatestClick").onclick=()=>openPost(latestVideo);
+  }
+  box.querySelectorAll("[data-sidx]").forEach(el=>{
+    el.onclick=()=>openPost(topShorts[Number(el.dataset.sidx)]);
+  });
+}
+
+// ===== नया चैनल ब्यौरा (About) पेज (अपडेट #2) =====
+function renderAboutView(){
+  const box=$("aboutView"), me=auth.currentUser;
+  const targetUid = viewTargetUid || (me && me.uid);
+  if(!targetUid){go("you");return;}
+  const p = profiles[targetUid]||{};
+  const myPosts = posts.filter(x=>x.uid===targetUid);
+  const totalViews = myPosts.reduce((s,pt)=>s+Number(pt.views||0),0);
+  const chUrl = `${location.origin}${location.pathname}?ch=${encodeURIComponent(p.handle||'@creator')}`;
+
+  box.innerHTML = `
+    <div class="you-top">
+      <button class="ep-ico" id="abBackBtn">←</button>
+      <b style="flex:1;font-size:1rem;">${p.name||'चैनल की जानकारी'}</b>
+    </div>
+    <div class="about-wrap">
+      <div class="about-h">ब्यौरा</div>
+      <div class="about-desc">${p.description||'चैनल पर आपका स्वागत है।'}</div>
+
+      ${p.extraLinkUrl ? `
+        <div class="about-h">अन्य लिंक</div>
+        <a class="about-link-row" href="${p.extraLinkUrl}" target="_blank">
+          <span class="al-ico">▶️</span>
+          <div>
+            <div style="color:#fff;font-weight:700;font-size:.9rem;">${p.extraLinkTitle||'लिंक देखें'}</div>
+            <div style="font-size:.82rem;">${p.extraLinkUrl}</div>
+          </div>
+        </a>` : ""}
+
+      <div class="about-h">ज़्यादा जानकारी</div>
+      <div class="about-info-row"><span class="ai-ico">🌐</span><a href="${chUrl}">${chUrl}</a></div>
+      <div class="about-info-row"><span class="ai-ico">📍</span><span>${p.country||'भारत'}</span></div>
+      <div class="about-info-row"><span class="ai-ico">ℹ️</span><span>${fmtDate(p.joinedAt)} को जॉइन किया</span></div>
+      <div class="about-info-row"><span class="ai-ico">📈</span><span>${totalViews.toLocaleString("en-IN")} व्यू</span></div>
+      <div class="about-info-row"><span class="ai-ico">🛡️</span><span>फ़ोन नंबर की पुष्टि की गई</span></div>
+    </div>
+  `;
+  $("abBackBtn").onclick=()=>closeTopOverlayOrGoBack();
+}
+
+// ===== "चैनल की प्रोफ़ाइल में बदलाव" पेज (अन्य लिंक व देश जोड़ने की सुविधा के साथ) =====
 function renderEditProfile(){
   const box=$("editProfileView"),u=auth.currentUser;
   if(!u){go("you");return;}
@@ -1573,6 +2174,14 @@ function renderEditProfile(){
     <div class="ep-row">
       <div><div class="ep-row-lbl">ब्यौरा</div><div class="ep-row-val" style="color:${p.description?'#fff':'#aaa'}">${p.description||'कोई ब्यौरा जोड़ें'}</div></div>
       <button class="ep-ico" id="editDescBtn">✏️</button>
+    </div>
+    <div class="ep-row">
+      <div><div class="ep-row-lbl">अन्य लिंक (YouTube / सोशल मीडिया)</div><div class="ep-row-val" style="color:${p.extraLinkUrl?'#3ea6ff':'#aaa'}">${p.extraLinkUrl?((p.extraLinkTitle||'लिंक')+' — '+p.extraLinkUrl):'कोई YouTube या अन्य लिंक जोड़ें'}</div></div>
+      <button class="ep-ico" id="editExtraLinkBtn">✏️</button>
+    </div>
+    <div class="ep-row">
+      <div><div class="ep-row-lbl">देश</div><div class="ep-row-val">${p.country||'भारत'}</div></div>
+      <button class="ep-ico" id="editCountryBtn">✏️</button>
     </div>
     <div class="ep-row">
       <div><div class="ep-row-val">मेरी कम्यूनिटी</div><div class="ep-row-lbl">दर्शक पोस्ट कर सकते हैं</div></div>
@@ -1636,6 +2245,19 @@ function renderEditProfile(){
     const v=prompt("चैनल का ब्यौरा लिखें:",p.description||"");
     if(v!==null){await updateDoc(doc(db,"profiles",u.uid),{description:v.trim()});renderEditProfile();}
   };
+  $("editExtraLinkBtn").onclick=async()=>{
+    const t=prompt("लिंक का नाम लिखें (जैसे: YouTube चैनल):",p.extraLinkTitle||"YouTube");
+    if(t===null) return;
+    const url=prompt("पूरा लिंक (URL) पेस्ट करें (जैसे: https://youtube.com/@...):",p.extraLinkUrl||"https://");
+    if(url!==null){
+      await updateDoc(doc(db,"profiles",u.uid),{extraLinkTitle:t.trim(),extraLinkUrl:url.trim()});
+      renderEditProfile();
+    }
+  };
+  $("editCountryBtn").onclick=async()=>{
+    const v=prompt("अपने देश का नाम लिखें:",p.country||"भारत");
+    if(v&&v.trim()){await updateDoc(doc(db,"profiles",u.uid),{country:v.trim()});renderEditProfile();}
+  };
   $("togComm").onchange=async e=>updateDoc(doc(db,"profiles",u.uid),{communityEnabled:e.target.checked});
   $("togPriv").onchange=async e=>updateDoc(doc(db,"profiles",u.uid),{privateSubs:e.target.checked});
 }
@@ -1649,6 +2271,7 @@ function renderStudio(){
   const myPostsList=posts.filter(x=>x.uid===u.uid);
   const myPosts=myPostsList.length;
   const totalLikes=myPostsList.reduce((sum,pt)=>sum+(Array.isArray(pt.likes)?pt.likes.length:0),0);
+  const totalViews=myPostsList.reduce((sum,pt)=>sum+Number(pt.views||0),0);
   const wh=Number(p.watchHours||0),sViews=Number(p.shortViews||0);
 
   let bodyHTML="";
@@ -1659,13 +2282,13 @@ function renderStudio(){
       <h3 style="margin-bottom:6px;">डैशबोर्ड</h3>
       <div class="st-grid">
         <div class="st-box"><b>${fol}</b><small>कुल सदस्य</small></div>
-        <div class="st-box"><b>${myPosts}</b><small>कुल अपलोड</small></div>
+        <div class="st-box"><b>${fmtCount(totalViews)}</b><small>कुल व्यूज़</small></div>
         <div class="st-box"><b>${totalLikes}</b><small>कुल लाइक</small></div>
       </div>
       <div style="margin-top:14px;background:#121212;border:1px solid #262626;border-radius:10px;padding:12px;">
         <div style="font-size:.82rem;color:#ffd54f;font-weight:700;margin-bottom:6px;">ताज़ा अपलोड</div>
         ${latest
-          ? `<div style="font-weight:700;font-size:.94rem;">${latest.title||latest.text||'पोस्ट'}</div><div style="font-size:.76rem;color:#aaa;margin-top:4px;">प्रकार: ${latest.category==='short'?'बी क्लिप':(latest.category==='community'?'कम्युनिटी':(latest.category==='photo'?'पोस्टर':'वीडियो'))} • ❤️ ${(latest.likes||[]).length}</div>`
+          ? `<div style="font-weight:700;font-size:.94rem;">${latest.title||latest.text||'पोस्ट'}</div><div style="font-size:.76rem;color:#aaa;margin-top:4px;">प्रकार: ${latest.category==='short'?'बी क्लिप':(latest.category==='community'?'कम्युनिटी':(latest.category==='photo'?'पोस्टर':'वीडियो'))} • 👁️ ${fmtCount(latest.views||0)} • ❤️ ${(latest.likes||[]).length}</div>`
           : `<div style="font-size:.84rem;color:#aaa;">अभी कोई वीडियो या बी क्लिप अपलोड नहीं है।</div>`
         }
       </div>
@@ -1680,7 +2303,7 @@ function renderStudio(){
               <img src="${pt.photoData||pt.thumbData||'logo.png'}" onerror="this.src='logo.png'"/>
               <div style="flex:1;min-width:0;">
                 <div style="font-size:.86rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pt.title||pt.text||'पोस्ट'}</div>
-                <div style="font-size:.74rem;color:#aaa;margin-top:2px;">${pt.category==='short'?'⚡ बी क्लिप':(pt.category==='community'?'💬 कम्युनिटी':(pt.category==='photo'?'🖼️ पोस्टर':'🎬 वीडियो'))} • ${pt.visibility||'सार्वजनिक'} • ❤️ ${(pt.likes||[]).length}</div>
+                <div style="font-size:.74rem;color:#aaa;margin-top:2px;">${pt.category==='short'?'⚡ बी क्लिप':(pt.category==='community'?'💬 कम्युनिटी':(pt.category==='photo'?'🖼️ पोस्टर':'🎬 वीडियो'))} • 👁️ ${fmtCount(pt.views||0)} • ❤️ ${(pt.likes||[]).length}</div>
               </div>
               <button class="del-btn" data-del="${pt.id}" title="डिलीट करें">🗑️</button>
             </div>`).join("")
@@ -1689,22 +2312,9 @@ function renderStudio(){
       <button class="btn-p" id="stUploadBtn">+ नया अपलोड करें</button>
     `;
   }else if(studioTab==="ana"){
-    bodyHTML=`
-      <h3 style="margin-bottom:6px;">Analytics (आंकड़े)</h3>
-      <div class="st-grid">
-        <div class="st-box"><b>${wh}</b><small>वॉच टाइम (घंटे)</small></div>
-        <div class="st-box"><b>${sViews.toLocaleString('en-IN')}</b><small>बी क्लिप व्यूज़</small></div>
-        <div class="st-box"><b>${totalLikes}</b><small>कुल लाइक</small></div>
-      </div>
-      <div class="you-card" style="margin:12px 0 0;background:#121212;">
-        <div style="font-size:.84rem;color:#fff;font-weight:700;margin-bottom:6px;">चैनल ग्रोथ स्थिति</div>
-        <div style="font-size:.8rem;color:#aaa;line-height:1.5;">
-          • कुल सदस्य: <b style="color:#ffab40;">${fol}</b><br/>
-          • कुल अपलोड: <b style="color:#ffab40;">${myPosts}</b><br/>
-          • कुल लाइक: <b style="color:#ffab40;">${totalLikes}</b>
-        </div>
-      </div>
-    `;
+    viewTargetUid = u.uid;
+    go("analytics");
+    return;
   }else if(studioTab==="comm"){
     const commPosts=myPostsList.filter(pt=>pt.category==="community"||pt.category==="text");
     bodyHTML=`
@@ -1811,7 +2421,7 @@ function renderYou(){
         <button class="btn-p" id="youLoginBtn">खाता जोड़ें / Google से साइन इन</button>
       </div>`;
     $("openAccBtn").onclick=openAccountMenu;
-    $("youLoginBtn").onclick=()=>$("loginModal").style.display="flex";
+    $("youLoginBtn").onclick=()=>{$("loginModal").style.display="flex";pushNavState("login");};
     return;
   }
 
@@ -1866,14 +2476,14 @@ function renderYou(){
   $("openAccBtn").onclick=openAccountMenu;
   $("openAccBtn2").onclick=openAccountMenu;
   if($("chActionBtn"))$("chActionBtn").onclick=openChannelSetup;
-  if($("chViewBtn"))$("chViewBtn").onclick=()=>{chTab="all";go("channel");};
+  if($("chViewBtn"))$("chViewBtn").onclick=()=>{viewTargetUid=u.uid;chTab="all";go("channel");};
   if($("chEditBtn"))$("chEditBtn").onclick=()=>go("editProfile");
   if($("openStudioBtn"))$("openStudioBtn").onclick=()=>go("studio");
 }
 
 // लाइव चैट
 $("sendChatBtn").onclick=async()=>{
-  const u=auth.currentUser;if(!u)return $("loginModal").style.display="flex";
+  const u=auth.currentUser;if(!u){$("loginModal").style.display="flex";pushNavState("login");return;}
   const m=$("chatInput").value.trim();if(!m)return;
   if(isUnsafe(m))return alert("सुरक्षा चेतावनी: यह संदेश ब्लॉक है।");
   await addDoc(collection(db,"live_chat"),{text:m,authorName:(profiles[u.uid]&&profiles[u.uid].name)||u.displayName||"यूज़र",createdAt:serverTimestamp()});
