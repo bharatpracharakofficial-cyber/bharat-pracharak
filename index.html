@@ -2634,7 +2634,7 @@ $("saveChannelBtn").onclick=async()=>{
   if(!handle) handle="@"+name.replace(/\s+/g,"").toLowerCase();
   if(!handle.startsWith("@")) handle="@"+handle.replace(/\s+/g,"").toLowerCase();
   const btn=$("saveChannelBtn");btn.disabled=true;btn.textContent="बन रहा है...";$("chErr").textContent="";
-  const data={name,handle,photo:(profiles[u.uid]&&profiles[u.uid].photo)||u.photoURL||"",email:u.email||"",channelCreated:true,description,communityEnabled:true,privateSubs:false,country:"भारत",extraLinkTitle:"",extraLinkUrl:"",phoneVerified:true,joinedAt:serverTimestamp(),followers:[],watchHours:0,shortViews:0,earningsINR:0};
+  const data={name,handle,photo:(profiles[u.uid]&&profiles[u.uid].photo)||u.photoURL||"",email:u.email||"",channelCreated:true,description,communityEnabled:true,privateSubs:false,country:"भारत",extraLinkTitle:"",extraLinkUrl:"",phoneVerified:true,joinedAt:serverTimestamp(),followers:[],watchHours:0,shortViews:0,earningsINR:0,monetized:false};
   try{
     await setDoc(doc(db,"profiles",u.uid),data,{merge:true});
     profiles[u.uid]={...(profiles[u.uid]||{}),...data};
@@ -2650,7 +2650,7 @@ onAuthStateChanged(auth,async u=>{
     try{
       const ref=doc(db,"profiles",u.uid),s=await getDoc(ref);
       if(!s.exists()){
-        await setDoc(ref,{name:u.displayName||"नया उपयोगकर्ता",handle:"@"+((u.displayName||"user").replace(/\s+/g,"").toLowerCase()||"user"),photo:u.photoURL||"",banner:"",email:u.email||"",channelCreated:false,description:"",country:"भारत",extraLinkTitle:"",extraLinkUrl:"",phoneVerified:true,joinedAt:serverTimestamp(),communityEnabled:true,privateSubs:false,followers:[],watchHours:0,shortViews:0,earningsINR:0});
+        await setDoc(ref,{name:u.displayName||"नया उपयोगकर्ता",handle:"@"+((u.displayName||"user").replace(/\s+/g,"").toLowerCase()||"user"),photo:u.photoURL||"",banner:"",email:u.email||"",channelCreated:false,description:"",country:"भारत",extraLinkTitle:"",extraLinkUrl:"",phoneVerified:true,joinedAt:serverTimestamp(),communityEnabled:true,privateSubs:false,followers:[],watchHours:0,shortViews:0,earningsINR:0,monetized:false});
         $("navAvatar").src=u.photoURL||"logo.png";
       }else{const d=s.data()||{};$("navAvatar").src=d.photo||u.photoURL||"logo.png";}
     }catch(_){$("navAvatar").src=u.photoURL||"logo.png";}
@@ -2933,7 +2933,7 @@ function renderEditProfile(){
   $("togPriv").onchange=async e=>updateDoc(doc(db,"profiles",u.uid),{privateSubs:e.target.checked});
 }
 
-// ===== क्रिएटर स्टूडियो (सभी 6 टैब + पेमेंट सेटिंग्स + नीचे फिक्स नेविगेशन) =====
+// ===== क्रिएटर स्टूडियो (पेमेंट सेटिंग्स सिर्फ़ monetized === true होने पर खुलेंगी) =====
 function renderStudio(){
   const box=$("studioView"),u=auth.currentUser;if(!u){go("you");return;}
   updateBottomBars("studio");
@@ -2960,7 +2960,6 @@ function renderStudio(){
       ${myPostsList.length ? myPostsList.map(pt=>`<div class="st-list-item"><img src="${pt.photoData||pt.thumbData||'logo.png'}" onerror="this.src='logo.png'"/><div style="flex:1;min-width:0;"><div style="font-size:.86rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pt.title||pt.text||'पोस्ट'}</div><div style="font-size:.74rem;color:#aaa;margin-top:2px;">👁️ ${fmtCount(pt.views||0)} • ❤️ ${(pt.likes||[]).length}</div></div><button class="del-btn" data-del="${pt.id}" title="डिलीट करें">🗑️</button></div>`).join("") : `<div class="notice">अभी कोई कॉन्टेंट अपलोड नहीं किया गया है।</div>`}
       <button class="btn-p" id="stUploadBtn">+ नया अपलोड करें</button>`;
   }else if(studioTab==="ana"){
-    // Analytics अब Studio के अंदर ही दिखेगा ताकि नीचे का Studio बार गायब न हो!
     bodyHTML=`
       <h3 style="margin-bottom:4px;">📊 Analytics</h3>
       <div style="font-size:.8rem;color:#aaa;margin-bottom:12px;">अब तक का कुल डेटा</div>
@@ -2988,17 +2987,14 @@ function renderStudio(){
   }else{
     const fPct=Math.min(100,Math.round((fol/1500)*100)),vPct=Math.min(100,Math.round((myPosts/5)*100)),wPct=Math.min(100,Math.round((wh/4500)*100)),sPct=Math.min(100,Math.round((sViews/5000000)*100));
     const eligible = fol>=1500 && myPosts>=5 && (wh>=4500 || sViews>=5000000);
+    const isMonetized = Boolean(p.monetized === true);
     const pay = p.payoutDetails || {};
-    bodyHTML=`
-      <h3 style="margin-bottom:8px;">ज़रूरी शर्तें</h3>
-      <div class="plbl"><span>${fol} सदस्य</span><span>1,500</span></div><div class="pbg"><div class="pfill" style="width:${fPct}%"></div></div>
-      <div class="plbl"><span>${myPosts} वीडियो अपलोड किया गया</span><span>5</span></div><div class="psub">पिछले 90 दिनों में</div><div class="pbg"><div class="pfill" style="width:${vPct}%"></div></div>
-      <div style="text-align:center;color:#aaa;font-size:.78rem;margin:14px 0 4px;">इनमें से कोई एक शर्त पूरी होनी चाहिए</div>
-      <div class="plbl"><span>देखने का मान्य घंटा ${wh}</span><span>4,500</span></div><div class="pbg"><div class="pfill" style="width:${wPct}%"></div></div>
-      <div class="plbl"><span>बी क्लिप को मिला मान्य व्यू ${sViews.toLocaleString('en-IN')}</span><span>50 लाख</span></div><div class="pbg"><div class="pfill" style="width:${sPct}%"></div></div>
 
+    let paymentSectionHTML = "";
+    if(isMonetized){
+      paymentSectionHTML = `
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid #333;">
-        <h4 style="color:#ffd54f;margin-bottom:6px;">💳 पेमेंट / विड्रॉल सेटिंग्स (बैंक + UPI + USDT)</h4>
+        <h4 style="color:#81c784;margin-bottom:6px;">✅ मोनेटाइजेशन चालू • पेमेंट / विड्रॉल सेटिंग्स</h4>
         <div style="font-size:.78rem;color:#81c784;margin-bottom:8px;">उपलब्ध बैलेंस: <b>₹${earn.toLocaleString('en-IN')}</b> ${pay.bankVerified?'• ✅ बैंक वेरीफाइड':''}</div>
 
         <label class="lbl">1. बैंक का नाम (प्रमुख व ग्रामीण बैंक)</label>
@@ -3026,10 +3022,28 @@ function renderStudio(){
 
         <button class="btn-pill-dark" id="savePayoutBtn" style="width:100%;margin-top:12px;">💾 पेमेंट डिटेल सेव करें</button>
         <button class="btn-p" id="reqWithdrawBtn" style="margin-top:8px;">💰 विड्रॉल रिक्वेस्ट भेजें</button>
-      </div>
+      </div>`;
+    } else {
+      paymentSectionHTML = `
+      <div style="margin-top:16px;padding:14px;background:#141414;border:1px solid #333;border-radius:10px;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:6px;">🔒</div>
+        <div style="font-size:.86rem;color:#ffd54f;font-weight:700;">मोनेटाइजेशन मंज़ूर होने के बाद पेमेंट सेटिंग्स यहां खुलेंगी।</div>
+        <div style="font-size:.76rem;color:#aaa;margin-top:4px;">शर्तें पूरी होने पर आवेदन करें। ओनर पैनल द्वारा मंज़ूरी मिलते ही बैंक, UPI और USDT का ऑप्शन अपने-आप खुल जाएगा।</div>
+      </div>`;
+    }
+
+    bodyHTML=`
+      <h3 style="margin-bottom:8px;">ज़रूरी शर्तें</h3>
+      <div class="plbl"><span>${fol} सदस्य</span><span>1,500</span></div><div class="pbg"><div class="pfill" style="width:${fPct}%"></div></div>
+      <div class="plbl"><span>${myPosts} वीडियो अपलोड किया गया</span><span>5</span></div><div class="psub">पिछले 90 दिनों में</div><div class="pbg"><div class="pfill" style="width:${vPct}%"></div></div>
+      <div style="text-align:center;color:#aaa;font-size:.78rem;margin:14px 0 4px;">इनमें से कोई एक शर्त पूरी होनी चाहिए</div>
+      <div class="plbl"><span>देखने का मान्य घंटा ${wh}</span><span>4,500</span></div><div class="pbg"><div class="pfill" style="width:${wPct}%"></div></div>
+      <div class="plbl"><span>बी क्लिप को मिला मान्य व्यू ${sViews.toLocaleString('en-IN')}</span><span>50 लाख</span></div><div class="pbg"><div class="pfill" style="width:${sPct}%"></div></div>
+
+      ${paymentSectionHTML}
 
       <h4 style="margin-top:16px;margin-bottom:8px;">अगले चरण</h4>
-      <button class="btn-p" id="applyNowBtn" ${eligible?'':'style="background:#444;color:#aaa;"'}>अभी आवेदन करें</button>`;
+      <button class="btn-p" id="applyNowBtn" ${eligible && !isMonetized?'':'style="background:#444;color:#aaa;"'}>${isMonetized ? '✅ मोनेटाइजेशन चालू है' : 'अभी आवेदन करें'}</button>`;
   }
 
   box.innerHTML=`
@@ -3093,7 +3107,7 @@ function renderStudio(){
   }
 }
 
-// ===== "आप" पेज (+ ओनर एडमिन पैनल: नोटिफिकेशन + विज्ञापन + पेआउट) =====
+// ===== "आप" पेज (+ निजी "👑 ओनर ऐप" पैनल: सभी चैनल, Approve, बैंक/UPI/USDT डिटेल, विज्ञापन व पेआउट) =====
 function renderYou(){
   const box=$("youView"),u=auth.currentUser;
   if(!u){
@@ -3117,9 +3131,35 @@ function renderYou(){
     const repHTML = reportsList.slice(0,5).map(r=>`<div style="background:#241212;border:1px solid #5c2a2a;border-radius:8px;padding:8px;margin-top:6px;font-size:.8rem;"><b>${r.postTitle}</b> — ${r.reason}</div>`).join("");
     const payHTML = payoutsList.slice(0,8).map(pr=>`<div style="background:#121212;border:1px solid #333;border-radius:8px;padding:8px;margin-top:6px;font-size:.78rem;"><b>${pr.authorName}</b> • ₹${pr.amountINR||0} • ${pr.method}<div style="color:#aaa;">${pr.details}</div>${pr.status==='pending'?`<button class="btn-app" data-markpaid="${pr.id}" style="margin-top:6px;background:#2e7d32;color:#fff;border:none;">✅ भुगतान किया (Mark Paid)</button>`:`<span style="color:#81c784;font-weight:700;">✅ Paid</span>`}</div>`).join("");
 
+    // सभी चैनलों की अलग-अलग लिस्ट (ओनर ऐप कंट्रोल रूम)
+    const channelsHTML = Object.entries(profiles).map(([uid, ch])=>{
+      const cFol = Array.isArray(ch.followers)?ch.followers.length:0;
+      const cPay = ch.payoutDetails || {};
+      const isMon = Boolean(ch.monetized === true);
+      return `
+      <div style="background:#121212;border:1px solid #333;border-radius:10px;padding:10px;margin-top:8px;font-size:.78rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <b style="color:#ffd54f;">${ch.name||'चैनल'} (${ch.handle||'@user'})</b>
+          <span style="color:${isMon?'#81c784':'#aaa'};font-weight:700;">${isMon?'✅ मोनेटाइज':'🔒 लॉक'}</span>
+        </div>
+        <div style="color:#aaa;margin-top:3px;">सदस्य: ${cFol} • कमाई: ₹${ch.earningsINR||0}</div>
+        ${(cPay.bankName || cPay.upi || cPay.usdtAddr) ? `
+          <div style="margin-top:6px;padding:6px;background:#1a1a1a;border-radius:6px;color:#ddd;">
+            ${cPay.bankName ? `<div>🏦 <b>${cPay.bankName}</b> | A/C: ${cPay.accNo||''} | IFSC: ${cPay.ifsc||''} | नाम: ${cPay.holderName||''}</div>` : ''}
+            ${cPay.upi ? `<div>📲 UPI: ${cPay.upi}</div>` : ''}
+            ${cPay.usdtAddr ? `<div>💰 USDT (${cPay.usdtNet||'TRC20'}): ${cPay.usdtAddr}</div>` : ''}
+          </div>` : `<div style="color:#777;margin-top:4px;">अभी कोई बैंक/पेमेंट डिटेल नहीं जोड़ी गई।</div>`}
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button class="btn-app" data-togglemon="${uid}" data-curmon="${isMon}" style="background:${isMon?'#c62828':'#2e7d32'};color:#fff;border:none;">
+            ${isMon ? '🔒 मोनेटाइज बंद करें' : '✅ Approve (मोनेटाइज करें)'}
+          </button>
+        </div>
+      </div>`;
+    }).join("");
+
     adminHTML=`
       <div class="you-card" style="border-color:#ff6b00;background:#1d140c;">
-        <h4 style="color:#ffd54f;margin-bottom:4px;">👑 ओनर एडमिन पैनल (सिर्फ़ आपको दिखेगा)</h4>
+        <h4 style="color:#ffd54f;margin-bottom:4px;">👑 ओनर ऐप / एडमिन पैनल (सिर्फ़ आपको दिखेगा)</h4>
         <div class="st-grid"><div class="st-box"><b>${totalUsers}</b><small>कुल जुड़े लोग</small></div><div class="st-box"><b>${totalChannels}</b><small>कुल चैनल</small></div><div class="st-box"><b>${totalPosts}</b><small>कुल वीडियो/पोस्ट</small></div></div>
 
         <div style="margin-top:14px;padding-top:12px;border-top:1px solid #442a15;">
@@ -3136,6 +3176,11 @@ function renderYou(){
           <input type="text" id="adminAdMedia" placeholder="इमेज या वीडियो URL" style="margin-top:6px;"/>
           <input type="text" id="adminAdLink" placeholder="लिंक या फ़ोन नंबर" style="margin-top:6px;"/>
           <button class="btn-p" id="adminAddAdBtn" style="margin-top:8px;">📢 विज्ञापन चालू करें</button>
+        </div>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid #442a15;">
+          <b style="font-size:.86rem;color:#ffd54f;">👑 सभी चैनल व पेमेंट डिटेल (ओनर ऐप)</b>
+          ${channelsHTML || `<div style="font-size:.8rem;color:#aaa;margin-top:4px;">अभी कोई चैनल नहीं है।</div>`}
         </div>
 
         <div style="margin-top:14px;padding-top:12px;border-top:1px solid #442a15;">
@@ -3205,6 +3250,16 @@ function renderYou(){
     btn.onclick=async()=>{
       try{await updateDoc(doc(db,"payout_requests",btn.dataset.markpaid),{status:"paid"});showToast("✅ भुगतान मार्क हो गया!");}
       catch(_){showToast("अपडेट नहीं हो पाया।");}
+    };
+  });
+  box.querySelectorAll("[data-togglemon]").forEach(btn=>{
+    btn.onclick=async()=>{
+      const uid = btn.dataset.togglemon;
+      const cur = btn.dataset.curmon === "true";
+      try{
+        await updateDoc(doc(db,"profiles",uid),{monetized: !cur});
+        showToast(!cur ? "✅ चैनल मोनेटाइज (Approved) हो गया! अब क्रिएटर को पेमेंट सेटिंग्स दिखेंगी।" : "🔒 चैनल का मोनेटाइजेशन बंद कर दिया गया।");
+      }catch(_){showToast("अपडेट नहीं हो पाया।");}
     };
   });
   box.querySelectorAll("[data-svid],[data-hvid]").forEach(el=>{
