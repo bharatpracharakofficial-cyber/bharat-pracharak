@@ -147,7 +147,7 @@
   .ch-tab{flex:1;background:none;border:none;color:#aaa;padding:10px 8px;font-size:.86rem;font-weight:700;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
   .ch-tab.active{color:#fff;border-bottom-color:#fff}
 
-  /* नया चैनल वीडियो टैब (स्क्रीनशॉट के अनुसार + 3-डॉट डिलीट मेन्यू) */
+  /* चैनल वीडियो टैब */
   .ch-vid-list{display:flex;flex-direction:column;width:100%}
   .ch-vid-row{display:flex;gap:12px;padding:10px 14px;align-items:flex-start;border-bottom:1px solid #1e1e1e}
   .ch-vid-thumb{width:142px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#1a1a1a;position:relative;flex-shrink:0;cursor:pointer}
@@ -225,7 +225,28 @@
   .m-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
   .xbtn{background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer}
 
-  /* नया बी क्लिप क्रिएट (कैमरा + गैलरी + AI) स्क्रीन */
+  /* नया रेडियो बटन ऑप्शन (कैटेगरी चुनें व एआई का इस्तेमाल) */
+  .radio-row{
+    display:flex;align-items:center;gap:14px;padding:13px 10px;border-radius:10px;
+    cursor:pointer;color:#fff;font-size:.94rem;font-weight:600;background:none;border:none;width:100%;text-align:left;
+  }
+  .radio-row:hover{background:#2d2d2d}
+  .r-circ{
+    width:20px;height:20px;border-radius:50%;border:2px solid #888;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .radio-row.active .r-circ{border-color:#fff}
+  .radio-row.active .r-circ::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+
+  /* इन-ऐप टोस्ट सूचना (alert की जगह) */
+  #bpToast{
+    position:fixed;left:50%;bottom:80px;transform:translateX(-50%);
+    background:#262626;color:#fff;border:1px solid #ff6b00;padding:10px 18px;
+    border-radius:24px;font-size:.86rem;font-weight:700;z-index:99999;
+    display:none;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.7);
+  }
+
+  /* नया बी क्लिप क्रिएट हब */
   .create-hub{display:flex;flex-direction:column;height:100%;justify-content:space-between;padding:18px 14px;background:radial-gradient(circle at top,#1d2638,#0a0a0a 65%);overflow-y:auto}
   .chub-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
   .chub-card{background:#1c1c1c;border:1px solid #333;border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer;color:#fff}
@@ -247,7 +268,7 @@
   .gen-box-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
   .new-badge{background:#e53935;color:#fff;font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:4px}
 
-  /* फुल-स्क्रीन ओरिजिनल जैसा AI चैट ("आई एम जय मातरम") */
+  /* फुल-स्क्रीन AI चैट ("आई एम जय मातरम") */
   .jmat-wrap{width:100%;height:100%;background:#131314;display:flex;flex-direction:column;overflow:hidden}
   .jmat-top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #242426;background:#131314}
   .jmat-title{font-size:1.1rem;font-weight:800;background:linear-gradient(90deg,#8ab4f8,#c58af9,#f28b82);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -267,13 +288,42 @@
   .ai-msg.bot{align-self:flex-start;background:#242424;color:#f1f1f1;border:1px solid #383838}
   .ss-preview{max-width:140px;max-height:140px;border-radius:8px;border:1px solid #444;margin-top:6px;display:block}
 
-  /* लाइव वीडियो कैमरा रील स्क्रीन */
+  /* नया लाइव वीडियो कैमरा (180 सेकंड + साइड टूलबार + मोड स्विचर) */
   .live-cam-wrap{position:relative;width:100%;height:100%;background:#000;display:flex;flex-direction:column;overflow:hidden}
   .live-cam-wrap video{width:100%;height:100%;object-fit:cover;flex:1}
-  .cam-controls{position:absolute;bottom:22px;left:0;right:0;display:flex;align-items:center;justify-content:space-around;z-index:25}
-  .cam-rec-btn{width:70px;height:70px;border-radius:50%;border:5px solid #fff;background:#ff2e2e;cursor:pointer;transition:.2s}
-  .cam-rec-btn.recording{border-radius:14px;transform:scale(0.85);background:#ff0000}
-  .cam-timer{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(255,0,0,.85);color:#fff;padding:4px 12px;border-radius:14px;font-size:.82rem;font-weight:800;display:none;z-index:25}
+  .cam-side-bar{
+    position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    background:rgba(0,0,0,.48);border-radius:26px;padding:10px 6px;
+    display:flex;flex-direction:column;gap:12px;z-index:26;backdrop-filter:blur(6px);
+  }
+  .cam-side-btn{
+    background:none;border:none;color:#fff;font-size:.68rem;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;width:36px;
+  }
+  .cam-side-btn span.ic{font-size:1.25rem}
+  .cam-bottom-wrap{
+    position:absolute;left:0;right:0;bottom:0;z-index:25;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(transparent,rgba(0,0,0,.88) 45%);
+  }
+  .cam-controls{display:flex;align-items:center;justify-content:space-around;padding:8px 14px 10px}
+  .cam-add-box{
+    display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:#fff;font-size:.7rem;font-weight:700;cursor:pointer;
+  }
+  .cam-add-box .sq{
+    width:38px;height:38px;border-radius:8px;border:2px solid #fff;background:#222;
+    display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  }
+  .cam-rec-btn{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.92);cursor:pointer;transition:.2s;position:relative}
+  .cam-rec-btn.recording{border-radius:16px;transform:scale(0.84);background:#ff2e2e;border-color:#fff}
+  .cam-filter-dots{display:flex;gap:8px;align-items:center}
+  .cf-dot{width:34px;height:34px;border-radius:50%;border:2px solid #666;background:#333;color:#fff;font-size:.6rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .cf-dot.active{border-color:#ff6b00;background:#ff6b00}
+  .cam-mode-bar{display:flex;justify-content:center;gap:14px;padding:6px 10px 4px;align-items:center}
+  .cam-mode-btn{background:none;border:none;color:#bbb;font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:16px;cursor:pointer}
+  .cam-mode-btn.active{background:rgba(255,255,255,.18);color:#fff}
+  .cam-timer{position:absolute;top:64px;left:50%;transform:translateX(-50%);background:rgba(255,0,0,.85);color:#fff;padding:4px 12px;border-radius:14px;font-size:.82rem;font-weight:800;display:none;z-index:25}
+  .cam-countdown{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:5rem;font-weight:900;color:#fff;text-shadow:0 4px 20px #000;z-index:40;pointer-events:none}
 
   /* लॉन्ग वीडियो वॉच पेज */
   .watch-wrap{width:100%;height:100%;background:#0f0f0f;display:flex;flex-direction:column;overflow-y:auto}
@@ -331,7 +381,7 @@
   }
   .comm-send-btn{background:#3ea6ff;color:#000;border:none;border-radius:20px;padding:8px 14px;font-size:.84rem;font-weight:800;cursor:pointer;flex-shrink:0}
 
-  /* 3-स्टेप एडिट व अपलोड स्क्रीन */
+  /* एडिट व अपलोड स्क्रीन */
   .editor-wrap{position:relative;width:100%;height:100%;background:#000;display:flex;flex-direction:column;overflow:hidden}
   .editor-stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#050505}
   .editor-stage video,.editor-stage img{width:100%;height:100%;object-fit:contain;max-height:100%}
@@ -516,6 +566,9 @@ window.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 
+<!-- इन-ऐप टोस्ट -->
+<div id="bpToast"></div>
+
 <!-- छिपे हुए गैलरी / कैमरा फ़ाइल पिकर -->
 <input type="file" id="cameraVideoIn" accept="video/*" capture="environment" style="display:none"/>
 <input type="file" id="galleryVideoIn" accept="video/*" style="display:none"/>
@@ -541,7 +594,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 </header>
 
 <div id="searchBar">
-  <input type="text" id="searchInput" placeholder="वीडियो, बी क्लिप या चैनल खोजें..."/>
+  <input type="text" id="searchInput" placeholder="वीडियो, बी क्लिप या @हैंडल खोजें..."/>
   <button class="btn-app" id="doSearchBtn" style="background:#ff6b00;color:#fff;padding:6px 12px;font-size:.8rem;">खोजें</button>
 </div>
 
@@ -593,7 +646,20 @@ window.addEventListener('DOMContentLoaded',()=>{
   <button class="fab-btn" id="bclipCamFab" title="बी क्लिप बनाएं">🎥</button>
 </div>
 
-<!-- ===== नया + (प्लस) क्रिएट मेन्यू ===== -->
+<!-- ===== नया कस्टम इन-ऐप इनपुट मोडल (ब्राउज़र prompt की जगह) ===== -->
+<div class="modal center" id="bpInputModal" style="z-index:990;">
+  <div class="sheet">
+    <div class="m-top"><h3 id="bpInTitle">जानकारी लिखें</h3><button class="xbtn" id="bpInClose">✕</button></div>
+    <p id="bpInDesc" style="font-size:.82rem;color:#aaa;margin-bottom:8px;display:none;"></p>
+    <textarea id="bpInField" rows="3" placeholder="यहाँ लिखें..."></textarea>
+    <div class="row" style="margin-top:12px;">
+      <button class="btn-pill-dark" id="bpInCancel">रद्द करें</button>
+      <button class="btn-pill-light" id="bpInSave">सेव करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== + (प्लस) क्रिएट मेन्यू ===== -->
 <div class="modal" id="plusMenuModal">
   <div class="sheet">
     <div class="m-top">
@@ -622,7 +688,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
-<!-- ===== नया VClip / बी क्लिप क्रिएट हब (कैमरा + गैलरी + AI Create) ===== -->
+<!-- ===== VClip / बी क्लिप क्रिएट हब ===== -->
 <div class="modal full" id="bclipCreateHub">
   <div class="create-hub">
     <div class="ed-top" style="position:relative;top:0;left:0;right:0;">
@@ -661,32 +727,63 @@ window.addEventListener('DOMContentLoaded',()=>{
     </div>
 
     <button class="btn-pill-dark" id="hubFeedBtn" style="width:100%;margin-top:6px;">📺 सभी बी क्लिप देखें</button>
-    <div style="text-align:center;color:#777;font-size:.72rem;margin-top:10px;">AI वीडियो अधिकतम 10 सेकंड • बी क्लिप 30–60 सेकंड • सुरक्षित मॉडरेशन चालू</div>
+    <div style="text-align:center;color:#777;font-size:.72rem;margin-top:10px;">AI वीडियो अधिकतम 10 सेकंड • बी क्लिप अधिकतम 180 सेकंड • सुरक्षित मॉडरेशन चालू</div>
   </div>
 </div>
 
-<!-- ===== बी क्लिप इन-ऐप लाइव वीडियो कैमरा + फ़िल्टर ===== -->
+<!-- ===== नया बी क्लिप लाइव वीडियो कैमरा (180 सेकंड + साइड टूलबार + मोड स्विचर) ===== -->
 <div class="modal full" id="liveCamModal">
   <div class="live-cam-wrap">
     <video id="liveCamPreview" autoplay muted playsinline></video>
     <div class="cam-timer" id="camTimer">00:00</div>
+    <div class="cam-countdown" id="camCountdown">3</div>
+
+    <!-- ऊपर का बार -->
     <div class="ed-top">
       <button class="ed-circ" id="camCloseBtn">✕</button>
-      <button class="ed-pill" id="camFlipBtn">🔄 कैमरा बदलें</button>
+      <button class="ed-pill" id="camSoundBtn">🎵 <span id="camSoundLbl">साउंड जोड़ें</span></button>
+      <button class="ed-circ" id="camDurBtn" style="font-size:.82rem;font-weight:800;width:44px;height:44px;">180</button>
     </div>
-    <div class="filter-strip show" id="camFilterStrip" style="bottom:108px;">
-      <button class="f-chip active" data-cf="none">नॉर्मल</button>
-      <button class="f-chip" data-cf="contrast(1.25) saturate(1.2) brightness(0.95)">सिनेमा</button>
-      <button class="f-chip" data-cf="sepia(0.32) saturate(1.35) brightness(1.06)">वॉर्म</button>
-      <button class="f-chip" data-cf="hue-rotate(15deg) saturate(1.1)">कूल</button>
-      <button class="f-chip" data-cf="grayscale(1) contrast(1.15)">B&W</button>
-      <button class="f-chip" data-cf="sepia(0.65) contrast(1.05)">विंटेज</button>
-      <button class="f-chip" data-cf="saturate(1.55) contrast(1.1) brightness(1.08)">विविड</button>
+
+    <!-- दाईं ओर का साइड टूलबार -->
+    <div class="cam-side-bar">
+      <button class="cam-side-btn" id="camFlipBtn"><span class="ic">🔄</span></button>
+      <button class="cam-side-btn" id="camSpeedBtn"><span class="ic" id="camSpeedLbl" style="font-size:.95rem;font-weight:900;">1x</span></button>
+      <button class="cam-side-btn" id="camTimerBtn"><span class="ic">⏱️</span></button>
+      <button class="cam-side-btn" id="camEmojiBtn"><span class="ic">😊</span></button>
+      <button class="cam-side-btn" id="camFrameBtn"><span class="ic">🖼️</span></button>
+      <button class="cam-side-btn" id="camFilterToggleBtn"><span class="ic">🪄</span></button>
     </div>
-    <div class="cam-controls">
-      <button class="ed-circ" id="camToGalBtn" title="गैलरी">🖼️</button>
-      <button class="cam-rec-btn" id="camRecBtn" title="रिकॉर्ड शुरू/बंद करें"></button>
-      <div style="width:40px;"></div>
+
+    <!-- नीचे के कंट्रोल और मोड स्विचर -->
+    <div class="cam-bottom-wrap">
+      <div class="filter-strip" id="camFilterStrip" style="position:relative;bottom:0;background:transparent;padding:6px 12px;">
+        <button class="f-chip active" data-cf="none">नॉर्मल</button>
+        <button class="f-chip" data-cf="contrast(1.25) saturate(1.2) brightness(0.95)">सिनेमा</button>
+        <button class="f-chip" data-cf="sepia(0.32) saturate(1.35) brightness(1.06)">वॉर्म</button>
+        <button class="f-chip" data-cf="hue-rotate(15deg) saturate(1.1)">कूल</button>
+        <button class="f-chip" data-cf="grayscale(1) contrast(1.15)">B&W</button>
+        <button class="f-chip" data-cf="sepia(0.65) contrast(1.05)">विंटेज</button>
+        <button class="f-chip" data-cf="saturate(1.55) contrast(1.1) brightness(1.08)">विविड</button>
+      </div>
+      <div class="cam-controls">
+        <button class="cam-add-box" id="camToGalBtn">
+          <div class="sq">➕</div>
+          <span>जोड़ें</span>
+        </button>
+        <button class="cam-rec-btn" id="camRecBtn" title="रिकॉर्ड शुरू/बंद करें"></button>
+        <div class="cam-filter-dots">
+          <button class="cf-dot active" data-cfdot="none">मूल</button>
+          <button class="cf-dot" data-cfdot="contrast(1.25) saturate(1.25)">सिने</button>
+          <button class="cf-dot" data-cfdot="sepia(0.35) saturate(1.4)">वॉर्म</button>
+        </div>
+      </div>
+      <div class="cam-mode-bar">
+        <button class="cam-mode-btn" data-cmode="long">वीडियो</button>
+        <button class="cam-mode-btn active" data-cmode="short">बी क्लिप</button>
+        <button class="cam-mode-btn" data-cmode="live">लाइव</button>
+        <button class="cam-mode-btn" data-cmode="community">पोस्ट</button>
+      </div>
     </div>
   </div>
 </div>
@@ -738,7 +835,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
-<!-- ===== 3-डॉट वीडियो मैनेज मेन्यू (बदलाव / मिटाएं / सेव / शेयर / Studio) ===== -->
+<!-- ===== 3-डॉट वीडियो मैनेज मेन्यू ===== -->
 <div class="modal" id="vidMenuModal" style="z-index:780;">
   <div class="sheet">
     <div class="m-top"><h3 id="vmTitle" style="font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:85%;">वीडियो विकल्प</h3><button class="xbtn" id="closeVidMenu">✕</button></div>
@@ -800,7 +897,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
-<!-- ===== स्टेप 3: जानकारी जोड़ें (Upload Details + Frame Picker) स्क्रीन ===== -->
+<!-- ===== स्टेप 3: जानकारी जोड़ें / वीडियो में बदलाव करें ===== -->
 <div class="modal full" id="detailsModal">
   <div class="details-wrap">
     <div class="det-head">
@@ -837,11 +934,6 @@ window.addEventListener('DOMContentLoaded',()=>{
       </div>
     </div>
 
-    <button class="det-row" id="detCatRow">
-      <span class="di">🏷️</span>
-      <div style="flex:1"><div class="dl">श्रेणी (Category)</div><div class="dv" id="detCatVal">मनोरंजन / भजन</div></div>
-      <span>›</span>
-    </button>
     <button class="det-row" id="detVisRow">
       <span class="di">🌐</span>
       <div style="flex:1"><div class="dl">किसको दिखे</div><div class="dv" id="detVisVal">सार्वजनिक</div></div>
@@ -862,9 +954,32 @@ window.addEventListener('DOMContentLoaded',()=>{
       <div style="flex:1"><div class="dl">जगह की जानकारी</div><div class="dv" id="detLocVal" style="color:#aaa;">स्थान जोड़ें (वैकल्पिक)</div></div>
       <span>›</span>
     </button>
-    <button class="det-row" id="detAiRow">
-      <span class="di">🤖</span>
-      <div style="flex:1"><div class="dl">एआई का इस्तेमाल और टैग</div><div class="dv" id="detAiVal">ओरिजिनल कंटेंट</div></div>
+    <button class="det-row" id="detRelatedRow">
+      <span class="di">▷</span>
+      <div style="flex:1"><div class="dl">मिलता-जुलता वीडियो</div><div class="dv" id="detRelatedVal" style="color:#aaa;">वीडियो चुनें</div></div>
+      <span>›</span>
+    </button>
+    <button class="det-row" id="detPlaylistRow">
+      <span class="di">☰</span>
+      <div style="flex:1"><div class="dl">प्लेलिस्ट में जोड़ें</div><div class="dv" id="detPlaylistVal" style="color:#aaa;">कोई प्लेलिस्ट नहीं चुनी</div></div>
+      <span>＋</span>
+    </button>
+    <button class="det-row" id="detPromoRow">
+      <span class="di">🤝</span>
+      <div style="flex:1"><div class="dl">पैसे लेकर किया गया प्रमोशन और ब्रैंड</div><div class="dv" id="detPromoVal">नहीं</div></div>
+      <span>›</span>
+    </button>
+    <button class="det-row" id="detCommOptRow">
+      <span class="di">💬</span>
+      <div style="flex:1"><div class="dl">कम्यूनिटी</div><div class="dv" id="detCommOptVal">टिप्पणियां, पसंद और रीमिक्स चालू</div></div>
+      <span>›</span>
+    </button>
+    <button class="det-row" id="detAttrRow">
+      <span class="di">🧾</span>
+      <div style="flex:1">
+        <div class="dl">एट्रिब्यूट</div>
+        <div class="dv" id="detAttrSummary">एआई का इस्तेमाल, कैटेगरी, टैग और लाइसेंस</div>
+      </div>
       <span>›</span>
     </button>
 
@@ -887,8 +1002,76 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
+<!-- ===== एट्रिब्यूट सब-स्क्रीन ===== -->
+<div class="modal full" id="attrModal" style="z-index:680;">
+  <div class="details-wrap">
+    <div class="det-head">
+      <button class="ep-ico" id="attrBackBtn">←</button>
+      <b style="font-size:1.05rem;">एट्रिब्यूट</b>
+    </div>
+    <button class="det-row" id="attrAiRow">
+      <span class="di">ⓘ</span>
+      <div style="flex:1"><div class="dl">एआई का इस्तेमाल</div><div class="dv" id="attrAiVal">नहीं</div></div>
+      <span>›</span>
+    </button>
+    <button class="det-row" id="attrCatRow">
+      <span class="di">🎛️</span>
+      <div style="flex:1"><div class="dl">कैटेगरी</div><div class="dv" id="attrCatVal">मनोरंजन / भजन</div></div>
+      <span>＋</span>
+    </button>
+    <button class="det-row" id="attrTagsRow">
+      <span class="di">🏷️</span>
+      <div style="flex:1"><div class="dl">टैग जोड़ें</div><div class="dv" id="attrTagsVal" style="color:#aaa;">टैग लिखें...</div></div>
+      <span>›</span>
+    </button>
+    <button class="det-row" id="attrLicenseRow">
+      <span class="di">📄</span>
+      <div style="flex:1"><div class="dl">लाइसेंस और डिस्ट्रीब्यूशन</div><div class="dv" id="attrLicenseVal">स्टैंडर्ड भारत प्रचारक लाइसेंस</div></div>
+      <span>›</span>
+    </button>
+  </div>
+</div>
+
+<!-- ===== एआई का इस्तेमाल (हां/नहीं) सब-स्क्रीन ===== -->
+<div class="modal full" id="aiUseModal" style="z-index:700;">
+  <div class="details-wrap">
+    <div class="det-head">
+      <button class="ep-ico" id="aiUseBackBtn">←</button>
+      <b style="font-size:1.05rem;">एआई का इस्तेमाल</b>
+    </div>
+    <div style="padding:16px;">
+      <p style="font-size:.94rem;font-weight:700;margin-bottom:10px;line-height:1.45;">क्या आपने इनमें से किसी भी तरह का कॉन्टेंट जनरेट करने या ओरिजिनल कॉन्टेंट में बदलाव करने के लिए एआई का इस्तेमाल किया था?</p>
+      <ul style="font-size:.86rem;color:#ccc;line-height:1.6;padding-left:18px;margin-bottom:18px;">
+        <li>किसी असल व्यक्ति को कुछ ऐसा कहते या करते हुए दिखाया गया हो जो उसने कभी कहा या किया ही न हो</li>
+        <li>किसी असल इवेंट या जगह के फुटेज में बदलाव किया गया हो</li>
+        <li>ऐसा सीन जनरेट किया गया हो जो असल दिखता है, लेकिन है नहीं</li>
+        <li>ऐसा संगीत तैयार करना जो वीडियो का मुख्य आकर्षण हो</li>
+      </ul>
+      <button class="radio-row" id="aiUseYesBtn" data-aiopt="yes"><span class="r-circ"></span><span>हां</span></button>
+      <button class="radio-row active" id="aiUseNoBtn" data-aiopt="no"><span class="r-circ"></span><span>नहीं</span></button>
+      <p style="font-size:.78rem;color:#999;margin-top:16px;line-height:1.5;">भारत प्रचारक की नीति के मुताबिक, आपको हमें बताना होगा कि आपने एआई का इस्तेमाल कैसे किया है। "हां" चुनने पर आपके कॉन्टेंट में एक लेबल जोड़ दिया जाएगा।</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== कैटेगरी चुनें डार्क बॉटम शीट ===== -->
+<div class="modal" id="catSheetModal" style="z-index:720;">
+  <div class="sheet">
+    <div class="m-top"><h3>कैटेगरी चुनें</h3><button class="xbtn" id="closeCatSheet">✕</button></div>
+    <div id="catListArea"></div>
+  </div>
+</div>
+
+<!-- ===== मिलता-जुलता वीडियो चुनें बॉटम शीट ===== -->
+<div class="modal" id="relatedVidModal" style="z-index:720;">
+  <div class="sheet">
+    <div class="m-top"><h3>वीडियो चुनें</h3><button class="xbtn" id="closeRelatedModal">✕</button></div>
+    <div id="relatedVidList"></div>
+  </div>
+</div>
+
 <!-- Visibility सब-मोडल -->
-<div class="modal" id="visModal">
+<div class="modal" id="visModal" style="z-index:720;">
   <div class="sheet">
     <div class="m-top"><h3>यह तय करें कि वीडियो किसको दिखाई दे</h3><button class="xbtn" id="closeVisModal">✕</button></div>
     <button class="acc-row" data-vis="सार्वजनिक"><div><div>🌐 सार्वजनिक</div><small style="color:#aaa;">कोई भी व्यक्ति खोज सकता है और देख सकता है</small></div></button>
@@ -899,7 +1082,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
-<!-- ===== नया लॉन्ग वीडियो वॉच पेज ===== -->
+<!-- ===== लॉन्ग वीडियो वॉच पेज ===== -->
 <div class="modal full" id="longWatchModal">
   <div class="watch-wrap">
     <div class="watch-player-box">
@@ -1083,29 +1266,79 @@ const CLOUDINARY_CLOUD_NAME = "g3wmuxyw";
 const CLOUDINARY_UPLOAD_PRESET = "bharat_clip";
 const OWNER_EMAIL = "bharatpracharak.official@gmail.com";
 
+// इन-ऐप टोस्ट (पुराने alert की जगह)
+let toastTimer = null;
+function showToast(msg){
+  const t = $("bpToast");
+  t.textContent = msg;
+  t.style.display = "block";
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.style.display="none"; }, 2800);
+}
+
+// कस्टम इन-ऐप इनपुट बॉक्स (पुराने prompt की जगह)
+let bpInputCallback = null;
+function openInputSheet(title, desc, defaultVal, placeholder, onSave){
+  $("bpInTitle").textContent = title || "जानकारी लिखें";
+  if(desc){ $("bpInDesc").textContent = desc; $("bpInDesc").style.display="block"; }
+  else { $("bpInDesc").style.display="none"; }
+  $("bpInField").value = defaultVal || "";
+  $("bpInField").placeholder = placeholder || "यहाँ लिखें...";
+  bpInputCallback = onSave;
+  $("bpInputModal").style.display="flex";
+  pushNavState("inputSheet");
+  setTimeout(()=>$("bpInField").focus(), 120);
+}
+$("bpInClose").onclick = $("bpInCancel").onclick = ()=>{ $("bpInputModal").style.display="none"; bpInputCallback=null; };
+$("bpInSave").onclick = ()=>{
+  const val = $("bpInField").value;
+  $("bpInputModal").style.display="none";
+  if(bpInputCallback) bpInputCallback(val);
+  bpInputCallback = null;
+};
+
 let curView="all",chip="all",searchQ="",posts=[],profiles={},chTab="all",studioTab="earn";
 let viewTargetUid = null;
 let commentSort = "top";
 let currentComments = [];
 let supportTickets = [];
 let reportsList = [];
+let appNotifications = [];
 let supportSSData = "";
 let lastAiText = "";
 let deepLinkHandled = false;
 let menuTargetPost = null;
 
-// इन-ऐप लाइव कैमरा वेरिएबल्स
-let camStream = null, camRecorder = null, camChunks = [], camFacing = "user", camFilter = "none", camTimerInt = null, camSec = 0;
+// इन-ऐप लाइव कैमरा वेरिएबल्स (180 सेकंड तक)
+let camStream = null, camRecorder = null, camChunks = [], camFacing = "user", camFilter = "none";
+let camTimerInt = null, camSec = 0, camMaxSec = 180, camSpeed = 1, camCountdownSec = 0;
 
 let draft = {
   category:"short", videoFile:null, videoObjUrl:"", imageFile:null, imageData:"",
   thumbData:"", soundFile:null, soundName:"", filter:"none", speed:1,
   overlayText:"", overlayX:50, overlayY:50, visibility:"सार्वजनिक", forKids:false,
-  desc:"", loc:"", isAI:"no", topic:"मनोरंजन / भजन"
+  desc:"", loc:"", isAI:"no", topic:"मनोरंजन / भजन", relatedVideoId:"", relatedVideoTitle:"",
+  playlist:"", paidPromo:false, commAllowed:true, tags:"", license:"स्टैंडर्ड भारत प्रचारक लाइसेंस"
 };
 let activeReelPost = null;
 let savedIds = JSON.parse(localStorage.getItem("bp_saved")||"[]");
 let watchHistory = JSON.parse(localStorage.getItem("bp_history")||"[]");
+
+const CATEGORIES = [
+  "ऑटोमोबाइल और गाड़ियां",
+  "कॉमेडी",
+  "खेल",
+  "गेमिंग",
+  "गैर-लाभकारी और सामाजिक काम",
+  "चीज़ें कैसे करें और स्टाइल",
+  "पालतू जानवर और पशु",
+  "फ़िल्म और ऐनिमेशन",
+  "भजन / भक्ति / संस्कृति",
+  "मनोरंजन",
+  "समाचार और राजनीति",
+  "शिक्षा",
+  "संगीत"
+];
 
 // AI ऑटो मॉडरेशन / सुरक्षा शब्द सूची
 const badWords=["porn","xxx","nude","sex","sexy","nsfw","18+","kill","murder","rape","bomb","abuse",
@@ -1140,25 +1373,26 @@ function sharePost(p){
     navigator.share({title:shareTitle,text:shareText,url:shareUrl}).catch(()=>{});
   }else{
     navigator.clipboard?.writeText(`${shareText} ${shareUrl}`);
-    alert("✅ वीडियो का डायरेक्ट लिंक कॉपी हो गया!\n"+shareUrl);
+    showToast("✅ वीडियो का डायरेक्ट लिंक कॉपी हो गया!");
   }
 }
 
-// रिपोर्ट फ़ंक्शन
-async function reportPost(p){
+// रिपोर्ट फ़ंक्शन (कस्टम इन-ऐप बॉक्स)
+function reportPost(p){
   if(!p) return;
-  const reason = prompt("रिपोर्ट का कारण लिखें (जैसे: गलत कंटेंट, गाली-गलौज, अश्लीलता):");
-  if(!reason || !reason.trim()) return;
-  try{
-    await addDoc(collection(db,"reports"),{
-      postId:p.id||"",
-      postTitle:p.title||"पोस्ट",
-      reason:reason.trim(),
-      reporter:auth.currentUser?.email||"यूज़र",
-      createdAt:serverTimestamp()
-    });
-    alert("✅ आपकी रिपोर्ट एडमिन टीम को भेज दी गई है।");
-  }catch(e){ alert("रिपोर्ट नहीं भेजी जा सकी।"); }
+  openInputSheet("रिपोर्ट करें","रिपोर्ट का कारण लिखें (जैसे: गलत कंटेंट, गाली-गलौज, अश्लीलता):","","कारण लिखें...", async reason=>{
+    if(!reason || !reason.trim()) return;
+    try{
+      await addDoc(collection(db,"reports"),{
+        postId:p.id||"",
+        postTitle:p.title||"पोस्ट",
+        reason:reason.trim(),
+        reporter:auth.currentUser?.email||"यूज़र",
+        createdAt:serverTimestamp()
+      });
+      showToast("✅ आपकी रिपोर्ट एडमिन टीम को भेज दी गई है।");
+    }catch(_){ showToast("रिपोर्ट नहीं भेजी जा सकी।"); }
+  });
 }
 
 // स्टेप-बाय-स्टेप बैक बटन (History API)
@@ -1168,6 +1402,11 @@ function pushNavState(stateName){
   try{ history.pushState({bpState: stateName}, ""); }catch(_){}
 }
 function closeTopOverlayOrGoBack(){
+  if($("bpInputModal").style.display==="flex"){$("bpInputModal").style.display="none";return true;}
+  if($("catSheetModal").style.display==="flex"){$("catSheetModal").style.display="none";return true;}
+  if($("relatedVidModal").style.display==="flex"){$("relatedVidModal").style.display="none";return true;}
+  if($("aiUseModal").style.display==="flex"){$("aiUseModal").style.display="none";return true;}
+  if($("attrModal").style.display==="flex"){$("attrModal").style.display="none";return true;}
   if($("vidMenuModal").style.display==="flex"){$("vidMenuModal").style.display="none";return true;}
   if($("notifModal").style.display==="flex"){$("notifModal").style.display="none";return true;}
   if($("aiGenModal").style.display==="flex"){$("aiGenModal").style.display="none";return true;}
@@ -1212,16 +1451,42 @@ $("installBtn").onclick=async()=>{
       document.body.appendChild(a);a.click();a.remove();return;
     }
   }catch(_){}
-  alert("ब्राउज़र मेन्यू से 'Install app' / 'Add to Home screen' चुनें।");
+  showToast("ब्राउज़र मेन्यू से 'Install app' चुनें।");
 };
 
-// नोटिफिकेशन बटन
+// ===== अपडेट #1: सभी प्लेटफ़ॉर्म के लिए लाइव नोटिफिकेशन =====
+onSnapshot(query(collection(db,"app_notifications"),orderBy("createdAt","desc")),snap=>{
+  appNotifications=[];
+  snap.forEach(d=>appNotifications.push({id:d.id,...d.data()}));
+  const lastSeen = localStorage.getItem("bp_last_notif_seen") || "";
+  if(appNotifications.length && appNotifications[0].id !== lastSeen){
+    $("notifDot").style.display="block";
+  }
+});
+
 $("notifBtn").onclick=()=>{
   const box = $("notifListArea");
   const recent = posts.slice(0,8);
-  box.innerHTML = recent.length
-    ? recent.map(pt=>`<div class="st-list-item" style="cursor:pointer;" data-nid="${pt.id}"><img src="${pt.thumbData||pt.photoData||'logo.png'}" onerror="this.src='logo.png'"/><div style="flex:1"><div style="font-size:.84rem;font-weight:700;">${pt.authorName||'चैनल'} ने नया वीडियो डाला</div><div style="font-size:.76rem;color:#aaa;">${pt.title||''}</div></div></div>`).join("")
-    : `<div class="notice">अभी कोई नई सूचना नहीं है।</div>`;
+  const updateHTML = appNotifications.slice(0,10).map(n=>`
+    <div class="st-list-item" style="border-color:#ff6b00;background:#1d140c;">
+      <div style="width:40px;height:40px;border-radius:8px;background:#ff6b00;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📢</div>
+      <div style="flex:1">
+        <div style="font-size:.84rem;font-weight:800;color:#ffd54f;">${n.title||'नया ऐप अपडेट'}</div>
+        <div style="font-size:.78rem;color:#fff;margin-top:2px;">${n.message||''}</div>
+        <div style="font-size:.7rem;color:#aaa;margin-top:2px;">${fmtDate(n.createdAt)}</div>
+      </div>
+    </div>`).join("");
+
+  const vidHTML = recent.map(pt=>`
+    <div class="st-list-item" style="cursor:pointer;" data-nid="${pt.id}">
+      <img src="${pt.thumbData||pt.photoData||'logo.png'}" onerror="this.src='logo.png'"/>
+      <div style="flex:1">
+        <div style="font-size:.84rem;font-weight:700;">${pt.authorName||'चैनल'} ने नया वीडियो डाला</div>
+        <div style="font-size:.76rem;color:#aaa;">${pt.title||''}</div>
+      </div>
+    </div>`).join("");
+
+  box.innerHTML = (updateHTML + vidHTML) || `<div class="notice">अभी कोई नई सूचना नहीं है।</div>`;
   box.querySelectorAll("[data-nid]").forEach(el=>{
     el.onclick=()=>{
       const mp = posts.find(x=>x.id===el.dataset.nid);
@@ -1229,6 +1494,9 @@ $("notifBtn").onclick=()=>{
       if(mp) openPost(mp);
     };
   });
+  if(appNotifications.length){
+    localStorage.setItem("bp_last_notif_seen", appNotifications[0].id);
+  }
   $("notifDot").style.display="none";
   $("notifModal").style.display="flex";
   pushNavState("notif");
@@ -1324,8 +1592,8 @@ $("genRatioBtn").onclick=()=>{
 };
 $("genStartBtn").onclick=()=>{
   const txt = $("genPromptIn").value.trim();
-  if(!txt) return alert("कृपया पहले लिखें कि क्या जनरेट करना है।");
-  if(isUnsafe(txt)) return alert("AI सुरक्षा रोक: आपत्तिजनक प्रॉम्प्ट की अनुमति नहीं है।");
+  if(!txt) return showToast("कृपया पहले लिखें कि क्या जनरेट करना है।");
+  if(isUnsafe(txt)) return showToast("🚫 AI सुरक्षा रोक: आपत्तिजनक प्रॉम्प्ट की अनुमति नहीं है।");
   $("genResultArea").innerHTML = `<div><div style="font-size:2rem;margin-bottom:8px;">✨</div><b style="color:#fff;">"${txt}"</b><div style="margin-top:6px;font-size:.82rem;color:#ffd54f;">${curGenMode==="image"?"इमेज जनरेशन के लिए VIP/API Key सेटिंग्स सक्रिय करें।":"10 सेकंड के AI वीडियो जनरेशन के लिए ⚙️ सेटिंग्स में API Key जोड़ें या VIP एक्सेस चालू करवाएं।"}</div></div>`;
 };
 
@@ -1341,11 +1609,12 @@ function resetDraft(cat){
     category:cat, videoFile:null, videoObjUrl:"", imageFile:null, imageData:"",
     thumbData:"", soundFile:null, soundName:"", filter:"none", speed:1,
     overlayText:"", overlayX:50, overlayY:50, visibility:"सार्वजनिक", forKids:false,
-    desc:"", loc:"", isAI:"no", topic:"मनोरंजन / भजन"
+    desc:"", loc:"", isAI:"no", topic:"मनोरंजन / भजन", relatedVideoId:"", relatedVideoTitle:"",
+    playlist:"", paidPromo:false, commAllowed:true, tags:"", license:"स्टैंडर्ड भारत प्रचारक लाइसेंस"
   };
 }
 
-// ===== असली इन-ऐप लाइव वीडियो कैमरा + लाइव फ़िल्टर =====
+// ===== अपडेट #2: असली इन-ऐप लाइव वीडियो कैमरा (180 सेकंड + साइड टूलबार) =====
 async function openLiveCam(){
   if(!ensureReadyToUpload()) return;
   $("bclipCreateHub").style.display="none";
@@ -1361,8 +1630,8 @@ async function startCamStream(){
     const pv = $("liveCamPreview");
     pv.srcObject = camStream;
     pv.style.filter = camFilter;
-  }catch(e){
-    alert("कैमरा अनुमति नहीं मिली या उपलब्ध नहीं है। गैलरी या फ़ोन कैमरा से चुनें।");
+  }catch(_){
+    showToast("कैमरा अनुमति नहीं मिली। गैलरी से चुनें।");
     $("liveCamModal").style.display="none";
     $("cameraVideoIn").click();
   }
@@ -1377,10 +1646,35 @@ function stopLiveCam(){
 }
 $("hubCamBtn").onclick=openLiveCam;
 $("camCloseBtn").onclick=stopLiveCam;
+$("camSoundBtn").onclick=()=>$("soundFileIn").click();
+const durOptions = [180, 60, 15];
+$("camDurBtn").onclick=()=>{
+  const next = durOptions[(durOptions.indexOf(camMaxSec)+1)%durOptions.length];
+  camMaxSec = next;
+  $("camDurBtn").textContent = String(next);
+  showToast(`अधिकतम रिकॉर्डिंग समय: ${next} सेकंड`);
+};
 $("camFlipBtn").onclick=async()=>{
   camFacing = camFacing==="user" ? "environment" : "user";
   await startCamStream();
 };
+const camSpeeds = [0.5, 1, 1.5, 2];
+$("camSpeedBtn").onclick=()=>{
+  camSpeed = camSpeeds[(camSpeeds.indexOf(camSpeed)+1)%camSpeeds.length];
+  draft.speed = camSpeed;
+  $("camSpeedLbl").textContent = camSpeed+"x";
+};
+$("camTimerBtn").onclick=()=>{
+  camCountdownSec = camCountdownSec===0 ? 3 : (camCountdownSec===3 ? 10 : 0);
+  showToast(camCountdownSec ? `टाइमर सेट: ${camCountdownSec} सेकंड` : "टाइमर बंद");
+};
+$("camEmojiBtn").onclick=()=>{
+  openInputSheet("इमोजी / टेक्स्ट","कैमरा स्क्रीन पर जोड़ने के लिए इमोजी या टेक्स्ट लिखें:","🙏","जैसे: 🙏 जय हिंद", val=>{
+    if(val&&val.trim()){draft.overlayText=(draft.overlayText?draft.overlayText+" ":"")+val.trim();showToast("टेक्स्ट/इमोजी जुड़ गया!");}
+  });
+};
+$("camFrameBtn").onclick=()=>showToast("फ़्रेम मोड तैयार है।");
+$("camFilterToggleBtn").onclick=()=>$("camFilterStrip").classList.toggle("show");
 $("camToGalBtn").onclick=()=>{
   stopLiveCam();
   $("galleryVideoIn").value="";
@@ -1395,15 +1689,30 @@ document.querySelectorAll("[data-cf]").forEach(ch=>{
     $("liveCamPreview").style.filter = camFilter;
   };
 });
-$("camRecBtn").onclick=()=>{
-  if(!camStream) return;
-  if(camRecorder && camRecorder.state==="recording"){
-    camRecorder.stop();
-    return;
-  }
+document.querySelectorAll("[data-cfdot]").forEach(d=>{
+  d.onclick=()=>{
+    document.querySelectorAll("[data-cfdot]").forEach(x=>x.classList.remove("active"));
+    d.classList.add("active");
+    camFilter = d.dataset.cfdot;
+    draft.filter = camFilter;
+    $("liveCamPreview").style.filter = camFilter;
+  };
+});
+document.querySelectorAll("[data-cmode]").forEach(m=>{
+  m.onclick=()=>{
+    document.querySelectorAll("[data-cmode]").forEach(x=>x.classList.remove("active"));
+    m.classList.add("active");
+    const mode = m.dataset.cmode;
+    if(mode==="live"){stopLiveCam();go("live");}
+    else if(mode==="community"){stopLiveCam();resetDraft("community");openDetailsScreen();}
+    else {draft.category = mode; showToast(mode==="short"?"बी क्लिप मोड":"लॉन्ग वीडियो मोड");}
+  };
+});
+
+function beginRecordingNow(){
   camChunks = [];
   try{ camRecorder = new MediaRecorder(camStream); }
-  catch(_){ alert("रिकॉर्डिंग इस डिवाइस पर सपोर्ट नहीं है।"); return; }
+  catch(_){ showToast("रिकॉर्डिंग इस डिवाइस पर सपोर्ट नहीं है।"); return; }
   camRecorder.ondataavailable = e => { if(e.data.size>0) camChunks.push(e.data); };
   camRecorder.onstop = () => {
     clearInterval(camTimerInt);camTimerInt=null;
@@ -1421,14 +1730,31 @@ $("camRecBtn").onclick=()=>{
   camSec = 0;
   $("camRecBtn").classList.add("recording");
   $("camTimer").style.display="block";
-  $("camTimer").textContent="00:00";
+  $("camTimer").textContent=`00:00 / ${camMaxSec}s`;
   camTimerInt = setInterval(()=>{
     camSec++;
     const mm = String(Math.floor(camSec/60)).padStart(2,"0");
     const ss = String(camSec%60).padStart(2,"0");
-    $("camTimer").textContent = `${mm}:${ss}`;
-    if(camSec >= 60) camRecorder.stop();
+    $("camTimer").textContent = `${mm}:${ss} / ${camMaxSec}s`;
+    if(camSec >= camMaxSec) camRecorder.stop();
   },1000);
+}
+
+$("camRecBtn").onclick=()=>{
+  if(!camStream) return;
+  if(camRecorder && camRecorder.state==="recording"){ camRecorder.stop(); return; }
+  if(camCountdownSec > 0){
+    let c = camCountdownSec;
+    const cd = $("camCountdown");
+    cd.textContent = c; cd.style.display="flex";
+    const ci = setInterval(()=>{
+      c--;
+      if(c<=0){ clearInterval(ci); cd.style.display="none"; beginRecordingNow(); }
+      else cd.textContent = c;
+    },1000);
+  }else{
+    beginRecordingNow();
+  }
 };
 
 $("hubGalBtn").onclick=()=>{
@@ -1492,7 +1818,6 @@ async function askGeminiAI(promptText){
   addAiBubble(q, "user");
   $("aiPromptIn").value = "";
 
-  // सिर्फ़ पूछने पर ही ओनर की जानकारी
   const low = q.toLowerCase();
   if(low.includes("मालिक") || low.includes("ओनर") || low.includes("owner") || low.includes("founder") || low.includes("किसने बनाया") || low.includes("बनाने वाला")){
     const ownerAns = "इस ऐप के ओनर पुनमाराम चौहान विश्नोई हैं। वे राजस्थान से बिलॉन्ग करते हैं और उनका सपोर्ट बहुत अच्छा है।";
@@ -1502,15 +1827,13 @@ async function askGeminiAI(promptText){
   }
 
   const userKey = localStorage.getItem("bp_gemini_key") || "";
-  const apiKey = userKey;
-
-  if(apiKey){
+  if(userKey){
     addAiBubble("...", "bot");
     try{
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`,{
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(userKey)}`,{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({contents:[{parts:[{text:`तुम भारत प्रचारक ऐप के AI सहायक "आई एम जय मातरम" हो। सटीक, साफ़ और उपयोगी हिंदी जवाब दो। बिना मांगे हैशटैग या 'लाइक-सब्सक्राइब करो' मत लिखो। किसी बाहरी सोशल मीडिया ऐप का नाम मत लो। अगर कोई पूछे कि ओनर या मालिक कौन है, सिर्फ़ तभी बताना: "इस ऐप के ओनर पुनमाराम चौहान विश्नोई हैं। वे राजस्थान से बिलॉन्ग करते हैं और उनका सपोर्ट बहुत अच्छा है।"\nसवाल: ${q}`}]}]})
+        body:JSON.stringify({contents:[{parts:[{text:`तुम भारत प्रचारक ऐप के AI सहायक "आई एम जय मातरम" हो। सटीक, साफ़ और उपयोगी हिंदी जवाब दो। बिना मांगे हैशटैग या 'लाइक-सब्सक्राइब करो' मत लिखो। किसी बाहरी प्लेटफॉर्म का नाम मत लो। अगर कोई पूछे कि ओनर या मालिक कौन है, सिर्फ़ तभी बताना: "इस ऐप के ओनर पुनमाराम चौहान विश्नोई हैं। वे राजस्थान से बिलॉन्ग करते हैं और उनका सपोर्ट बहुत अच्छा है।"\nसवाल: ${q}`}]}]})
       });
       const data = await res.json();
       const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "जवाब नहीं मिल पाया, कृपया फिर प्रयास करें।";
@@ -1523,7 +1846,6 @@ async function askGeminiAI(promptText){
     }
   }
 
-  // API Key न होने पर सटीक, साफ़ जानकारी (बिना फालतू हैशटैग)
   let reply = "मैं आपका सवाल समझ गया। सटीक और विस्तृत लाइव AI जवाब पाने के लिए ऊपर दाईं ओर ⚙️ बटन दबाकर अपनी API Key जोड़ें, या एडमिन से VIP एक्सेस चालू करवाएं।";
   if(low.includes("अपलोड") || low.includes("वीडियो कैसे डालें")){
     reply = "वीडियो अपलोड करने के लिए नीचे बीच में + बटन दबाएं, फिर वीडियो अपलोड करें या बी क्लिप चुनें। आप अंदर ही फ़िल्टर, टेक्स्ट और थंबनेल सेट करके अपलोड कर सकते हैं।";
@@ -1539,14 +1861,13 @@ $("aiSendBtn").onclick=()=>askGeminiAI($("aiPromptIn").value);
 $("aiPromptIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("aiSendBtn").click();});
 $("aiKeyBtn").onclick=()=>{
   const cur = localStorage.getItem("bp_gemini_key") || "";
-  const k = prompt("अपनी API Key पेस्ट करें (हटाने के लिए खाली छोड़ें):", cur);
-  if(k!==null){
-    localStorage.setItem("bp_gemini_key", k.trim());
-    alert(k.trim() ? "✅ API Key सेव हो गई!" : "API Key हटा दी गई।");
-  }
+  openInputSheet("API Key सेटिंग्स","अपनी API Key पेस्ट करें (हटाने के लिए खाली छोड़ें):", cur, "AIza...", k=>{
+    localStorage.setItem("bp_gemini_key", (k||"").trim());
+    showToast((k||"").trim() ? "✅ API Key सेव हो गई!" : "API Key हटा दी गई।");
+  });
 };
 
-// वीडियो चुनने का कॉमन हैंडलर
+// वीडियो चुनने का कॉमन हैंडलर (बी क्लिप 180 सेकंड तक)
 function handleVideoFilePicked(f){
   if(!f) return;
   const tempUrl = URL.createObjectURL(f);
@@ -1555,9 +1876,9 @@ function handleVideoFilePicked(f){
     probe.preload="metadata";
     probe.onloadedmetadata=()=>{
       const dur=probe.duration||0;
-      if(dur>60.5){
+      if(dur>180.5){
         URL.revokeObjectURL(tempUrl);
-        alert("⚠️ बी क्लिप अधिकतम 60 सेकंड का हो सकता है। कृपया 30 से 60 सेकंड का छोटा वीडियो चुनें या इसे लॉन्ग वीडियो में डालें।");
+        showToast("⚠️ बी क्लिप अधिकतम 180 सेकंड का हो सकता है।");
         return;
       }
       draft.videoFile=f;
@@ -1629,22 +1950,30 @@ $("edChangeBtn").onclick=()=>{
 };
 $("edMuteBtn").onclick=()=>{const v=$("editorVideo");v.muted=!v.muted;$("edMuteBtn").textContent=v.muted?"🔇":"🔊";};
 $("edSoundBtn").onclick=()=>$("soundFileIn").click();
-$("soundFileIn").onchange=e=>{const f=e.target.files[0];if(!f)return;draft.soundFile=f;draft.soundName=f.name.slice(0,18);$("edSoundLbl").textContent=draft.soundName;};
+$("soundFileIn").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  draft.soundFile=f;draft.soundName=f.name.slice(0,18);
+  $("edSoundLbl").textContent=draft.soundName;
+  $("camSoundLbl").textContent=draft.soundName;
+  showToast("🎵 साउंड जुड़ गया!");
+};
 $("edTextBtn").onclick=()=>{
-  const t=prompt("वीडियो के ऊपर दिखाने के लिए टेक्स्ट लिखें:",draft.overlayText||"");
-  if(t!==null){draft.overlayText=t.trim();$("edOverlayText").textContent=draft.overlayText;$("edOverlayText").style.display=draft.overlayText?"block":"none";}
+  openInputSheet("टेक्स्ट जोड़ें","वीडियो के ऊपर दिखाने के लिए टेक्स्ट लिखें:",draft.overlayText||"","टेक्स्ट लिखें...", t=>{
+    if(t!==null){draft.overlayText=t.trim();$("edOverlayText").textContent=draft.overlayText;$("edOverlayText").style.display=draft.overlayText?"block":"none";}
+  });
 };
 $("edEmojiBtn").onclick=()=>{
-  const em=prompt("इमोजी चुनें या लिखें (जैसे: 🙏🔥❤️🚩✨):","🙏");
-  if(em&&em.trim()){draft.overlayText=(draft.overlayText?draft.overlayText+" ":"")+em.trim();$("edOverlayText").textContent=draft.overlayText;$("edOverlayText").style.display="block";}
+  openInputSheet("इमोजी जोड़ें","इमोजी चुनें या लिखें (जैसे: 🙏🔥❤️🚩✨):","🙏","🙏", em=>{
+    if(em&&em.trim()){draft.overlayText=(draft.overlayText?draft.overlayText+" ":"")+em.trim();$("edOverlayText").textContent=draft.overlayText;$("edOverlayText").style.display="block";}
+  });
 };
 $("edSaveLocalBtn").onclick=()=>{
   const a = document.createElement("a");
   if(draft.videoObjUrl){ a.href=draft.videoObjUrl; a.download="bharat_pracharak_clip.mp4"; }
   else if(draft.imageData){ a.href=draft.imageData; a.download="bharat_pracharak_photo.jpg"; }
-  else return alert("सेव करने के लिए कोई मीडिया नहीं है।");
+  else return showToast("सेव करने के लिए कोई मीडिया नहीं है।");
   document.body.appendChild(a);a.click();a.remove();
-  alert("✅ वीडियो/फ़ोटो आपके मोबाइल में सेव हो रहा है!");
+  showToast("✅ मोबाइल में सेव हो रहा है!");
 };
 (function makeOverlayDraggable(){
   const el = $("edOverlayText");let dragging = false;
@@ -1676,19 +2005,23 @@ $("edSpeedBtn").onclick=()=>{
 };
 $("edNextBtn").onclick=()=>{$("editorVideo").pause();$("editorModal").style.display="none";openDetailsScreen();};
 
-// ===== स्टेप 3: जानकारी जोड़ें + वीडियो फ़्रेम से थंबनेल =====
+// ===== स्टेप 3: जानकारी जोड़ें + एट्रिब्यूट सिस्टम =====
 function openDetailsScreen(){
   const u=auth.currentUser,p=u?(profiles[u.uid]||{}):{};
   $("detChAv").src=p.photo||u?.photoURL||"logo.png";
   $("detChName").textContent=p.name||u?.displayName||"मेरा चैनल";
   $("detChHandle").textContent=p.handle||"@creator";
 
-  $("detCatVal").textContent=draft.topic||"मनोरंजन / भजन";
   $("detVisVal").textContent=draft.visibility;
   $("detAudVal").textContent=draft.forKids?"हाँ, यह बच्चों के लिए बना है":"नहीं, यह बच्चों के लिए नहीं बना है";
   $("detDescVal").textContent=draft.desc||"जानकारी लिखें...";
   $("detLocVal").textContent=draft.loc||"स्थान जोड़ें (वैकल्पिक)";
-  $("detAiVal").textContent=draft.isAI==="yes"?"AI द्वारा बनाया गया":"ओरिजिनल कंटेंट";
+  $("detRelatedVal").textContent=draft.relatedVideoTitle||"वीडियो चुनें";
+  $("detPlaylistVal").textContent=draft.playlist||"कोई प्लेलिस्ट नहीं चुनी";
+  $("detPromoVal").textContent=draft.paidPromo?"हां, पेड प्रमोशन शामिल है":"नहीं";
+  $("detCommOptVal").textContent=draft.commAllowed?"टिप्पणियां, पसंद और रीमिक्स चालू":"टिप्पणियां बंद";
+  $("detAttrSummary").textContent=`${draft.isAI==="yes"?"AI लेबल":"ओरिजिनल"} • ${draft.topic}`;
+
   $("detPolicyChk").checked=false;
   $("upProgBox").classList.remove("show");
   $("upProgFill").style.width="0%";$("upProgPct").textContent="0%";
@@ -1712,14 +2045,14 @@ function openDetailsScreen(){
 }
 $("frameSlider").oninput=e=>{const sec=Number(e.target.value||0);$("detThumbVideo").currentTime=sec;$("frameSecLbl").textContent=sec.toFixed(1)+"s";};
 $("captureFrameBtn").onclick=()=>{
-  const tv=$("detThumbVideo");if(!tv||!tv.videoWidth){alert("कृपया थोड़ा इंतज़ार करें।");return;}
+  const tv=$("detThumbVideo");if(!tv||!tv.videoWidth){showToast("कृपया थोड़ा इंतज़ार करें।");return;}
   const cv=document.createElement("canvas"),sc=Math.min(1,640/tv.videoWidth);
   cv.width=tv.videoWidth*sc;cv.height=tv.videoHeight*sc;
   const ctx=cv.getContext("2d");if(draft.filter&&draft.filter!=="none")ctx.filter=draft.filter;
   ctx.drawImage(tv,0,0,cv.width,cv.height);
   draft.thumbData=cv.toDataURL("image/jpeg",0.78);
   $("detThumbVideo").style.display="none";$("detThumbImg").style.display="block";$("detThumbImg").src=draft.thumbData;
-  alert("✅ वीडियो फ़्रेम थंबनेल के रूप में सेट हो गया!");
+  showToast("✅ वीडियो फ़्रेम थंबनेल के रूप में सेट हो गया!");
 };
 $("detBackBtn").onclick=()=>{$("detailsModal").style.display="none";if(draft.videoFile||draft.imageFile)openEditorScreen();};
 $("customThumbIn").onchange=e=>{
@@ -1736,14 +2069,106 @@ $("customThumbIn").onchange=e=>{
     };im.src=ev.target.result;
   };r.readAsDataURL(f);
 };
-$("detCatRow").onclick=()=>{const v=prompt("श्रेणी लिखें (जैसे: भजन, मनोरंजन, समाचार, शिक्षा, कॉमेडी):",draft.topic||"मनोरंजन / भजन");if(v&&v.trim()){draft.topic=v.trim();$("detCatVal").textContent=draft.topic;}};
 $("detVisRow").onclick=()=>{$("visModal").style.display="flex";pushNavState("vis");};
 $("closeVisModal").onclick=()=>$("visModal").style.display="none";
 document.querySelectorAll("[data-vis]").forEach(b=>b.onclick=()=>{draft.visibility=b.dataset.vis;$("detVisVal").textContent=draft.visibility;$("visModal").style.display="none";});
 $("detAudRow").onclick=()=>{draft.forKids=!draft.forKids;$("detAudVal").textContent=draft.forKids?"हाँ, यह बच्चों के लिए बना है":"नहीं, यह बच्चों के लिए नहीं बना है";};
-$("detDescRow").onclick=()=>{const v=prompt("ब्यौरा लिखें:",draft.desc||"");if(v!==null){draft.desc=v.trim();$("detDescVal").textContent=draft.desc||"जानकारी लिखें...";}};
-$("detLocRow").onclick=()=>{const v=prompt("जगह का नाम लिखें (जैसे: राजस्थान, भारत):",draft.loc||"");if(v!==null){draft.loc=v.trim();$("detLocVal").textContent=draft.loc||"स्थान जोड़ें (वैकल्पिक)";}};
-$("detAiRow").onclick=()=>{draft.isAI=draft.isAI==="yes"?"no":"yes";$("detAiVal").textContent=draft.isAI==="yes"?"AI द्वारा बनाया गया":"ओरिजिनल कंटेंट";};
+$("detDescRow").onclick=()=>{
+  openInputSheet("ब्यौरा जोड़ें","अपने वीडियो या पोस्ट के बारे में लिखें:",draft.desc||"","जानकारी लिखें...", v=>{
+    if(v!==null){draft.desc=v.trim();$("detDescVal").textContent=draft.desc||"जानकारी लिखें...";}
+  });
+};
+$("detLocRow").onclick=()=>{
+  openInputSheet("जगह की जानकारी","स्थान का नाम लिखें (जैसे: राजस्थान, भारत):",draft.loc||"","स्थान जोड़ें...", v=>{
+    if(v!==null){draft.loc=v.trim();$("detLocVal").textContent=draft.loc||"स्थान जोड़ें (वैकल्पिक)";}
+  });
+};
+$("detRelatedRow").onclick=()=>{
+  const me = auth.currentUser;
+  const mine = posts.filter(x=>me && x.uid===me.uid);
+  const box = $("relatedVidList");
+  box.innerHTML = mine.length
+    ? mine.map(v=>`<div class="st-list-item" style="cursor:pointer;" data-relid="${v.id}"><img src="${v.thumbData||v.photoData||'logo.png'}" onerror="this.src='logo.png'"/><div style="flex:1"><div style="font-size:.86rem;font-weight:700;">${v.title||'वीडियो'}</div><div style="font-size:.74rem;color:#aaa;">${fmtCount(v.views||0)} व्यू</div></div></div>`).join("")
+    : `<div class="notice">अभी कोई पुराना वीडियो अपलोड नहीं है।</div>`;
+  box.querySelectorAll("[data-relid]").forEach(el=>{
+    el.onclick=()=>{
+      const mp = mine.find(x=>x.id===el.dataset.relid);
+      if(mp){draft.relatedVideoId=mp.id;draft.relatedVideoTitle=mp.title||"वीडियो";$("detRelatedVal").textContent=draft.relatedVideoTitle;}
+      $("relatedVidModal").style.display="none";
+    };
+  });
+  $("relatedVidModal").style.display="flex";pushNavState("relatedVid");
+};
+$("closeRelatedModal").onclick=()=>$("relatedVidModal").style.display="none";
+$("detPlaylistRow").onclick=()=>{
+  openInputSheet("प्लेलिस्ट में जोड़ें","प्लेलिस्ट का नाम लिखें:",draft.playlist||"","जैसे: भजन संग्रह", v=>{
+    if(v!==null){draft.playlist=v.trim();$("detPlaylistVal").textContent=draft.playlist||"कोई प्लेलिस्ट नहीं चुनी";}
+  });
+};
+$("detPromoRow").onclick=()=>{
+  draft.paidPromo = !draft.paidPromo;
+  $("detPromoVal").textContent = draft.paidPromo ? "हां, पेड प्रमोशन शामिल है" : "नहीं";
+};
+$("detCommOptRow").onclick=()=>{
+  draft.commAllowed = !draft.commAllowed;
+  $("detCommOptVal").textContent = draft.commAllowed ? "टिप्पणियां, पसंद और रीमिक्स चालू" : "टिप्पणियां बंद";
+};
+
+// ===== एट्रिब्यूट सब-स्क्रीन =====
+$("detAttrRow").onclick=()=>{
+  $("attrAiVal").textContent = draft.isAI==="yes" ? "हां" : "नहीं";
+  $("attrCatVal").textContent = draft.topic || "मनोरंजन / भजन";
+  $("attrTagsVal").textContent = draft.tags || "टैग लिखें...";
+  $("attrLicenseVal").textContent = draft.license || "स्टैंडर्ड भारत प्रचारक लाइसेंस";
+  $("attrModal").style.display="flex";pushNavState("attr");
+};
+$("attrBackBtn").onclick=()=>{
+  $("attrModal").style.display="none";
+  $("detAttrSummary").textContent=`${draft.isAI==="yes"?"AI लेबल":"ओरिजिनल"} • ${draft.topic}`;
+};
+$("attrAiRow").onclick=()=>{
+  $("aiUseYesBtn").classList.toggle("active", draft.isAI==="yes");
+  $("aiUseNoBtn").classList.toggle("active", draft.isAI!=="yes");
+  $("aiUseModal").style.display="flex";pushNavState("aiUse");
+};
+$("aiUseBackBtn").onclick=()=>$("aiUseModal").style.display="none";
+$("aiUseYesBtn").onclick=()=>{
+  draft.isAI="yes";
+  $("aiUseYesBtn").classList.add("active");$("aiUseNoBtn").classList.remove("active");
+  $("attrAiVal").textContent="हां";
+  $("aiUseModal").style.display="none";
+};
+$("aiUseNoBtn").onclick=()=>{
+  draft.isAI="no";
+  $("aiUseNoBtn").classList.add("active");$("aiUseYesBtn").classList.remove("active");
+  $("attrAiVal").textContent="नहीं";
+  $("aiUseModal").style.display="none";
+};
+$("attrCatRow").onclick=()=>{
+  const box = $("catListArea");
+  box.innerHTML = CATEGORIES.map(cat=>`
+    <button class="radio-row ${draft.topic===cat?'active':''}" data-catval="${cat}">
+      <span class="r-circ"></span><span>${cat}</span>
+    </button>`).join("");
+  box.querySelectorAll("[data-catval]").forEach(btn=>{
+    btn.onclick=()=>{
+      draft.topic = btn.dataset.catval;
+      $("attrCatVal").textContent = draft.topic;
+      $("catSheetModal").style.display="none";
+    };
+  });
+  $("catSheetModal").style.display="flex";pushNavState("catSheet");
+};
+$("closeCatSheet").onclick=()=>$("catSheetModal").style.display="none";
+$("attrTagsRow").onclick=()=>{
+  openInputSheet("टैग जोड़ें","कॉमा (,) लगाकर टैग लिखें:",draft.tags||"","भजन, राजस्थान, वीडियो", v=>{
+    if(v!==null){draft.tags=v.trim();$("attrTagsVal").textContent=draft.tags||"टैग लिखें...";}
+  });
+};
+$("attrLicenseRow").onclick=()=>{
+  draft.license = draft.license==="क्रिएटिव कॉमन्स" ? "स्टैंडर्ड भारत प्रचारक लाइसेंस" : "क्रिएटिव कॉमन्स";
+  $("attrLicenseVal").textContent = draft.license;
+};
 
 // Cloudinary वीडियो अपलोड
 function uploadVideoToCloudinary(file, onProgress){
@@ -1772,9 +2197,9 @@ function uploadVideoToCloudinary(file, onProgress){
 $("finalUploadBtn").onclick=async()=>{
   const u=auth.currentUser;if(!u){$("loginModal").style.display="flex";pushNavState("login");return;}
   const title=$("detTitleIn").value.trim();
-  if(!title)return alert("कृपया टाइटल लिखें।");
-  if(!$("detPolicyChk").checked)return alert("कृपया सुरक्षा नियमों वाले बॉक्स पर टिक करें।");
-  if(isUnsafe(title+" "+draft.desc+" "+draft.overlayText))return alert("🚫 AI सुरक्षा रोक: गाली-गलौज या अश्लील कंटेंट की अनुमति नहीं है। यह पोस्ट ब्लॉक कर दी गई है।");
+  if(!title)return showToast("कृपया टाइटल लिखें।");
+  if(!$("detPolicyChk").checked)return showToast("कृपया सुरक्षा नियमों वाले बॉक्स पर टिक करें।");
+  if(isUnsafe(title+" "+draft.desc+" "+draft.overlayText))return showToast("🚫 AI सुरक्षा रोक: गाली-गलौज या अश्लील कंटेंट ब्लॉक है।");
 
   const btn=$("finalUploadBtn");btn.disabled=true;let uploadedVideoUrl="";
   try{
@@ -1788,6 +2213,9 @@ $("finalUploadBtn").onclick=async()=>{
       title,text:draft.desc,mediaUrl:uploadedVideoUrl,
       photoData:draft.imageData||"",thumbData:draft.thumbData||"",
       category:draft.category,topic:draft.topic||"मनोरंजन / भजन",isAI:draft.isAI,
+      relatedVideoId:draft.relatedVideoId||"",relatedVideoTitle:draft.relatedVideoTitle||"",
+      playlist:draft.playlist||"",paidPromo:Boolean(draft.paidPromo),commAllowed:draft.commAllowed!==false,
+      tags:draft.tags||"",license:draft.license||"स्टैंडर्ड भारत प्रचारक लाइसेंस",
       filter:draft.filter,speed:draft.speed,overlayText:draft.overlayText,
       overlayX:draft.overlayX??50,overlayY:draft.overlayY??50,
       visibility:draft.visibility,forKids:draft.forKids,location:draft.loc,
@@ -1797,10 +2225,10 @@ $("finalUploadBtn").onclick=async()=>{
       likes:[],views:0,shares:0,commentsCount:0,createdAt:serverTimestamp()
     });
     $("detailsModal").style.display="none";$("detTitleIn").value="";
-    alert("✅ आपका वीडियो / पोस्ट सफलतापूर्वक अपलोड हो गया!");
+    showToast("✅ आपका वीडियो / पोस्ट सफलतापूर्वक अपलोड हो गया!");
     go(draft.category==="short"?"short":"all");
   }catch(err){
-    alert("अपलोड एरर: "+(err.message||err.code||"कृपया इंटरनेट और Cloudinary सेटिंग्स चेक करें"));
+    showToast("अपलोड एरर: "+(err.message||err.code||"इंटरनेट चेक करें"));
   }finally{
     btn.disabled=false;$("upProgBox").classList.remove("show");
   }
@@ -1831,31 +2259,31 @@ function openVidMenu(p){
   pushNavState("vidMenu");
 }
 $("closeVidMenu").onclick=()=>$("vidMenuModal").style.display="none";
-$("vmEditBtn").onclick=async()=>{
+$("vmEditBtn").onclick=()=>{
   $("vidMenuModal").style.display="none";
   if(!menuTargetPost) return;
-  const nt = prompt("वीडियो का नया टाइटल लिखें:", menuTargetPost.title||"");
-  if(nt && nt.trim()){
-    if(isUnsafe(nt)) return alert("🚫 आपत्तिजनक शब्दों की अनुमति नहीं है।");
-    await updateDoc(doc(db,"posts",menuTargetPost.id),{title:nt.trim()});
-    alert("✅ टाइटल अपडेट हो गया!");
-  }
+  openInputSheet("टाइटल बदलें","वीडियो का नया टाइटल लिखें:", menuTargetPost.title||"","नया टाइटल...", async nt=>{
+    if(nt && nt.trim()){
+      if(isUnsafe(nt)) return showToast("🚫 आपत्तिजनक शब्दों की अनुमति नहीं है।");
+      await updateDoc(doc(db,"posts",menuTargetPost.id),{title:nt.trim()});
+      showToast("✅ टाइटल अपडेट हो गया!");
+    }
+  });
 };
 $("vmDeleteBtn").onclick=async()=>{
   $("vidMenuModal").style.display="none";
   if(!menuTargetPost) return;
-  if(!confirm("क्या आप वाकई इस वीडियो को हमेशा के लिए मिटाना चाहते हैं?")) return;
   try{
     await deleteDoc(doc(db,"posts",menuTargetPost.id));
-    alert("✅ वीडियो डिलीट हो गया!");
-  }catch(e){ alert("डिलीट नहीं हो पाया: "+(e.message||e.code)); }
+    showToast("✅ वीडियो डिलीट हो गया!");
+  }catch(e){ showToast("डिलीट नहीं हो पाया।"); }
 };
 $("vmSaveBtn").onclick=()=>{
   $("vidMenuModal").style.display="none";
   if(!menuTargetPost) return;
   if(!savedIds.includes(menuTargetPost.id)) savedIds.push(menuTargetPost.id);
   localStorage.setItem("bp_saved",JSON.stringify(savedIds));
-  alert("✅ 'बाद में देखें' में सेव हो गया!");
+  showToast("✅ 'बाद में देखें' में सेव हो गया!");
 };
 $("vmShareBtn").onclick=()=>{$("vidMenuModal").style.display="none";sharePost(menuTargetPost);};
 $("vmReportBtn").onclick=()=>{$("vidMenuModal").style.display="none";reportPost(menuTargetPost);};
@@ -1897,7 +2325,7 @@ function openLongWatchPage(p){
   $("lwCommSample").innerHTML = `<img src="${me?.photoURL||'logo.png'}" onerror="this.src='logo.png'"/><span>${p.text ? p.text.slice(0,42) : "पहली टिप्पणी लिखें..."}</span>`;
 
   $("lwMoreInfo").onclick = ()=>{
-    alert(`${p.title||""}\n\n${p.text||"कोई अतिरिक्त ब्यौरा नहीं है।"}${p.topic?"\n🏷️ "+p.topic:""}${p.location?"\n📍 "+p.location:""}`);
+    showToast(`${p.topic||""} ${p.location?"• "+p.location:""}`);
   };
   $("lwChClick").onclick = ()=>{
     $("lwVideo").pause();$("longWatchModal").style.display="none";
@@ -2038,11 +2466,13 @@ function renderCommentsList(){
       </div>`;
     item.querySelector(".cm-text").textContent = x.text || "";
     item.querySelector(".c-like").onclick = async()=>{if(!me){$("loginModal").style.display="flex";pushNavState("login");return;}await updateDoc(doc(db,"posts",activeReelPost.id,"comments",x.id),{likes:liked?arrayRemove(me.uid):arrayUnion(me.uid)});};
-    item.querySelector(".c-reply").onclick = async()=>{
+    item.querySelector(".c-reply").onclick = ()=>{
       if(!me){$("loginModal").style.display="flex";pushNavState("login");return;}
-      const rt = prompt(`${x.authorName||'यूज़र'} को जवाब लिखें:`);if(!rt||!rt.trim())return;
-      if(isUnsafe(rt)) return alert("🚫 AI सुरक्षा रोक: गाली-गलौज या आपत्तिजनक टिप्पणी ब्लॉक है।");
-      await updateDoc(doc(db,"posts",activeReelPost.id,"comments",x.id),{replies:arrayUnion({text:rt.trim(),authorName:(profiles[me.uid]&&profiles[me.uid].name)||me.displayName||"यूज़र"})});
+      openInputSheet("जवाब दें", `${x.authorName||'यूज़र'} को जवाब लिखें:`, "", "अपना जवाब लिखें...", async rt=>{
+        if(!rt||!rt.trim())return;
+        if(isUnsafe(rt)) return showToast("🚫 AI सुरक्षा रोक: आपत्तिजनक टिप्पणी ब्लॉक है।");
+        await updateDoc(doc(db,"posts",activeReelPost.id,"comments",x.id),{replies:arrayUnion({text:rt.trim(),authorName:(profiles[me.uid]&&profiles[me.uid].name)||me.displayName||"यूज़र"})});
+      });
     };
     b.appendChild(item);
   });
@@ -2055,7 +2485,7 @@ $("sendReelCommBtn").onclick=async()=>{
   const u=auth.currentUser;if(!u){$("loginModal").style.display="flex";pushNavState("login");return;}
   if(!activeReelPost)return;
   const m=$("reelCommIn").value.trim();if(!m)return;
-  if(isUnsafe(m))return alert("🚫 AI सुरक्षा रोक: यह टिप्पणी तुरंत ब्लॉक कर दी गई है।");
+  if(isUnsafe(m))return showToast("🚫 AI सुरक्षा रोक: यह टिप्पणी तुरंत ब्लॉक कर दी गई है।");
   await addDoc(collection(db,"posts",activeReelPost.id,"comments"),{
     text:m,authorName:(profiles[u.uid]&&profiles[u.uid].name)||u.displayName||"यूज़र",
     authorPhoto:(profiles[u.uid]&&profiles[u.uid].photo)||u.photoURL||"",
@@ -2070,7 +2500,7 @@ $("plusLiveBtn").onclick=()=>{
   $("plusMenuModal").style.display="none";
   const u=auth.currentUser;if(!u){$("loginModal").style.display="flex";pushNavState("login");return;}
   const p=profiles[u.uid]||{},fol=Array.isArray(p.followers)?p.followers.length:0;
-  if(fol<100){alert(`🔒 लाइव जाने के लिए 100 सब्सक्राइबर ज़रूरी हैं। अभी आपके ${fol}/100 सब्सक्राइबर हैं।`);return;}
+  if(fol<100){showToast(`🔒 लाइव जाने के लिए 100 सब्सक्राइबर ज़रूरी हैं (${fol}/100)।`);return;}
   go("live");
 };
 
@@ -2203,7 +2633,10 @@ function renderFeed(){
   else if(chip==="long")list=list.filter(p=>p.category==="long");
   else if(chip==="photo")list=list.filter(p=>p.category==="photo");
   else if(chip==="community")list=list.filter(p=>p.category==="community"||p.category==="text");
-  if(searchQ)list=list.filter(p=>((p.title||"")+" "+(p.text||"")+" "+(p.authorName||"")).toLowerCase().includes(searchQ));
+  if(searchQ)list=list.filter(p=>{
+    const prof = profiles[p.uid]||{};
+    return ((p.title||"")+" "+(p.text||"")+" "+(p.authorName||"")+" "+(prof.handle||"")).toLowerCase().includes(searchQ);
+  });
 
   if(!list.length){box.innerHTML=`<div class="notice">यहाँ अभी कोई पोस्ट नहीं है। <b>+</b> बटन दबाकर पहला वीडियो या बी क्लिप डालें।</div>`;return;}
   const wrap=document.createElement("div");wrap.className=(curView==="short"||chip==="short")?"shorts-grid":"feed-grid";
@@ -2246,7 +2679,7 @@ function renderLiveGate(){
   $("liveGateMsg").textContent=me?(fol>=100?"✅ लाइव स्ट्रीमिंग चालू है (100+ सब्सक्राइबर ऑटो अनलॉक)।":`🔒 लाइव ऑटो अनलॉक के लिए 100 सब्सक्राइबर चाहिए (अभी: ${fol}/100)।`):"🔒 चैट करने के लिए पहले 'आप' में जाकर अपना खाता जोड़ें।";
 }
 
-// ===== चैनल देखें पेज (नया वीडियो टैब + 3-डॉट डिलीट मेन्यू) =====
+// ===== चैनल देखें पेज =====
 function renderChannelView(){
   const box=$("channelView"), me=auth.currentUser;
   const targetUid = viewTargetUid || (me && me.uid);if(!targetUid){go("you");return;}
@@ -2291,7 +2724,7 @@ function renderChannelView(){
   if($("chGoEditBtn"))$("chGoEditBtn").onclick=()=>go("editProfile");
   if($("chSubOtherBtn"))$("chSubOtherBtn").onclick=async()=>{if(!me){$("loginModal").style.display="flex";pushNavState("login");return;}await updateDoc(doc(db,"profiles",targetUid),{followers:isFol?arrayRemove(me.uid):arrayUnion(me.uid)});};
   $("chCommBtn").onclick=()=>{chTab="community";renderChannelView();};
-  if($("chLiveBtn"))$("chLiveBtn").onclick=()=>{if(fol<100){alert(`🔒 100 सब्सक्राइबर पूरे होते ही लाइव ऑटो अनलॉक हो जाएगा (अभी: ${fol}/100)।`);return;}go("live");};
+  if($("chLiveBtn"))$("chLiveBtn").onclick=()=>{if(fol<100){showToast(`🔒 100 सब्सक्राइबर पर अनलॉक (${fol}/100)।`);return;}go("live");};
   box.querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>{chTab=b.dataset.ct;renderChannelView();});
 
   const area=$("chPostsArea");
@@ -2394,27 +2827,27 @@ function renderEditProfile(){
     <div class="ep-row"><div><div class="ep-row-val">निजता</div><div class="ep-row-lbl">सभी सदस्यताओं की जानकारी निजी रखें</div></div><label class="toggle"><input type="checkbox" id="togPriv" ${p.privateSubs?'checked':''}/><span class="slider"></span></label></div>
     <div style="padding:14px;"><button class="btn-p" id="epDoneBtn">सेव करके चैनल देखें</button></div>`;
   $("epBackBtn").onclick=()=>go("channel");$("epDoneBtn").onclick=()=>go("channel");
-  $("copyUrlBtn").onclick=()=>{navigator.clipboard?.writeText(chUrl);alert("चैनल लिंक कॉपी हो गया!");};
+  $("copyUrlBtn").onclick=()=>{navigator.clipboard?.writeText(chUrl);showToast("चैनल लिंक कॉपी हो गया!");};
   const saveCompressedImg = (file, maxW, quality, fieldName, imgEl) => {
     if(!file) return;const r = new FileReader();
     r.onload = ev => {const im = new Image();im.onload = async () => {
       const cv = document.createElement("canvas"),sc = Math.min(1, maxW / im.width);cv.width = im.width * sc;cv.height = im.height * sc;cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
       const dataUrl = cv.toDataURL("image/jpeg", quality);
-      try{await updateDoc(doc(db,"profiles",u.uid),{[fieldName]:dataUrl});profiles[u.uid]={...(profiles[u.uid]||{}),[fieldName]:dataUrl};if(imgEl)imgEl.src=dataUrl;if(fieldName==="photo")$("navAvatar").src=dataUrl;alert("✅ सेव हो गया!");}catch(err){alert("सेव नहीं हो पाया: "+(err.message||err.code));}
+      try{await updateDoc(doc(db,"profiles",u.uid),{[fieldName]:dataUrl});profiles[u.uid]={...(profiles[u.uid]||{}),[fieldName]:dataUrl};if(imgEl)imgEl.src=dataUrl;if(fieldName==="photo")$("navAvatar").src=dataUrl;showToast("✅ सेव हो गया!");}catch(err){showToast("सेव नहीं हो पाया।");}
     };im.src = ev.target.result;};r.readAsDataURL(file);
   };
   $("logoFileIn").onchange = e => saveCompressedImg(e.target.files[0], 300, 0.78, "photo", $("epLogoImg"));
   $("bannerFileIn").onchange = e => saveCompressedImg(e.target.files[0], 900, 0.75, "banner", $("epBannerImg"));
-  $("editNameBtn").onclick=async()=>{const v=prompt("चैनल का नया नाम लिखें:",p.name||"");if(v&&v.trim()){await updateDoc(doc(db,"profiles",u.uid),{name:v.trim()});renderEditProfile();}};
-  $("editHandleBtn").onclick=async()=>{let v=prompt("नया हैंडल लिखें (@ सहित):",p.handle||"@");if(v&&v.trim()){if(!v.startsWith("@"))v="@"+v.trim();await updateDoc(doc(db,"profiles",u.uid),{handle:v.trim()});renderEditProfile();}};
-  $("editDescBtn").onclick=async()=>{const v=prompt("चैनल का ब्यौरा लिखें:",p.description||"");if(v!==null){await updateDoc(doc(db,"profiles",u.uid),{description:v.trim()});renderEditProfile();}};
-  $("editExtraLinkBtn").onclick=async()=>{const t=prompt("लिंक का नाम लिखें:",p.extraLinkTitle||"मेरा लिंक");if(t===null)return;const url=prompt("पूरा लिंक (URL) पेस्ट करें:",p.extraLinkUrl||"https://");if(url!==null){await updateDoc(doc(db,"profiles",u.uid),{extraLinkTitle:t.trim(),extraLinkUrl:url.trim()});renderEditProfile();}};
-  $("editCountryBtn").onclick=async()=>{const v=prompt("अपने देश का नाम लिखें:",p.country||"भारत");if(v&&v.trim()){await updateDoc(doc(db,"profiles",u.uid),{country:v.trim()});renderEditProfile();}};
+  $("editNameBtn").onclick=()=>openInputSheet("चैनल का नाम","चैनल का नया नाम लिखें:",p.name||"","नाम लिखें...", async v=>{if(v&&v.trim()){await updateDoc(doc(db,"profiles",u.uid),{name:v.trim()});renderEditProfile();}});
+  $("editHandleBtn").onclick=()=>openInputSheet("हैंडल","नया हैंडल लिखें (@ सहित):",p.handle||"@","@creator", async v=>{if(v&&v.trim()){if(!v.startsWith("@"))v="@"+v.trim();await updateDoc(doc(db,"profiles",u.uid),{handle:v.trim()});renderEditProfile();}});
+  $("editDescBtn").onclick=()=>openInputSheet("चैनल का ब्यौरा","अपने चैनल के बारे में लिखें:",p.description||"","ब्यौरा लिखें...", async v=>{if(v!==null){await updateDoc(doc(db,"profiles",u.uid),{description:v.trim()});renderEditProfile();}});
+  $("editExtraLinkBtn").onclick=()=>openInputSheet("अन्य लिंक","पूरा लिंक (URL) पेस्ट करें:",p.extraLinkUrl||"https://","https://...", async url=>{if(url!==null){await updateDoc(doc(db,"profiles",u.uid),{extraLinkTitle:"लिंक",extraLinkUrl:url.trim()});renderEditProfile();}});
+  $("editCountryBtn").onclick=()=>openInputSheet("देश","अपने देश का नाम लिखें:",p.country||"भारत","भारत", async v=>{if(v&&v.trim()){await updateDoc(doc(db,"profiles",u.uid),{country:v.trim()});renderEditProfile();}});
   $("togComm").onchange=async e=>updateDoc(doc(db,"profiles",u.uid),{communityEnabled:e.target.checked});
   $("togPriv").onchange=async e=>updateDoc(doc(db,"profiles",u.uid),{privateSubs:e.target.checked});
 }
 
-// ===== क्रिएटर स्टूडियो (VClip AI Hub + Support + Content + Earn) =====
+// ===== क्रिएटर स्टूडियो =====
 function renderStudio(){
   const box=$("studioView"),u=auth.currentUser;if(!u){go("you");return;}
   const p=profiles[u.uid]||{},fol=Array.isArray(p.followers)?p.followers.length:0,myPostsList=posts.filter(x=>x.uid===u.uid),myPosts=myPostsList.length;
@@ -2484,12 +2917,12 @@ function renderStudio(){
 
   $("stBackBtn").onclick=()=>go("you");
   box.querySelectorAll("[data-st]").forEach(btn=>{btn.onclick=()=>{studioTab=btn.dataset.st;renderStudio();};});
-  box.querySelectorAll("[data-del]").forEach(btn=>{btn.onclick=async()=>{if(!confirm("क्या आप वाकई इस पोस्ट को हमेशा के लिए डिलीट करना चाहते हैं?"))return;try{await deleteDoc(doc(db,"posts",btn.dataset.del));alert("✅ पोस्ट डिलीट हो गई!");}catch(err){alert("डिलीट नहीं हो पाया: "+(err.message||err.code));}};});
+  box.querySelectorAll("[data-del]").forEach(btn=>{btn.onclick=async()=>{try{await deleteDoc(doc(db,"posts",btn.dataset.del));showToast("✅ पोस्ट डिलीट हो गई!");}catch(err){showToast("डिलीट नहीं हो पाया।");}};});
   if($("stOpenVclipHubBtn"))$("stOpenVclipHubBtn").onclick=openBclipCreateHub;
   if($("stUploadBtn"))$("stUploadBtn").onclick=openPlusMenu;
   if($("stOpenChatBtn"))$("stOpenChatBtn").onclick=()=>go("live");
-  if($("applyInfoBtn"))$("applyInfoBtn").onclick=()=>alert("जब आपकी ज़रूरी शर्तें पूरी हो जाती हैं, तो आप कमाई के लिए आवेदन कर सकते हैं।");
-  if($("applyNowBtn"))$("applyNowBtn").onclick=()=>{if(!(fol>=1500&&myPosts>=5&&(wh>=4500||sViews>=5000000))){alert("अभी सभी ज़रूरी शर्तें पूरी नहीं हुई हैं।");return;}alert("आपका आवेदन एडमिन के पास भेज दिया गया है!");};
+  if($("applyInfoBtn"))$("applyInfoBtn").onclick=()=>showToast("शर्तें पूरी होने पर आप कमाई के लिए आवेदन कर सकते हैं।");
+  if($("applyNowBtn"))$("applyNowBtn").onclick=()=>{if(!(fol>=1500&&myPosts>=5&&(wh>=4500||sViews>=5000000))){showToast("अभी सभी ज़रूरी शर्तें पूरी नहीं हुई हैं।");return;}showToast("आपका आवेदन एडमिन के पास भेज दिया गया है!");};
 
   if($("supAttachSSBtn")){
     $("supAttachSSBtn").onclick=()=>{$("supportSSIn").value="";$("supportSSIn").click();};
@@ -2501,20 +2934,20 @@ function renderStudio(){
       };im.src=ev.target.result;};r.readAsDataURL(f);
     };
     $("supSendBtn").onclick=async()=>{
-      const msg = $("supMsgIn").value.trim();if(!msg && !supportSSData) return alert("कृपया समस्या लिखें या स्क्रीनशॉट जोड़ें।");
+      const msg = $("supMsgIn").value.trim();if(!msg && !supportSSData) return showToast("कृपया समस्या लिखें या स्क्रीनशॉट जोड़ें।");
       const btn=$("supSendBtn");btn.disabled=true;btn.textContent="भेजा जा रहा है...";
       try{
         await addDoc(collection(db,"support_tickets"),{uid:u.uid,authorName:p.name||u.displayName||"यूज़र",authorHandle:p.handle||"",message:msg||"(स्क्रीनशॉट भेजा गया)",screenshot:supportSSData||"",status:"open",createdAt:serverTimestamp()});
         const ca = $("supChatArea");const ub = document.createElement("div");ub.className="ai-msg user";ub.textContent=msg||"📷 स्क्रीनशॉट भेजा";ca.appendChild(ub);
         const bb = document.createElement("div");bb.className="ai-msg bot";bb.textContent="✅ धन्यवाद! आपका संदेश और स्क्रीनशॉट एडमिन टीम तक पहुँच गया है।";ca.appendChild(bb);
         ca.scrollTop=ca.scrollHeight;$("supMsgIn").value="";supportSSData="";$("supSSPreviewBox").innerHTML="";
-      }catch(err){alert("सपोर्ट भेजने में दिक्कत आई: "+(err.message||err.code));}
+      }catch(err){showToast("सपोर्ट भेजने में दिक्कत आई।");}
       finally{btn.disabled=false;btn.textContent="सपोर्ट टीम को भेजें";}
     };
   }
 }
 
-// ===== "आप" पेज (+ सेव वीडियो, इतिहास, एडमिन पैनल) =====
+// ===== "आप" पेज (+ ओनर अपडेट नोटिफिकेशन बॉक्स) =====
 function renderYou(){
   const box=$("youView"),u=auth.currentUser;
   if(!u){
@@ -2540,6 +2973,12 @@ function renderYou(){
       <div class="you-card" style="border-color:#ff6b00;background:#1d140c;">
         <h4 style="color:#ffd54f;margin-bottom:4px;">👑 ओनर एडमिन पैनल (सिर्फ़ आपको दिखेगा)</h4>
         <div class="st-grid"><div class="st-box"><b>${totalUsers}</b><small>कुल जुड़े लोग</small></div><div class="st-box"><b>${totalChannels}</b><small>कुल चैनल</small></div><div class="st-box"><b>${totalPosts}</b><small>कुल वीडियो/पोस्ट</small></div></div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid #442a15;">
+          <b style="font-size:.86rem;color:#ffd54f;">📢 सभी को नया अपडेट नोटिफिकेशन भेजें</b>
+          <input type="text" id="adminNotifTitle" placeholder="शीर्षक (जैसे: नया अपडेट 2027)" style="margin-top:6px;"/>
+          <textarea id="adminNotifMsg" rows="2" placeholder="अपडेट का मैसेज लिखें..." style="margin-top:6px;"></textarea>
+          <button class="btn-p" id="adminSendNotifBtn" style="margin-top:8px;">🔔 सभी यूज़र्स को भेजें</button>
+        </div>
         <div style="margin-top:12px;"><b style="font-size:.86rem;color:#ffab40;">📩 यूज़र सपोर्ट व डिमांड (${supportTickets.length})</b>${ticketsHTML || `<div style="font-size:.8rem;color:#aaa;margin-top:6px;">अभी कोई नया सपोर्ट मैसेज नहीं है।</div>`}</div>
         <div style="margin-top:12px;"><b style="font-size:.86rem;color:#ff8a80;">🚨 रिपोर्ट (${reportsList.length})</b>${repHTML || `<div style="font-size:.8rem;color:#aaa;margin-top:4px;">कोई नई रिपोर्ट नहीं है।</div>`}</div>
       </div>`;
@@ -2572,6 +3011,21 @@ function renderYou(){
   if($("chViewBtn"))$("chViewBtn").onclick=()=>{viewTargetUid=u.uid;chTab="all";go("channel");};
   if($("chEditBtn"))$("chEditBtn").onclick=()=>go("editProfile");
   if($("openStudioBtn"))$("openStudioBtn").onclick=()=>go("studio");
+  if($("adminSendNotifBtn")){
+    $("adminSendNotifBtn").onclick=async()=>{
+      const title=$("adminNotifTitle").value.trim()||"नया ऐप अपडेट";
+      const message=$("adminNotifMsg").value.trim();
+      if(!message) return showToast("कृपया अपडेट का मैसेज लिखें।");
+      const btn=$("adminSendNotifBtn");
+      btn.disabled=true;btn.textContent="भेजा जा रहा है...";
+      try{
+        await addDoc(collection(db,"app_notifications"),{title,message,createdAt:serverTimestamp()});
+        $("adminNotifTitle").value="";$("adminNotifMsg").value="";
+        showToast("✅ सभी सदस्यों की नोटिफिकेशन घंटी पर अपडेट भेज दिया गया!");
+      }catch(_){showToast("नोटिफिकेशन नहीं भेजा जा सका।");}
+      finally{btn.disabled=false;btn.textContent="🔔 सभी यूज़र्स को भेजें";}
+    };
+  }
   box.querySelectorAll("[data-svid],[data-hvid]").forEach(el=>{
     el.onclick=()=>{const mp=posts.find(x=>x.id===(el.dataset.svid||el.dataset.hvid));if(mp)openPost(mp);};
   });
@@ -2581,7 +3035,7 @@ function renderYou(){
 $("sendChatBtn").onclick=async()=>{
   const u=auth.currentUser;if(!u){$("loginModal").style.display="flex";pushNavState("login");return;}
   const m=$("chatInput").value.trim();if(!m)return;
-  if(isUnsafe(m))return alert("🚫 AI सुरक्षा रोक: यह संदेश ब्लॉक है।");
+  if(isUnsafe(m))return showToast("🚫 AI सुरक्षा रोक: यह संदेश ब्लॉक है।");
   await addDoc(collection(db,"live_chat"),{text:m,authorName:(profiles[u.uid]&&profiles[u.uid].name)||u.displayName||"यूज़र",createdAt:serverTimestamp()});
   $("chatInput").value="";
 };
