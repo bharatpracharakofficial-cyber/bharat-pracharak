@@ -45,12 +45,12 @@
 
   #searchBar{
     display:none;padding:8px 12px;background:#161616;border-bottom:1px solid #272727;
-    gap:8px;align-items:center;
+    gap:8px;align-items:center;position:sticky;top:54px;z-index:190;
   }
   #searchBar.show{display:flex}
   #searchBar input{
     flex:1;background:#0f0f0f;border:1px solid #383838;color:#fff;
-    border-radius:20px;padding:8px 14px;font-size:.9rem;outline:none;
+    border-radius:20px;padding:9px 14px;font-size:.92rem;outline:none;
   }
 
   .chips{
@@ -97,6 +97,10 @@
   .v-acts{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px 60px}
   .abtn{background:#222;color:#eee;border:none;border-radius:16px;padding:5px 10px;font-size:.75rem;font-weight:600;cursor:pointer}
   .abtn.on{color:#ff5252}
+
+  .ad-card{background:#181410;border:1px solid #ff6b00;border-radius:12px;margin:0 12px 14px;overflow:hidden;cursor:pointer}
+  .ad-card img,.ad-card video{width:100%;max-height:220px;object-fit:cover;display:block}
+  .ad-tag{display:inline-block;background:#ff6b00;color:#fff;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:4px;margin-right:6px}
 
   .shorts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:0 12px}
   .s-card{position:relative;aspect-ratio:9/15;background:#151515;border-radius:12px;overflow:hidden;border:1px solid #262626;cursor:pointer}
@@ -207,10 +211,16 @@
   .toggle input:checked + .slider{background:#3ea6ff}
   .toggle input:checked + .slider:before{transform:translateX(20px)}
 
-  /* Studio */
-  .studio-nav{display:flex;justify-content:space-around;background:#121212;border-top:1px solid #2a2a2a;padding:8px 2px;margin-top:14px;border-radius:10px;overflow-x:auto}
-  .sn-btn{background:none;border:none;color:#aaa;font-size:.66rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 5px;white-space:nowrap}
-  .sn-btn.active{color:#ffab40;font-weight:700}
+  /* Studio फिक्स बॉटम डैशबोर्ड */
+  .studio-bottom-bar{
+    display:none;position:fixed;bottom:0;left:0;right:0;height:60px;
+    background:#121212;border-top:1px solid #2e2e2e;z-index:250;
+    justify-content:space-around;align-items:center;padding:0 4px;
+  }
+  .studio-bottom-bar.show{display:flex}
+  .sn-btn{background:none;border:none;color:#aaa;font-size:.66rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 4px;white-space:nowrap;flex:1}
+  .sn-btn span.ic{font-size:1.2rem}
+  .sn-btn.active{color:#ffab40;font-weight:800}
   .st-list-item{display:flex;gap:10px;align-items:center;background:#121212;border:1px solid #262626;border-radius:10px;padding:8px;margin-top:8px}
   .st-list-item img{width:64px;height:40px;object-fit:cover;border-radius:6px;background:#222;flex-shrink:0}
   .del-btn{background:#2c1515;color:#ff8a80;border:1px solid #5c2a2a;border-radius:8px;padding:6px 10px;font-size:.9rem;cursor:pointer;flex-shrink:0}
@@ -225,7 +235,7 @@
   .m-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
   .xbtn{background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer}
 
-  /* नया रेडियो बटन ऑप्शन (कैटेगरी चुनें व एआई का इस्तेमाल) */
+  /* नया रेडियो बटन ऑप्शन */
   .radio-row{
     display:flex;align-items:center;gap:14px;padding:13px 10px;border-radius:10px;
     cursor:pointer;color:#fff;font-size:.94rem;font-weight:600;background:none;border:none;width:100%;text-align:left;
@@ -238,7 +248,7 @@
   .radio-row.active .r-circ{border-color:#fff}
   .radio-row.active .r-circ::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
 
-  /* इन-ऐप टोस्ट सूचना (alert की जगह) */
+  /* इन-ऐप टोस्ट सूचना */
   #bpToast{
     position:fixed;left:50%;bottom:80px;transform:translateX(-50%);
     background:#262626;color:#fff;border:1px solid #ff6b00;padding:10px 18px;
@@ -268,7 +278,7 @@
   .gen-box-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
   .new-badge{background:#e53935;color:#fff;font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:4px}
 
-  /* फुल-स्क्रीन AI चैट ("आई एम जय मातरम") */
+  /* फुल-स्क्रीन AI चैट ("ज्ञान बिश्नोई") */
   .jmat-wrap{width:100%;height:100%;background:#131314;display:flex;flex-direction:column;overflow:hidden}
   .jmat-top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #242426;background:#131314}
   .jmat-title{font-size:1.1rem;font-weight:800;background:linear-gradient(90deg,#8ab4f8,#c58af9,#f28b82);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -288,7 +298,7 @@
   .ai-msg.bot{align-self:flex-start;background:#242424;color:#f1f1f1;border:1px solid #383838}
   .ss-preview{max-width:140px;max-height:140px;border-radius:8px;border:1px solid #444;margin-top:6px;display:block}
 
-  /* नया लाइव वीडियो कैमरा (180 सेकंड + साइड टूलबार + मोड स्विचर) */
+  /* लाइव वीडियो कैमरा (180 सेकंड + साइड टूलबार + मोड स्विचर) */
   .live-cam-wrap{position:relative;width:100%;height:100%;background:#000;display:flex;flex-direction:column;overflow:hidden}
   .live-cam-wrap video{width:100%;height:100%;object-fit:cover;flex:1}
   .cam-side-bar{
@@ -594,8 +604,9 @@ window.addEventListener('DOMContentLoaded',()=>{
 </header>
 
 <div id="searchBar">
-  <input type="text" id="searchInput" placeholder="वीडियो, बी क्लिप या @हैंडल खोजें..."/>
-  <button class="btn-app" id="doSearchBtn" style="background:#ff6b00;color:#fff;padding:6px 12px;font-size:.8rem;">खोजें</button>
+  <input type="search" id="searchInput" inputmode="search" enterkeyhint="search" placeholder="वीडियो, बी क्लिप या @हैंडल खोजें..."/>
+  <button class="btn-app" id="doSearchBtn" style="background:#ff6b00;color:#fff;padding:7px 12px;font-size:.82rem;">खोजें</button>
+  <button class="h-ico" id="closeSearchBtn" title="बंद करें" style="font-size:1.1rem;">✕</button>
 </div>
 
 <div class="app-body">
@@ -605,7 +616,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     <button class="d-item" data-nav="you">👤 आप / स्टूडियो</button>
     <div class="d-sep"></div>
     <button class="d-item" id="deskPlusBtn">➕ बनाएं / अपलोड</button>
-    <button class="d-item" id="deskAiBtn">✦ आई एम जय मातरम</button>
+    <button class="d-item" id="deskAiBtn">✦ ज्ञान बिश्नोई</button>
   </aside>
 
   <main>
@@ -642,11 +653,11 @@ window.addEventListener('DOMContentLoaded',()=>{
 
 <!-- बी क्लिप स्क्रीन पर कॉर्नर में AI व कैमरा बटन -->
 <div class="bclip-fab-bar" id="bclipFabBar">
-  <button class="fab-btn ai" id="bclipAiFab" title="आई एम जय मातरम AI">✦</button>
+  <button class="fab-btn ai" id="bclipAiFab" title="ज्ञान बिश्नोई AI">✦</button>
   <button class="fab-btn" id="bclipCamFab" title="बी क्लिप बनाएं">🎥</button>
 </div>
 
-<!-- ===== नया कस्टम इन-ऐप इनपुट मोडल (ब्राउज़र prompt की जगह) ===== -->
+<!-- ===== कस्टम इन-ऐप इनपुट मोडल ===== -->
 <div class="modal center" id="bpInputModal" style="z-index:990;">
   <div class="sheet">
     <div class="m-top"><h3 id="bpInTitle">जानकारी लिखें</h3><button class="xbtn" id="bpInClose">✕</button></div>
@@ -674,7 +685,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     </button>
     <button class="acc-row" id="plusAiStudioBtn">
       <div class="acc-ico" style="background:linear-gradient(135deg,#4285f4,#9b72cb);">✦</div>
-      <div><div>आई एम जय मातरम (AI चैट)</div><small style="color:#ffd54f;">चैनल, वीडियो या किसी भी सवाल का सटीक जवाब</small></div>
+      <div><div>ज्ञान बिश्नोई (AI चैट)</div><small style="color:#ffd54f;">चैनल, वीडियो या किसी भी सवाल का सटीक जवाब</small></div>
     </button>
     <button class="acc-row" id="plusLiveBtn">
       <div class="acc-ico">🔴</div><div><div>लाइव जाएं</div><small id="plusLiveSub" style="color:#ffd54f;">100 सब्सक्राइबर के बाद ऑटो अनलॉक</small></div>
@@ -694,7 +705,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     <div class="ed-top" style="position:relative;top:0;left:0;right:0;">
       <button class="ed-circ" id="hubCloseBtn">←</button>
       <b style="font-size:1.05rem;">⚡ Create • बी क्लिप</b>
-      <button class="ed-circ" id="hubAiBtn" style="background:linear-gradient(135deg,#4285f4,#9b72cb);" title="आई एम जय मातरम AI">✦</button>
+      <button class="ed-circ" id="hubAiBtn" style="background:linear-gradient(135deg,#4285f4,#9b72cb);" title="ज्ञान बिश्नोई AI">✦</button>
     </div>
 
     <div class="ai-hub-banner">
@@ -731,21 +742,19 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
-<!-- ===== नया बी क्लिप लाइव वीडियो कैमरा (180 सेकंड + साइड टूलबार + मोड स्विचर) ===== -->
+<!-- ===== बी क्लिप लाइव वीडियो कैमरा (180 सेकंड + साइड टूलबार + मोड स्विचर) ===== -->
 <div class="modal full" id="liveCamModal">
   <div class="live-cam-wrap">
     <video id="liveCamPreview" autoplay muted playsinline></video>
     <div class="cam-timer" id="camTimer">00:00</div>
     <div class="cam-countdown" id="camCountdown">3</div>
 
-    <!-- ऊपर का बार -->
     <div class="ed-top">
       <button class="ed-circ" id="camCloseBtn">✕</button>
       <button class="ed-pill" id="camSoundBtn">🎵 <span id="camSoundLbl">साउंड जोड़ें</span></button>
       <button class="ed-circ" id="camDurBtn" style="font-size:.82rem;font-weight:800;width:44px;height:44px;">180</button>
     </div>
 
-    <!-- दाईं ओर का साइड टूलबार -->
     <div class="cam-side-bar">
       <button class="cam-side-btn" id="camFlipBtn"><span class="ic">🔄</span></button>
       <button class="cam-side-btn" id="camSpeedBtn"><span class="ic" id="camSpeedLbl" style="font-size:.95rem;font-weight:900;">1x</span></button>
@@ -755,7 +764,6 @@ window.addEventListener('DOMContentLoaded',()=>{
       <button class="cam-side-btn" id="camFilterToggleBtn"><span class="ic">🪄</span></button>
     </div>
 
-    <!-- नीचे के कंट्रोल और मोड स्विचर -->
     <div class="cam-bottom-wrap">
       <div class="filter-strip" id="camFilterStrip" style="position:relative;bottom:0;background:transparent;padding:6px 12px;">
         <button class="f-chip active" data-cf="none">नॉर्मल</button>
@@ -814,16 +822,16 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
-<!-- ===== ओरिजिनल जैसा फुल-स्क्रीन AI टूल ("आई एम जय मातरम") ===== -->
+<!-- ===== फुल-स्क्रीन AI टूल ("ज्ञान बिश्नोई") ===== -->
 <div class="modal full" id="geminiAiModal" style="z-index:760;">
   <div class="jmat-wrap">
     <div class="jmat-top">
       <button class="ed-circ" id="closeGeminiModal" style="background:none;border:none;">←</button>
-      <div class="jmat-title">✦ आई एम जय मातरम</div>
+      <div class="jmat-title">✦ ज्ञान बिश्नोई</div>
       <button class="ed-circ" id="aiKeyBtn" style="background:none;border:none;font-size:1.1rem;" title="API Key सेटिंग्स">⚙️</button>
     </div>
     <div class="jmat-body" id="aiChatArea">
-      <div class="jmat-msg bot">नमस्ते! मैं <b>आई एम जय मातरम</b> हूँ। आप मुझसे अपने चैनल, वीडियो या किसी भी विषय के बारे में कोई भी सवाल पूछ सकते हैं।</div>
+      <div class="jmat-msg bot">राम-राम! नमस्कार, मैं <b>ज्ञान बिश्नोई</b> हूँ। बताइए, मैं आपकी क्या मदद कर सकता हूँ? आप अपने चैनल, वीडियो या किसी भी प्रक्रिया के बारे में मुझसे सवाल पूछ सकते हैं।</div>
     </div>
     <div class="jmat-input-wrap">
       <div class="jmat-pill">
@@ -1138,7 +1146,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     <div class="reel-top">
       <button class="ed-circ" id="reelCloseBtn">←</button>
       <div class="row">
-        <button class="ed-circ" id="reelAiCornerBtn" style="background:linear-gradient(135deg,#4285f4,#9b72cb);" title="आई एम जय मातरम AI">✦</button>
+        <button class="ed-circ" id="reelAiCornerBtn" style="background:linear-gradient(135deg,#4285f4,#9b72cb);" title="ज्ञान बिश्नोई AI">✦</button>
         <button class="ed-circ" id="reelMuteBtn">🔊</button>
       </div>
     </div>
@@ -1226,8 +1234,8 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
-<!-- मोबाइल बॉटम नेविगेशन -->
-<nav class="bnav">
+<!-- मोबाइल बॉटम नेविगेशन (होम) -->
+<nav class="bnav" id="homeBottomNav">
   <button class="nbtn active" data-nav="all"><span class="i">🏠</span>होम</button>
   <button class="nbtn" data-nav="short"><span class="i">⚡</span>बी क्लिप</button>
   <button class="nplus" id="openPlusBtn">+</button>
@@ -1235,6 +1243,16 @@ window.addEventListener('DOMContentLoaded',()=>{
     <img class="nav-av" id="navAvatar" src="logo.png" alt="" onerror="this.style.display='none'"/>
     <span>आप</span>
   </button>
+</nav>
+
+<!-- Studio का अपना सबसे नीचे फिक्स डैशबोर्ड बार -->
+<nav class="studio-bottom-bar" id="studioBottomNav">
+  <button class="sn-btn" data-st="dash"><span class="ic">▦</span><span>डैशबोर्ड</span></button>
+  <button class="sn-btn" data-st="cont"><span class="ic">▶</span><span>कॉन्टेंट</span></button>
+  <button class="sn-btn" data-st="ana"><span class="ic">📊</span><span>Analytics</span></button>
+  <button class="sn-btn" data-st="comm"><span class="ic">👥</span><span>कम्युनिटी</span></button>
+  <button class="sn-btn" data-st="earn"><span class="ic">💲</span><span>कमाई करें</span></button>
+  <button class="sn-btn" data-st="support"><span class="ic">🆘</span><span>सपोर्ट</span></button>
 </nav>
 
 <script type="module">
@@ -1266,7 +1284,17 @@ const CLOUDINARY_CLOUD_NAME = "g3wmuxyw";
 const CLOUDINARY_UPLOAD_PRESET = "bharat_clip";
 const OWNER_EMAIL = "bharatpracharak.official@gmail.com";
 
-// इन-ऐप टोस्ट (पुराने alert की जगह)
+// 'ऐप' (Install) बटन सिर्फ़ वेबसाइट (ब्राउज़र) पर दिखाएं, इंस्टॉल किए हुए ऐप (APK/PWA) के अंदर छिपा दें
+function isRunningAsApp(){
+  return window.matchMedia('(display-mode: standalone)').matches ||
+         window.navigator.standalone === true ||
+         document.referrer.includes('android-app://');
+}
+if(isRunningAsApp() && $("installBtn")){
+  $("installBtn").style.display = "none";
+}
+
+// इन-ऐप टोस्ट
 let toastTimer = null;
 function showToast(msg){
   const t = $("bpToast");
@@ -1276,7 +1304,7 @@ function showToast(msg){
   toastTimer = setTimeout(()=>{ t.style.display="none"; }, 2800);
 }
 
-// कस्टम इन-ऐप इनपुट बॉक्स (पुराने prompt की जगह)
+// कस्टम इन-ऐप इनपुट बॉक्स
 let bpInputCallback = null;
 function openInputSheet(title, desc, defaultVal, placeholder, onSave){
   $("bpInTitle").textContent = title || "जानकारी लिखें";
@@ -1304,6 +1332,8 @@ let currentComments = [];
 let supportTickets = [];
 let reportsList = [];
 let appNotifications = [];
+let adsList = [];
+let payoutsList = [];
 let supportSSData = "";
 let lastAiText = "";
 let deepLinkHandled = false;
@@ -1325,19 +1355,18 @@ let savedIds = JSON.parse(localStorage.getItem("bp_saved")||"[]");
 let watchHistory = JSON.parse(localStorage.getItem("bp_history")||"[]");
 
 const CATEGORIES = [
-  "ऑटोमोबाइल और गाड़ियां",
-  "कॉमेडी",
-  "खेल",
-  "गेमिंग",
-  "गैर-लाभकारी और सामाजिक काम",
-  "चीज़ें कैसे करें और स्टाइल",
-  "पालतू जानवर और पशु",
-  "फ़िल्म और ऐनिमेशन",
-  "भजन / भक्ति / संस्कृति",
-  "मनोरंजन",
-  "समाचार और राजनीति",
-  "शिक्षा",
-  "संगीत"
+  "ऑटोमोबाइल और गाड़ियां","कॉमेडी","खेल","गेमिंग","गैर-लाभकारी और सामाजिक काम",
+  "चीज़ें कैसे करें और स्टाइल","पालतू जानवर और पशु","फ़िल्म और ऐनिमेशन",
+  "भजन / भक्ति / संस्कृति","मनोरंजन","समाचार और राजनीति","शिक्षा","संगीत"
+];
+
+const INDIAN_BANKS = [
+  "स्टेट बैंक ऑफ इंडिया (SBI)","पंजाब नेशनल बैंक (PNB)","बैंक ऑफ बड़ौदा (BOB)",
+  "राजस्थान मरुधरा ग्रामीण बैंक (RMGB)","बड़ौदा राजस्थान क्षेत्रीय ग्रामीण बैंक",
+  "एचडीएफसी बैंक (HDFC)","आईसीआईसीआई बैंक (ICICI)","एक्सिस बैंक (Axis)",
+  "कोटक महिंद्रा बैंक (Kotak)","केनरा बैंक","यूनियन बैंक ऑफ इंडिया",
+  "बैंक ऑफ इंडिया","इंडियन बैंक","सेंट्रल बैंक ऑफ इंडिया","यूको बैंक",
+  "इंडिया पोस्ट पेमेंट्स बैंक (IPPB)","एयरटेल पेमेंट्स बैंक","पेटीएम पेमेंट्स बैंक"
 ];
 
 // AI ऑटो मॉडरेशन / सुरक्षा शब्द सूची
@@ -1377,18 +1406,15 @@ function sharePost(p){
   }
 }
 
-// रिपोर्ट फ़ंक्शन (कस्टम इन-ऐप बॉक्स)
+// रिपोर्ट फ़ंक्शन
 function reportPost(p){
   if(!p) return;
   openInputSheet("रिपोर्ट करें","रिपोर्ट का कारण लिखें (जैसे: गलत कंटेंट, गाली-गलौज, अश्लीलता):","","कारण लिखें...", async reason=>{
     if(!reason || !reason.trim()) return;
     try{
       await addDoc(collection(db,"reports"),{
-        postId:p.id||"",
-        postTitle:p.title||"पोस्ट",
-        reason:reason.trim(),
-        reporter:auth.currentUser?.email||"यूज़र",
-        createdAt:serverTimestamp()
+        postId:p.id||"",postTitle:p.title||"पोस्ट",reason:reason.trim(),
+        reporter:auth.currentUser?.email||"यूज़र",createdAt:serverTimestamp()
       });
       showToast("✅ आपकी रिपोर्ट एडमिन टीम को भेज दी गई है।");
     }catch(_){ showToast("रिपोर्ट नहीं भेजी जा सकी।"); }
@@ -1426,7 +1452,10 @@ function closeTopOverlayOrGoBack(){
   if(curView==="editProfile"){ go("channel", true); return true; }
   if(curView==="analytics"){ go("channel", true); return true; }
   if(curView==="about"){ go("channel", true); return true; }
-  if(curView==="studio"){ go("you", true); return true; }
+  if(curView==="studio"){
+    if(studioTab !== "dash"){ studioTab = "dash"; renderStudio(); return true; }
+    go("you", true); return true;
+  }
   if(curView==="channel"){ go(viewTargetUid && auth.currentUser && viewTargetUid!==auth.currentUser.uid ? "all" : "you", true); return true; }
   if(curView==="live"){ go("you", true); return true; }
   if(curView==="you" || curView==="short"){ chip="all"; go("all", true); return true; }
@@ -1454,7 +1483,7 @@ $("installBtn").onclick=async()=>{
   showToast("ब्राउज़र मेन्यू से 'Install app' चुनें।");
 };
 
-// ===== अपडेट #1: सभी प्लेटफ़ॉर्म के लिए लाइव नोटिफिकेशन =====
+// ===== सभी प्लेटफ़ॉर्म के लिए लाइव नोटिफिकेशन =====
 onSnapshot(query(collection(db,"app_notifications"),orderBy("createdAt","desc")),snap=>{
   appNotifications=[];
   snap.forEach(d=>appNotifications.push({id:d.id,...d.data()}));
@@ -1462,6 +1491,14 @@ onSnapshot(query(collection(db,"app_notifications"),orderBy("createdAt","desc"))
   if(appNotifications.length && appNotifications[0].id !== lastSeen){
     $("notifDot").style.display="block";
   }
+});
+onSnapshot(collection(db,"ads"),snap=>{
+  adsList=[];snap.forEach(d=>adsList.push({id:d.id,...d.data()}));
+  if(curView==="all"||curView==="you") { curView==="all"?renderFeed():renderYou(); }
+});
+onSnapshot(query(collection(db,"payout_requests"),orderBy("createdAt","desc")),snap=>{
+  payoutsList=[];snap.forEach(d=>payoutsList.push({id:d.id,...d.data()}));
+  if(curView==="you") renderYou();
 });
 
 $("notifBtn").onclick=()=>{
@@ -1505,6 +1542,24 @@ $("closeNotifModal").onclick=()=>$("notifModal").style.display="none";
 
 getRedirectResult(auth).catch(()=>{});
 
+// बॉटम बार स्विच (Studio में होम बार छिपेगा और Studio बार दिखेगा)
+function updateBottomBars(v){
+  const isStudio = (v === "studio");
+  $("homeBottomNav").style.display = isStudio ? "none" : "";
+  $("studioBottomNav").classList.toggle("show", isStudio);
+  if(isStudio){
+    document.querySelectorAll("#studioBottomNav [data-st]").forEach(btn=>{
+      btn.classList.toggle("active", btn.dataset.st === studioTab);
+    });
+  }
+}
+document.querySelectorAll("#studioBottomNav [data-st]").forEach(btn=>{
+  btn.onclick = ()=>{
+    studioTab = btn.dataset.st;
+    go("studio", true);
+  };
+});
+
 // व्यू स्विच
 function go(v, skipPush=false){
   if(!skipPush && v!==curView) pushNavState(v);
@@ -1520,6 +1575,7 @@ function go(v, skipPush=false){
   $("aboutView").style.display=(v==="about")?"block":"none";
   $("editProfileView").style.display=(v==="editProfile")?"block":"none";
   $("studioView").style.display=(v==="studio")?"block":"none";
+  updateBottomBars(v);
 
   if(v==="you")renderYou();
   else if(v==="channel")renderChannelView();
@@ -1531,9 +1587,23 @@ function go(v, skipPush=false){
   else renderFeed();
 }
 
-$("brandHome").onclick=()=>{chip="all";searchQ="";go("all");};
-$("searchToggleBtn").onclick=()=>$("searchBar").classList.toggle("show");
+// सर्च बार ऑटो-फ़ोकस (कीबोर्ड तुरंत ऊपर आएगा)
+$("brandHome").onclick=()=>{chip="all";searchQ="";$("searchBar").classList.remove("show");go("all");};
+$("searchToggleBtn").onclick=()=>{
+  const bar = $("searchBar");
+  const willShow = !bar.classList.contains("show");
+  bar.classList.toggle("show", willShow);
+  if(willShow){
+    setTimeout(()=>{ $("searchInput").focus(); $("searchInput").click(); }, 60);
+  }
+};
+$("closeSearchBtn").onclick=()=>{
+  $("searchBar").classList.remove("show");
+  searchQ=""; $("searchInput").value="";
+  go("all");
+};
 $("doSearchBtn").onclick=()=>{searchQ=$("searchInput").value.trim().toLowerCase();chip="all";go("all");};
+$("searchInput").addEventListener("input",e=>{searchQ=e.target.value.trim().toLowerCase();if(curView==="all"||curView==="short")renderFeed();});
 $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("doSearchBtn").click();});
 $("deskSearchBtn").onclick=()=>{searchQ=$("deskSearchInput").value.trim().toLowerCase();chip="all";go("all");};
 $("deskSearchInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("deskSearchBtn").click();});
@@ -1614,7 +1684,7 @@ function resetDraft(cat){
   };
 }
 
-// ===== अपडेट #2: असली इन-ऐप लाइव वीडियो कैमरा (180 सेकंड + साइड टूलबार) =====
+// ===== इन-ऐप लाइव वीडियो कैमरा (180 सेकंड + साइड टूलबार) =====
 async function openLiveCam(){
   if(!ensureReadyToUpload()) return;
   $("bclipCreateHub").style.display="none";
@@ -1793,7 +1863,7 @@ document.querySelectorAll("[data-create]").forEach(btn=>btn.onclick=()=>{
   }
 });
 
-// ===== फुल-स्क्रीन AI टूल ("आई एम जय मातरम") =====
+// ===== फुल-स्क्रीन AI टूल ("ज्ञान बिश्नोई") =====
 function openGeminiModal(){
   $("geminiAiModal").style.display="flex";
   pushNavState("geminiAi");
@@ -1826,6 +1896,13 @@ async function askGeminiAI(promptText){
     return;
   }
 
+  if(low.includes("चैनल कैसे") || low.includes("चैनल बना") || low.includes("प्रक्रिया") || low.includes("channel kaise")){
+    const chAns = "भारत प्रचारक में चैनल बनाने की पूरी प्रक्रिया:\n1. नीचे दाईं ओर 'आप' पर जाएं।\n2. ऊपर 'खाते' या 'खाता जोड़ें' पर टैप करके लॉगिन करें।\n3. 'चैनल बनाएं' बटन दबाएं।\n4. अपने चैनल का नाम, @हैंडल और ब्यौरा लिखकर सेव करें।\n5. फिर पेंसिल आइकन (✏️) से अपना लोगो और बैनर लगा दें।";
+    lastAiText = chAns;
+    addAiBubble(chAns, "bot");
+    return;
+  }
+
   const userKey = localStorage.getItem("bp_gemini_key") || "";
   if(userKey){
     addAiBubble("...", "bot");
@@ -1833,7 +1910,7 @@ async function askGeminiAI(promptText){
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(userKey)}`,{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({contents:[{parts:[{text:`तुम भारत प्रचारक ऐप के AI सहायक "आई एम जय मातरम" हो। सटीक, साफ़ और उपयोगी हिंदी जवाब दो। बिना मांगे हैशटैग या 'लाइक-सब्सक्राइब करो' मत लिखो। किसी बाहरी प्लेटफॉर्म का नाम मत लो। अगर कोई पूछे कि ओनर या मालिक कौन है, सिर्फ़ तभी बताना: "इस ऐप के ओनर पुनमाराम चौहान विश्नोई हैं। वे राजस्थान से बिलॉन्ग करते हैं और उनका सपोर्ट बहुत अच्छा है।"\nसवाल: ${q}`}]}]})
+        body:JSON.stringify({contents:[{parts:[{text:`तुम भारत प्रचारक ऐप के AI सहायक "ज्ञान बिश्नोई" हो। सटीक, साफ़ और उपयोगी हिंदी जवाब दो। बिना मांगे हैशटैग या 'लाइक-सब्सक्राइब करो' मत लिखो। किसी बाहरी सोशल मीडिया प्लेटफॉर्म का नाम मत लो। अगर कोई पूछे कि ओनर या मालिक कौन है, सिर्फ़ तभी बताना: "पुनमाराम चौहान विश्नोई, राजस्थान से।"\nसवाल: ${q}`}]}]})
       });
       const data = await res.json();
       const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "जवाब नहीं मिल पाया, कृपया फिर प्रयास करें।";
@@ -1849,8 +1926,6 @@ async function askGeminiAI(promptText){
   let reply = "मैं आपका सवाल समझ गया। सटीक और विस्तृत लाइव AI जवाब पाने के लिए ऊपर दाईं ओर ⚙️ बटन दबाकर अपनी API Key जोड़ें, या एडमिन से VIP एक्सेस चालू करवाएं।";
   if(low.includes("अपलोड") || low.includes("वीडियो कैसे डालें")){
     reply = "वीडियो अपलोड करने के लिए नीचे बीच में + बटन दबाएं, फिर वीडियो अपलोड करें या बी क्लिप चुनें। आप अंदर ही फ़िल्टर, टेक्स्ट और थंबनेल सेट करके अपलोड कर सकते हैं।";
-  }else if(low.includes("चैनल") || low.includes("प्रोफ़ाइल")){
-    reply = "अपना चैनल बनाने या बदलने के लिए नीचे 'आप' पर क्लिक करें और 'चैनल बनाएं' या 'प्रोफ़ाइल बदलें' चुनें।";
   }else if(low.includes("सपोर्ट") || low.includes("मदद") || low.includes("शिकायत")){
     reply = "किसी भी समस्या या स्क्रीनशॉट को सीधे टीम तक पहुँचाने के लिए 'आप' → 'Studio खोलें' → 'सपोर्ट' में जाकर अपना संदेश भेजें।";
   }
@@ -2619,6 +2694,17 @@ function thumbHTML(p){
 
 function renderFeed(){
   const box=$("feedView");box.innerHTML="";const me=auth.currentUser;
+
+  // ओनर के सक्रिय विज्ञापन सबसे ऊपर (पोस्टर / वीडियो)
+  const activeAds = adsList.filter(a=>a.active!==false);
+  if(curView==="all" && !searchQ && activeAds.length){
+    const ad = activeAds[0];
+    const adEl = document.createElement("div"); adEl.className="ad-card";
+    adEl.innerHTML = `${ad.type==="video" && ad.mediaUrl ? `<video src="${ad.mediaUrl}" muted autoplay loop playsinline></video>` : (ad.mediaUrl?`<img src="${ad.mediaUrl}" onerror="this.style.display='none'"/>`:"")}<div style="padding:10px 12px;"><span class="ad-tag">विज्ञापन</span><b style="font-size:.9rem;">${ad.title||"भारत प्रचारक विज्ञापन"}</b>${ad.link?`<div style="font-size:.76rem;color:#3ea6ff;margin-top:3px;">${ad.link}</div>`:""}</div>`;
+    if(ad.link) adEl.onclick=()=>window.open(ad.link.startsWith("http")?ad.link:"https://"+ad.link,"_blank");
+    box.appendChild(adEl);
+  }
+
   let list=posts.filter(p=>{
     const vis=p.visibility||"सार्वजनिक";
     if(vis==="निजी") return Boolean(me && p.uid===me.uid);
@@ -2638,7 +2724,7 @@ function renderFeed(){
     return ((p.title||"")+" "+(p.text||"")+" "+(p.authorName||"")+" "+(prof.handle||"")).toLowerCase().includes(searchQ);
   });
 
-  if(!list.length){box.innerHTML=`<div class="notice">यहाँ अभी कोई पोस्ट नहीं है। <b>+</b> बटन दबाकर पहला वीडियो या बी क्लिप डालें।</div>`;return;}
+  if(!list.length){box.innerHTML+=`<div class="notice">यहाँ अभी कोई पोस्ट नहीं है। <b>+</b> बटन दबाकर पहला वीडियो या बी क्लिप डालें।</div>`;return;}
   const wrap=document.createElement("div");wrap.className=(curView==="short"||chip==="short")?"shorts-grid":"feed-grid";
   list.forEach(p=>{
     const likes=Array.isArray(p.likes)?p.likes:[],liked=me&&likes.includes(me.uid);
@@ -2847,12 +2933,14 @@ function renderEditProfile(){
   $("togPriv").onchange=async e=>updateDoc(doc(db,"profiles",u.uid),{privateSubs:e.target.checked});
 }
 
-// ===== क्रिएटर स्टूडियो =====
+// ===== क्रिएटर स्टूडियो (सभी 6 टैब + पेमेंट सेटिंग्स + नीचे फिक्स नेविगेशन) =====
 function renderStudio(){
   const box=$("studioView"),u=auth.currentUser;if(!u){go("you");return;}
+  updateBottomBars("studio");
   const p=profiles[u.uid]||{},fol=Array.isArray(p.followers)?p.followers.length:0,myPostsList=posts.filter(x=>x.uid===u.uid),myPosts=myPostsList.length;
   const totalLikes=myPostsList.reduce((sum,pt)=>sum+(Array.isArray(pt.likes)?pt.likes.length:0),0),totalViews=myPostsList.reduce((sum,pt)=>sum+Number(pt.views||0),0);
-  const wh=Number(p.watchHours||0),sViews=Number(p.shortViews||0);
+  const totalComments=myPostsList.reduce((sum,pt)=>sum+Number(pt.commentsCount||0),0),totalShares=myPostsList.reduce((sum,pt)=>sum+Number(pt.shares||0),0);
+  const wh=Number(p.watchHours||0),sViews=Number(p.shortViews||0),earn=Number(p.earningsINR||0);
 
   let bodyHTML="";
   if(studioTab==="dash"){
@@ -2872,7 +2960,17 @@ function renderStudio(){
       ${myPostsList.length ? myPostsList.map(pt=>`<div class="st-list-item"><img src="${pt.photoData||pt.thumbData||'logo.png'}" onerror="this.src='logo.png'"/><div style="flex:1;min-width:0;"><div style="font-size:.86rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pt.title||pt.text||'पोस्ट'}</div><div style="font-size:.74rem;color:#aaa;margin-top:2px;">👁️ ${fmtCount(pt.views||0)} • ❤️ ${(pt.likes||[]).length}</div></div><button class="del-btn" data-del="${pt.id}" title="डिलीट करें">🗑️</button></div>`).join("") : `<div class="notice">अभी कोई कॉन्टेंट अपलोड नहीं किया गया है।</div>`}
       <button class="btn-p" id="stUploadBtn">+ नया अपलोड करें</button>`;
   }else if(studioTab==="ana"){
-    viewTargetUid = u.uid;go("analytics");return;
+    // Analytics अब Studio के अंदर ही दिखेगा ताकि नीचे का Studio बार गायब न हो!
+    bodyHTML=`
+      <h3 style="margin-bottom:4px;">📊 Analytics</h3>
+      <div style="font-size:.8rem;color:#aaa;margin-bottom:12px;">अब तक का कुल डेटा</div>
+      <div class="ana-metrics">
+        <div class="ana-m-item"><span class="ana-m-ico">👁️</span><div class="ana-m-val">${fmtCount(totalViews)}</div><div class="ana-m-lbl">व्यू</div></div>
+        <div class="ana-m-item"><span class="ana-m-ico">👍</span><div class="ana-m-val">${fmtCount(totalLikes)}</div><div class="ana-m-lbl">पसंद</div></div>
+        <div class="ana-m-item"><span class="ana-m-ico">💬</span><div class="ana-m-val">${fmtCount(totalComments)}</div><div class="ana-m-lbl">टिप्पणियां</div></div>
+        <div class="ana-m-item"><span class="ana-m-ico">↗️</span><div class="ana-m-val">${fmtCount(totalShares)}</div><div class="ana-m-lbl">शेयर</div></div>
+      </div>
+      <div class="st-box" style="margin-top:8px;"><b>${fol.toLocaleString("en-IN")}</b><small>कुल सदस्य</small></div>`;
   }else if(studioTab==="comm"){
     const commPosts=myPostsList.filter(pt=>pt.category==="community"||pt.category==="text");
     bodyHTML=`
@@ -2890,6 +2988,7 @@ function renderStudio(){
   }else{
     const fPct=Math.min(100,Math.round((fol/1500)*100)),vPct=Math.min(100,Math.round((myPosts/5)*100)),wPct=Math.min(100,Math.round((wh/4500)*100)),sPct=Math.min(100,Math.round((sViews/5000000)*100));
     const eligible = fol>=1500 && myPosts>=5 && (wh>=4500 || sViews>=5000000);
+    const pay = p.payoutDetails || {};
     bodyHTML=`
       <h3 style="margin-bottom:8px;">ज़रूरी शर्तें</h3>
       <div class="plbl"><span>${fol} सदस्य</span><span>1,500</span></div><div class="pbg"><div class="pfill" style="width:${fPct}%"></div></div>
@@ -2897,32 +2996,79 @@ function renderStudio(){
       <div style="text-align:center;color:#aaa;font-size:.78rem;margin:14px 0 4px;">इनमें से कोई एक शर्त पूरी होनी चाहिए</div>
       <div class="plbl"><span>देखने का मान्य घंटा ${wh}</span><span>4,500</span></div><div class="pbg"><div class="pfill" style="width:${wPct}%"></div></div>
       <div class="plbl"><span>बी क्लिप को मिला मान्य व्यू ${sViews.toLocaleString('en-IN')}</span><span>50 लाख</span></div><div class="pbg"><div class="pfill" style="width:${sPct}%"></div></div>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #333;">
+        <h4 style="color:#ffd54f;margin-bottom:6px;">💳 पेमेंट / विड्रॉल सेटिंग्स (बैंक + UPI + USDT)</h4>
+        <div style="font-size:.78rem;color:#81c784;margin-bottom:8px;">उपलब्ध बैलेंस: <b>₹${earn.toLocaleString('en-IN')}</b> ${pay.bankVerified?'• ✅ बैंक वेरीफाइड':''}</div>
+
+        <label class="lbl">1. बैंक का नाम (प्रमुख व ग्रामीण बैंक)</label>
+        <select id="payBankName">
+          <option value="">बैंक चुनें...</option>
+          ${INDIAN_BANKS.map(b=>`<option value="${b}" ${pay.bankName===b?'selected':''}>${b}</option>`).join("")}
+        </select>
+        <label class="lbl">IFSC कोड</label>
+        <input type="text" id="payIfsc" placeholder="जैसे: SBIN0001234" value="${pay.ifsc||''}"/>
+        <label class="lbl">बैंक खाता नंबर</label>
+        <input type="text" id="payAccNo" placeholder="खाता नंबर लिखें" value="${pay.accNo||''}"/>
+        <label class="lbl">खाताधारक / ओनर का नाम</label>
+        <input type="text" id="payHolder" placeholder="पूरा नाम (बैंक के अनुसार)" value="${pay.holderName||''}"/>
+
+        <label class="lbl" style="margin-top:14px;">2. UPI ID (ऊपर के उसी बैंक खाते से जुड़ी हो)</label>
+        <input type="text" id="payUpi" placeholder="example@upi" value="${pay.upi||''}"/>
+
+        <label class="lbl" style="margin-top:14px;">3. USDT वॉलेट नेटवर्क (दोनों ऑप्शन)</label>
+        <select id="payUsdtNet">
+          <option value="TRC20" ${pay.usdtNet==='TRC20'?'selected':''}>TRC20 (Tron नेटवर्क)</option>
+          <option value="BEP20" ${pay.usdtNet==='BEP20'?'selected':''}>BEP20 (BNB Smart Chain नेटवर्क)</option>
+        </select>
+        <label class="lbl">USDT वॉलेट एड्रेस</label>
+        <input type="text" id="payUsdtAddr" placeholder="USDT एड्रेस पेस्ट करें" value="${pay.usdtAddr||''}"/>
+
+        <button class="btn-pill-dark" id="savePayoutBtn" style="width:100%;margin-top:12px;">💾 पेमेंट डिटेल सेव करें</button>
+        <button class="btn-p" id="reqWithdrawBtn" style="margin-top:8px;">💰 विड्रॉल रिक्वेस्ट भेजें</button>
+      </div>
+
       <h4 style="margin-top:16px;margin-bottom:8px;">अगले चरण</h4>
-      <button class="btn-pill-dark" style="width:100%;margin-bottom:8px;" id="applyInfoBtn">आवेदन करने के बारे में ज़्यादा जानें</button>
       <button class="btn-p" id="applyNowBtn" ${eligible?'':'style="background:#444;color:#aaa;"'}>अभी आवेदन करें</button>`;
   }
 
   box.innerHTML=`
     <div class="you-top"><button class="ep-ico" id="stBackBtn">←</button><b style="flex:1;font-size:1.05rem;">▶️ Studio</b></div>
-    <div class="you-card">${bodyHTML}
-      <div class="studio-nav">
-        <button class="sn-btn ${studioTab==='dash'?'active':''}" data-st="dash">▦<span>डैशबोर्ड</span></button>
-        <button class="sn-btn ${studioTab==='cont'?'active':''}" data-st="cont">▶<span>कॉन्टेंट</span></button>
-        <button class="sn-btn ${studioTab==='ana'?'active':''}" data-st="ana">📊<span>Analytics</span></button>
-        <button class="sn-btn ${studioTab==='comm'?'active':''}" data-st="comm">👥<span>कम्युनिटी</span></button>
-        <button class="sn-btn ${studioTab==='earn'?'active':''}" data-st="earn">💲<span>कमाई करें</span></button>
-        <button class="sn-btn ${studioTab==='support'?'active':''}" data-st="support">🆘<span>सपोर्ट</span></button>
-      </div>
-    </div>`;
+    <div class="you-card" style="margin-bottom:76px;">${bodyHTML}</div>`;
 
   $("stBackBtn").onclick=()=>go("you");
-  box.querySelectorAll("[data-st]").forEach(btn=>{btn.onclick=()=>{studioTab=btn.dataset.st;renderStudio();};});
   box.querySelectorAll("[data-del]").forEach(btn=>{btn.onclick=async()=>{try{await deleteDoc(doc(db,"posts",btn.dataset.del));showToast("✅ पोस्ट डिलीट हो गई!");}catch(err){showToast("डिलीट नहीं हो पाया।");}};});
   if($("stOpenVclipHubBtn"))$("stOpenVclipHubBtn").onclick=openBclipCreateHub;
   if($("stUploadBtn"))$("stUploadBtn").onclick=openPlusMenu;
   if($("stOpenChatBtn"))$("stOpenChatBtn").onclick=()=>go("live");
-  if($("applyInfoBtn"))$("applyInfoBtn").onclick=()=>showToast("शर्तें पूरी होने पर आप कमाई के लिए आवेदन कर सकते हैं।");
   if($("applyNowBtn"))$("applyNowBtn").onclick=()=>{if(!(fol>=1500&&myPosts>=5&&(wh>=4500||sViews>=5000000))){showToast("अभी सभी ज़रूरी शर्तें पूरी नहीं हुई हैं।");return;}showToast("आपका आवेदन एडमिन के पास भेज दिया गया है!");};
+
+  if($("savePayoutBtn")){
+    $("savePayoutBtn").onclick=async()=>{
+      const bankName=$("payBankName").value.trim(),ifsc=$("payIfsc").value.trim(),accNo=$("payAccNo").value.trim(),holderName=$("payHolder").value.trim();
+      const upi=$("payUpi").value.trim(),usdtNet=$("payUsdtNet").value,usdtAddr=$("payUsdtAddr").value.trim();
+      if(!bankName && !usdtAddr) return showToast("कृपया बैंक खाता या USDT वॉलेट डिटेल भरें।");
+      try{
+        await updateDoc(doc(db,"profiles",u.uid),{payoutDetails:{bankName,ifsc,accNo,holderName,upi,usdtNet,usdtAddr,bankVerified:false,updatedAt:new Date().toISOString()}});
+        showToast("✅ पेमेंट सेटिंग्स सुरक्षित सेव हो गईं!");
+      }catch(_){showToast("सेव नहीं हो पाया।");}
+    };
+  }
+  if($("reqWithdrawBtn")){
+    $("reqWithdrawBtn").onclick=async()=>{
+      const pay = (profiles[u.uid]||{}).payoutDetails || {};
+      if(!pay.bankName && !pay.usdtAddr) return showToast("पहले ऊपर अपनी बैंक या USDT डिटेल सेव करें।");
+      try{
+        await addDoc(collection(db,"payout_requests"),{
+          uid:u.uid,authorName:p.name||u.displayName||"क्रिएटर",amountINR:earn,
+          method:pay.bankName?`Bank (${pay.bankName})`:`USDT (${pay.usdtNet})`,
+          details:pay.bankName?`${pay.accNo} | ${pay.ifsc} | ${pay.holderName}`:`${pay.usdtAddr}`,
+          upi:pay.upi||"",status:"pending",createdAt:serverTimestamp()
+        });
+        showToast("✅ विड्रॉल रिक्वेस्ट ओनर एडमिन पैनल में भेज दी गई!");
+      }catch(_){showToast("रिक्वेस्ट नहीं भेजी जा सकी।");}
+    };
+  }
 
   if($("supAttachSSBtn")){
     $("supAttachSSBtn").onclick=()=>{$("supportSSIn").value="";$("supportSSIn").click();};
@@ -2947,7 +3093,7 @@ function renderStudio(){
   }
 }
 
-// ===== "आप" पेज (+ ओनर अपडेट नोटिफिकेशन बॉक्स) =====
+// ===== "आप" पेज (+ ओनर एडमिन पैनल: नोटिफिकेशन + विज्ञापन + पेआउट) =====
 function renderYou(){
   const box=$("youView"),u=auth.currentUser;
   if(!u){
@@ -2969,16 +3115,34 @@ function renderYou(){
     const totalUsers=Object.keys(profiles).length,totalChannels=Object.values(profiles).filter(x=>x.channelCreated).length,totalPosts=posts.length;
     const ticketsHTML = supportTickets.slice(0,10).map(t=>`<div style="background:#121212;border:1px solid #333;border-radius:10px;padding:10px;margin-top:8px;"><div style="font-size:.8rem;color:#ffd54f;font-weight:700;">${t.authorName||'यूज़र'} ${t.authorHandle||''} • ${fmtDate(t.createdAt)}</div><div style="font-size:.84rem;color:#fff;margin-top:4px;">${t.message||''}</div>${t.screenshot?`<img src="${t.screenshot}" class="ss-preview"/>`:""}</div>`).join("");
     const repHTML = reportsList.slice(0,5).map(r=>`<div style="background:#241212;border:1px solid #5c2a2a;border-radius:8px;padding:8px;margin-top:6px;font-size:.8rem;"><b>${r.postTitle}</b> — ${r.reason}</div>`).join("");
+    const payHTML = payoutsList.slice(0,8).map(pr=>`<div style="background:#121212;border:1px solid #333;border-radius:8px;padding:8px;margin-top:6px;font-size:.78rem;"><b>${pr.authorName}</b> • ₹${pr.amountINR||0} • ${pr.method}<div style="color:#aaa;">${pr.details}</div>${pr.status==='pending'?`<button class="btn-app" data-markpaid="${pr.id}" style="margin-top:6px;background:#2e7d32;color:#fff;border:none;">✅ भुगतान किया (Mark Paid)</button>`:`<span style="color:#81c784;font-weight:700;">✅ Paid</span>`}</div>`).join("");
+
     adminHTML=`
       <div class="you-card" style="border-color:#ff6b00;background:#1d140c;">
         <h4 style="color:#ffd54f;margin-bottom:4px;">👑 ओनर एडमिन पैनल (सिर्फ़ आपको दिखेगा)</h4>
         <div class="st-grid"><div class="st-box"><b>${totalUsers}</b><small>कुल जुड़े लोग</small></div><div class="st-box"><b>${totalChannels}</b><small>कुल चैनल</small></div><div class="st-box"><b>${totalPosts}</b><small>कुल वीडियो/पोस्ट</small></div></div>
+
         <div style="margin-top:14px;padding-top:12px;border-top:1px solid #442a15;">
           <b style="font-size:.86rem;color:#ffd54f;">📢 सभी को नया अपडेट नोटिफिकेशन भेजें</b>
           <input type="text" id="adminNotifTitle" placeholder="शीर्षक (जैसे: नया अपडेट 2027)" style="margin-top:6px;"/>
           <textarea id="adminNotifMsg" rows="2" placeholder="अपडेट का मैसेज लिखें..." style="margin-top:6px;"></textarea>
           <button class="btn-p" id="adminSendNotifBtn" style="margin-top:8px;">🔔 सभी यूज़र्स को भेजें</button>
         </div>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid #442a15;">
+          <b style="font-size:.86rem;color:#ffd54f;">📣 ओनर डायरेक्ट विज्ञापन (Ads) डालें</b>
+          <input type="text" id="adminAdTitle" placeholder="विज्ञापन टाइटल" style="margin-top:6px;"/>
+          <select id="adminAdType" style="margin-top:6px;"><option value="poster">पोस्टर / बैनर ऐड</option><option value="video">छोटा वीडियो ऐड (5–10s)</option></select>
+          <input type="text" id="adminAdMedia" placeholder="इमेज या वीडियो URL" style="margin-top:6px;"/>
+          <input type="text" id="adminAdLink" placeholder="लिंक या फ़ोन नंबर" style="margin-top:6px;"/>
+          <button class="btn-p" id="adminAddAdBtn" style="margin-top:8px;">📢 विज्ञापन चालू करें</button>
+        </div>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid #442a15;">
+          <b style="font-size:.86rem;color:#81c784;">💰 Pending Payouts (${payoutsList.filter(x=>x.status==='pending').length})</b>
+          ${payHTML || `<div style="font-size:.8rem;color:#aaa;margin-top:4px;">कोई पेंडिंग पेआउट नहीं है।</div>`}
+        </div>
+
         <div style="margin-top:12px;"><b style="font-size:.86rem;color:#ffab40;">📩 यूज़र सपोर्ट व डिमांड (${supportTickets.length})</b>${ticketsHTML || `<div style="font-size:.8rem;color:#aaa;margin-top:6px;">अभी कोई नया सपोर्ट मैसेज नहीं है।</div>`}</div>
         <div style="margin-top:12px;"><b style="font-size:.86rem;color:#ff8a80;">🚨 रिपोर्ट (${reportsList.length})</b>${repHTML || `<div style="font-size:.8rem;color:#aaa;margin-top:4px;">कोई नई रिपोर्ट नहीं है।</div>`}</div>
       </div>`;
@@ -3010,7 +3174,7 @@ function renderYou(){
   if($("chActionBtn"))$("chActionBtn").onclick=openChannelSetup;
   if($("chViewBtn"))$("chViewBtn").onclick=()=>{viewTargetUid=u.uid;chTab="all";go("channel");};
   if($("chEditBtn"))$("chEditBtn").onclick=()=>go("editProfile");
-  if($("openStudioBtn"))$("openStudioBtn").onclick=()=>go("studio");
+  if($("openStudioBtn"))$("openStudioBtn").onclick=()=>{studioTab="earn";go("studio");};
   if($("adminSendNotifBtn")){
     $("adminSendNotifBtn").onclick=async()=>{
       const title=$("adminNotifTitle").value.trim()||"नया ऐप अपडेट";
@@ -3026,6 +3190,23 @@ function renderYou(){
       finally{btn.disabled=false;btn.textContent="🔔 सभी यूज़र्स को भेजें";}
     };
   }
+  if($("adminAddAdBtn")){
+    $("adminAddAdBtn").onclick=async()=>{
+      const title=$("adminAdTitle").value.trim(),type=$("adminAdType").value,mediaUrl=$("adminAdMedia").value.trim(),link=$("adminAdLink").value.trim();
+      if(!title) return showToast("विज्ञापन का टाइटल लिखें।");
+      try{
+        await addDoc(collection(db,"ads"),{title,type,mediaUrl,link,active:true,createdAt:serverTimestamp()});
+        $("adminAdTitle").value="";$("adminAdMedia").value="";$("adminAdLink").value="";
+        showToast("✅ नया विज्ञापन लाइव हो गया!");
+      }catch(_){showToast("विज्ञापन सेव नहीं हो पाया।");}
+    };
+  }
+  box.querySelectorAll("[data-markpaid]").forEach(btn=>{
+    btn.onclick=async()=>{
+      try{await updateDoc(doc(db,"payout_requests",btn.dataset.markpaid),{status:"paid"});showToast("✅ भुगतान मार्क हो गया!");}
+      catch(_){showToast("अपडेट नहीं हो पाया।");}
+    };
+  });
   box.querySelectorAll("[data-svid],[data-hvid]").forEach(el=>{
     el.onclick=()=>{const mp=posts.find(x=>x.id===(el.dataset.svid||el.dataset.hvid));if(mp)openPost(mp);};
   });
