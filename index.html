@@ -546,6 +546,13 @@
     #searchToggleBtn{display:none}
     .bclip-fab-bar{bottom:24px;right:24px}
   }
+
+  /* वेब / Chrome मोड और ऐप मोड को अलग पहचानना */
+  body.is-web-mode #installBtn { display: inline-block !important; }
+  body.is-app-mode #installBtn { display: none !important; }
+  @media(min-width:900px){
+    body.is-web-mode .studio-bottom-bar { max-width: 720px; left: 50%; transform: translateX(-50%); border-radius: 16px 16px 0 0; border-left: 1px solid #2e2e2e; border-right: 1px solid #2e2e2e; }
+  }
   </style>
 </head>
 <body>
@@ -1284,15 +1291,27 @@ const CLOUDINARY_CLOUD_NAME = "g3wmuxyw";
 const CLOUDINARY_UPLOAD_PRESET = "bharat_clip";
 const OWNER_EMAIL = "bharatpracharak.official@gmail.com";
 
-// 'ऐप' (Install) बटन सिर्फ़ वेबसाइट (ब्राउज़र) पर दिखाएं, इंस्टॉल किए हुए ऐप (APK/PWA) के अंदर छिपा दें
+// 'ऐप' (Install) बटन Chrome/वेबसाइट पर हमेशा दिखेगा, सिर्फ़ इंस्टॉल ऐप (APK/TWA) के अंदर छिपेगा
 function isRunningAsApp(){
-  return window.matchMedia('(display-mode: standalone)').matches ||
-         window.navigator.standalone === true ||
-         document.referrer.includes('android-app://');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isTWA = document.referrer.includes('android-app://');
+  return isStandalone || isTWA;
 }
-if(isRunningAsApp() && $("installBtn")){
-  $("installBtn").style.display = "none";
+function updateInstallBtnAndLayout(){
+  const btn = $("installBtn");
+  if(!btn) return;
+  if(isRunningAsApp()){
+    btn.style.display = "none";
+    document.body.classList.add("is-app-mode");
+    document.body.classList.remove("is-web-mode");
+  } else {
+    btn.style.display = "inline-block";
+    document.body.classList.add("is-web-mode");
+    document.body.classList.remove("is-app-mode");
+  }
 }
+updateInstallBtnAndLayout();
+window.matchMedia('(display-mode: standalone)').addEventListener('change', updateInstallBtnAndLayout);
 
 // इन-ऐप टोस्ट
 let toastTimer = null;
@@ -2634,7 +2653,7 @@ $("saveChannelBtn").onclick=async()=>{
   if(!handle) handle="@"+name.replace(/\s+/g,"").toLowerCase();
   if(!handle.startsWith("@")) handle="@"+handle.replace(/\s+/g,"").toLowerCase();
   const btn=$("saveChannelBtn");btn.disabled=true;btn.textContent="बन रहा है...";$("chErr").textContent="";
-  const data={name,handle,photo:(profiles[u.uid]&&profiles[u.uid].photo)||u.photoURL||"",email:u.email||"",channelCreated:true,description,communityEnabled:true,privateSubs:false,country:"भारत",extraLinkTitle:"",extraLinkUrl:"",phoneVerified:true,joinedAt:serverTimestamp(),followers:[],watchHours:0,shortViews:0,earningsINR:0,monetized:false};
+  const data={name,handle,photo:(profiles[u.uid]&&profiles[u.uid].photo)||u.photoURL||"",email:u.email||"",channelCreated:true,description,communityEnabled:true,privateSubs:false,country:"भारत",extraLinkTitle:"",extraLinkUrl:"",phoneVerified:true,joinedAt:serverTimestamp(),followers:[],watchHours:0,shortViews:0,earningsINR:0,monetized:false,monetizeApplied:false,monetizeCode:"",monetizeApprovedCode:""};
   try{
     await setDoc(doc(db,"profiles",u.uid),data,{merge:true});
     profiles[u.uid]={...(profiles[u.uid]||{}),...data};
@@ -2650,7 +2669,7 @@ onAuthStateChanged(auth,async u=>{
     try{
       const ref=doc(db,"profiles",u.uid),s=await getDoc(ref);
       if(!s.exists()){
-        await setDoc(ref,{name:u.displayName||"नया उपयोगकर्ता",handle:"@"+((u.displayName||"user").replace(/\s+/g,"").toLowerCase()||"user"),photo:u.photoURL||"",banner:"",email:u.email||"",channelCreated:false,description:"",country:"भारत",extraLinkTitle:"",extraLinkUrl:"",phoneVerified:true,joinedAt:serverTimestamp(),communityEnabled:true,privateSubs:false,followers:[],watchHours:0,shortViews:0,earningsINR:0,monetized:false});
+        await setDoc(ref,{name:u.displayName||"नया उपयोगकर्ता",handle:"@"+((u.displayName||"user").replace(/\s+/g,"").toLowerCase()||"user"),photo:u.photoURL||"",banner:"",email:u.email||"",channelCreated:false,description:"",country:"भारत",extraLinkTitle:"",extraLinkUrl:"",phoneVerified:true,joinedAt:serverTimestamp(),communityEnabled:true,privateSubs:false,followers:[],watchHours:0,shortViews:0,earningsINR:0,monetized:false,monetizeApplied:false,monetizeCode:"",monetizeApprovedCode:""});
         $("navAvatar").src=u.photoURL||"logo.png";
       }else{const d=s.data()||{};$("navAvatar").src=d.photo||u.photoURL||"logo.png";}
     }catch(_){$("navAvatar").src=u.photoURL||"logo.png";}
@@ -2933,7 +2952,7 @@ function renderEditProfile(){
   $("togPriv").onchange=async e=>updateDoc(doc(db,"profiles",u.uid),{privateSubs:e.target.checked});
 }
 
-// ===== क्रिएटर स्टूडियो (पेमेंट सेटिंग्स सिर्फ़ monetized === true होने पर खुलेंगी) =====
+// ===== क्रिएटर स्टूडियो (रैंडम कोड सुरक्षा के साथ — सिर्फ़ Approved चैनल के लिए खुलेगा) =====
 function renderStudio(){
   const box=$("studioView"),u=auth.currentUser;if(!u){go("you");return;}
   updateBottomBars("studio");
@@ -2987,14 +3006,17 @@ function renderStudio(){
   }else{
     const fPct=Math.min(100,Math.round((fol/1500)*100)),vPct=Math.min(100,Math.round((myPosts/5)*100)),wPct=Math.min(100,Math.round((wh/4500)*100)),sPct=Math.min(100,Math.round((sViews/5000000)*100));
     const eligible = fol>=1500 && myPosts>=5 && (wh>=4500 || sViews>=5000000);
-    const isMonetized = Boolean(p.monetized === true);
+    // सख्त नियम: सिर्फ़ तभी खुले जब ओनर ने इसी विशिष्ट चैनल के रैंडम कोड को Approve किया हो
+    const isMonetized = Boolean(p.monetized === true && p.monetizeCode && p.monetizeApprovedCode && p.monetizeCode === p.monetizeApprovedCode);
+    const hasApplied = Boolean(p.monetizeApplied === true && !isMonetized);
     const pay = p.payoutDetails || {};
 
     let paymentSectionHTML = "";
     if(isMonetized){
       paymentSectionHTML = `
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid #333;">
-        <h4 style="color:#81c784;margin-bottom:6px;">✅ मोनेटाइजेशन चालू • पेमेंट / विड्रॉल सेटिंग्स</h4>
+        <h4 style="color:#81c784;margin-bottom:4px;">✅ मोनेटाइजेशन चालू • पेमेंट / विड्रॉल सेटिंग्स</h4>
+        <div style="font-size:.74rem;color:#aaa;margin-bottom:6px;">अप्रूवल कोड: <b style="color:#ffd54f;">${p.monetizeApprovedCode}</b></div>
         <div style="font-size:.78rem;color:#81c784;margin-bottom:8px;">उपलब्ध बैलेंस: <b>₹${earn.toLocaleString('en-IN')}</b> ${pay.bankVerified?'• ✅ बैंक वेरीफाइड':''}</div>
 
         <label class="lbl">1. बैंक का नाम (प्रमुख व ग्रामीण बैंक)</label>
@@ -3023,12 +3045,20 @@ function renderStudio(){
         <button class="btn-pill-dark" id="savePayoutBtn" style="width:100%;margin-top:12px;">💾 पेमेंट डिटेल सेव करें</button>
         <button class="btn-p" id="reqWithdrawBtn" style="margin-top:8px;">💰 विड्रॉल रिक्वेस्ट भेजें</button>
       </div>`;
+    } else if(hasApplied) {
+      paymentSectionHTML = `
+      <div style="margin-top:16px;padding:14px;background:#1d180c;border:1px solid #ffab40;border-radius:10px;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:6px;">⏳</div>
+        <div style="font-size:.86rem;color:#ffd54f;font-weight:700;">आपका आवेदन ओनर के पास जा चुका है!</div>
+        <div style="font-size:.76rem;color:#ccc;margin-top:4px;">आपका यूनिक ट्रैकिंग कोड: <b style="color:#fff;">${p.monetizeCode}</b></div>
+        <div style="font-size:.74rem;color:#aaa;margin-top:4px;">ओनर द्वारा इसी कोड को Approve करते ही बैंक, UPI और USDT की सेटिंग्स अपने-आप खुल जाएंगी।</div>
+      </div>`;
     } else {
       paymentSectionHTML = `
       <div style="margin-top:16px;padding:14px;background:#141414;border:1px solid #333;border-radius:10px;text-align:center;">
         <div style="font-size:1.5rem;margin-bottom:6px;">🔒</div>
         <div style="font-size:.86rem;color:#ffd54f;font-weight:700;">मोनेटाइजेशन मंज़ूर होने के बाद पेमेंट सेटिंग्स यहां खुलेंगी।</div>
-        <div style="font-size:.76rem;color:#aaa;margin-top:4px;">शर्तें पूरी होने पर आवेदन करें। ओनर पैनल द्वारा मंज़ूरी मिलते ही बैंक, UPI और USDT का ऑप्शन अपने-आप खुल जाएगा।</div>
+        <div style="font-size:.76rem;color:#aaa;margin-top:4px;">शर्तें पूरी होने पर आवेदन करें। केवल आपके चैनल का रैंडम कोड अप्रूव होने पर ही यह खुलेगा।</div>
       </div>`;
     }
 
@@ -3043,7 +3073,9 @@ function renderStudio(){
       ${paymentSectionHTML}
 
       <h4 style="margin-top:16px;margin-bottom:8px;">अगले चरण</h4>
-      <button class="btn-p" id="applyNowBtn" ${eligible && !isMonetized?'':'style="background:#444;color:#aaa;"'}>${isMonetized ? '✅ मोनेटाइजेशन चालू है' : 'अभी आवेदन करें'}</button>`;
+      <button class="btn-p" id="applyNowBtn" ${eligible && !isMonetized && !hasApplied?'':'style="background:#444;color:#aaa;"'}>
+        ${isMonetized ? '✅ मोनेटाइजेशन चालू है' : (hasApplied ? '⏳ आवेदन जांच में है' : 'अभी आवेदन करें')}
+      </button>`;
   }
 
   box.innerHTML=`
@@ -3055,7 +3087,29 @@ function renderStudio(){
   if($("stOpenVclipHubBtn"))$("stOpenVclipHubBtn").onclick=openBclipCreateHub;
   if($("stUploadBtn"))$("stUploadBtn").onclick=openPlusMenu;
   if($("stOpenChatBtn"))$("stOpenChatBtn").onclick=()=>go("live");
-  if($("applyNowBtn"))$("applyNowBtn").onclick=()=>{if(!(fol>=1500&&myPosts>=5&&(wh>=4500||sViews>=5000000))){showToast("अभी सभी ज़रूरी शर्तें पूरी नहीं हुई हैं।");return;}showToast("आपका आवेदन एडमिन के पास भेज दिया गया है!");};
+
+  if($("applyNowBtn")){
+    $("applyNowBtn").onclick=async()=>{
+      if(p.monetized === true && p.monetizeCode === p.monetizeApprovedCode) return showToast("✅ आपका मोनेटाइजेशन पहले से चालू है।");
+      if(p.monetizeApplied === true) return showToast("⏳ आपका आवेदन पहले ही जा चुका है। कोड: " + (p.monetizeCode||""));
+      if(!(fol>=1500&&myPosts>=5&&(wh>=4500||sViews>=5000000))){
+        showToast("अभी सभी ज़रूरी शर्तें पूरी नहीं हुई हैं।");
+        return;
+      }
+      // हर चैनल के लिए अलग रैंडम अप्रूवल कोड बनाना
+      const randNum = Math.floor(1000 + Math.random()*9000);
+      const randChar = Math.random().toString(36).substring(2,4).toUpperCase();
+      const uniqueCode = `BP-${randNum}-${randChar}`;
+      try{
+        await updateDoc(doc(db,"profiles",u.uid),{
+          monetizeApplied: true,
+          monetizeCode: uniqueCode,
+          monetizeAppliedAt: serverTimestamp()
+        });
+        showToast(`✅ आवेदन भेज दिया गया! आपका कोड: ${uniqueCode}`);
+      }catch(_){showToast("आवेदन भेजने में दिक्कत आई।");}
+    };
+  }
 
   if($("savePayoutBtn")){
     $("savePayoutBtn").onclick=async()=>{
@@ -3107,7 +3161,7 @@ function renderStudio(){
   }
 }
 
-// ===== "आप" पेज (+ निजी "👑 ओनर ऐप" पैनल: सभी चैनल, Approve, बैंक/UPI/USDT डिटेल, विज्ञापन व पेआउट) =====
+// ===== "आप" पेज (+ निजी "👑 ओनर ऐप" पैनल: सभी चैनल, रैंडम कोड Approve, बैंक/UPI/USDT डिटेल, विज्ञापन व पेआउट) =====
 function renderYou(){
   const box=$("youView"),u=auth.currentUser;
   if(!u){
@@ -3131,18 +3185,22 @@ function renderYou(){
     const repHTML = reportsList.slice(0,5).map(r=>`<div style="background:#241212;border:1px solid #5c2a2a;border-radius:8px;padding:8px;margin-top:6px;font-size:.8rem;"><b>${r.postTitle}</b> — ${r.reason}</div>`).join("");
     const payHTML = payoutsList.slice(0,8).map(pr=>`<div style="background:#121212;border:1px solid #333;border-radius:8px;padding:8px;margin-top:6px;font-size:.78rem;"><b>${pr.authorName}</b> • ₹${pr.amountINR||0} • ${pr.method}<div style="color:#aaa;">${pr.details}</div>${pr.status==='pending'?`<button class="btn-app" data-markpaid="${pr.id}" style="margin-top:6px;background:#2e7d32;color:#fff;border:none;">✅ भुगतान किया (Mark Paid)</button>`:`<span style="color:#81c784;font-weight:700;">✅ Paid</span>`}</div>`).join("");
 
-    // सभी चैनलों की अलग-अलग लिस्ट (ओनर ऐप कंट्रोल रूम)
+    // सभी चैनलों की अलग-अलग लिस्ट (ओनर ऐप कंट्रोल रूम — रैंडम कोड सुरक्षा सहित)
     const channelsHTML = Object.entries(profiles).map(([uid, ch])=>{
       const cFol = Array.isArray(ch.followers)?ch.followers.length:0;
       const cPay = ch.payoutDetails || {};
-      const isMon = Boolean(ch.monetized === true);
+      const isMon = Boolean(ch.monetized === true && ch.monetizeCode && ch.monetizeCode === ch.monetizeApprovedCode);
+      const applied = Boolean(ch.monetizeApplied === true && !isMon);
       return `
-      <div style="background:#121212;border:1px solid #333;border-radius:10px;padding:10px;margin-top:8px;font-size:.78rem;">
+      <div style="background:#121212;border:1px solid ${applied?'#ffab40':(isMon?'#2e7d32':'#333')};border-radius:10px;padding:10px;margin-top:8px;font-size:.78rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
           <b style="color:#ffd54f;">${ch.name||'चैनल'} (${ch.handle||'@user'})</b>
-          <span style="color:${isMon?'#81c784':'#aaa'};font-weight:700;">${isMon?'✅ मोनेटाइज':'🔒 लॉक'}</span>
+          <span style="color:${isMon?'#81c784':(applied?'#ffd54f':'#aaa')};font-weight:700;">
+            ${isMon?'✅ मोनेटाइज (चालू)':(applied?'📩 आवेदन आया है':'🔒 लॉक')}
+          </span>
         </div>
         <div style="color:#aaa;margin-top:3px;">सदस्य: ${cFol} • कमाई: ₹${ch.earningsINR||0}</div>
+        ${ch.monetizeCode ? `<div style="color:#ffd54f;margin-top:3px;">🔑 यूनिक कोड: <b>${ch.monetizeCode}</b></div>` : ''}
         ${(cPay.bankName || cPay.upi || cPay.usdtAddr) ? `
           <div style="margin-top:6px;padding:6px;background:#1a1a1a;border-radius:6px;color:#ddd;">
             ${cPay.bankName ? `<div>🏦 <b>${cPay.bankName}</b> | A/C: ${cPay.accNo||''} | IFSC: ${cPay.ifsc||''} | नाम: ${cPay.holderName||''}</div>` : ''}
@@ -3150,8 +3208,8 @@ function renderYou(){
             ${cPay.usdtAddr ? `<div>💰 USDT (${cPay.usdtNet||'TRC20'}): ${cPay.usdtAddr}</div>` : ''}
           </div>` : `<div style="color:#777;margin-top:4px;">अभी कोई बैंक/पेमेंट डिटेल नहीं जोड़ी गई।</div>`}
         <div style="display:flex;gap:6px;margin-top:8px;">
-          <button class="btn-app" data-togglemon="${uid}" data-curmon="${isMon}" style="background:${isMon?'#c62828':'#2e7d32'};color:#fff;border:none;">
-            ${isMon ? '🔒 मोनेटाइज बंद करें' : '✅ Approve (मोनेटाइज करें)'}
+          <button class="btn-app" data-togglemon="${uid}" data-curmon="${isMon}" data-mcode="${ch.monetizeCode||''}" style="background:${isMon?'#c62828':(applied?'#2e7d32':'#333')};color:#fff;border:none;">
+            ${isMon ? '🔒 मोनेटाइज बंद करें' : (applied ? '✅ इसी कोड से Approve करें' : '🔒 पहले आवेदन ज़रूरी है')}
           </button>
         </div>
       </div>`;
@@ -3256,9 +3314,16 @@ function renderYou(){
     btn.onclick=async()=>{
       const uid = btn.dataset.togglemon;
       const cur = btn.dataset.curmon === "true";
+      const mcode = btn.dataset.mcode || "";
+      if(!cur && !mcode){
+        return showToast("🔒 इस चैनल ने अभी मोनेटाइजेशन के लिए आवेदन नहीं किया है।");
+      }
       try{
-        await updateDoc(doc(db,"profiles",uid),{monetized: !cur});
-        showToast(!cur ? "✅ चैनल मोनेटाइज (Approved) हो गया! अब क्रिएटर को पेमेंट सेटिंग्स दिखेंगी।" : "🔒 चैनल का मोनेटाइजेशन बंद कर दिया गया।");
+        await updateDoc(doc(db,"profiles",uid), cur
+          ? {monetized: false, monetizeApprovedCode: ""}
+          : {monetized: true, monetizeApprovedCode: mcode}
+        );
+        showToast(!cur ? `✅ सिर्फ़ इस चैनल (${mcode}) का मोनेटाइजेशन चालू हो गया!` : "🔒 इस चैनल का मोनेटाइजेशन बंद कर दिया गया।");
       }catch(_){showToast("अपडेट नहीं हो पाया।");}
     };
   });
