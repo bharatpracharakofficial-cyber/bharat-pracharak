@@ -1571,7 +1571,7 @@ $("attrAiRow").onclick=()=>$("aiUseModal").style.display="flex";
 $("aiUseBackBtn").onclick=()=>$("aiUseModal").style.display="none";
 $("aiUseYesBtn").onclick=()=>{draft.isAI="yes";$("attrAiVal").textContent="हां";$("aiUseModal").style.display="none";};
 $("aiUseNoBtn").onclick=()=>{draft.isAI="no";$("attrAiVal").textContent="नहीं";$("aiUseModal").style.display="none";};
-$("attrCatRow").onclick()=>{$("catListArea").innerHTML=CATEGORIES.map(c=>`<button class="radio-row ${draft.topic===c?'active':''}" data-catval="${c}"><span class="r-circ"></span><span>${c}</span></button>`).join("");$("catListArea").querySelectorAll("[data-catval]").forEach(btn=>btn.onclick=()=>{draft.topic=btn.dataset.catval;$("attrCatVal").textContent=draft.topic;$("catSheetModal").style.display="none";});$("catSheetModal").style.display="flex";};
+$("attrCatRow").onclick=()=>{$("catListArea").innerHTML=CATEGORIES.map(c=>`<button class="radio-row ${draft.topic===c?'active':''}" data-catval="${c}"><span class="r-circ"></span><span>${c}</span></button>`).join("");$("catListArea").querySelectorAll("[data-catval]").forEach(btn=>btn.onclick=()=>{draft.topic=btn.dataset.catval;$("attrCatVal").textContent=draft.topic;$("catSheetModal").style.display="none";});$("catSheetModal").style.display="flex";};
 $("closeCatSheet").onclick=()=>$("catSheetModal").style.display="none";
 $("attrTagsRow").onclick=()=>openInputSheet("टैग","",draft.tags||"","",v=>{if(v!==null){draft.tags=v.trim();$("attrTagsVal").textContent=draft.tags||"टैग लिखें...";}});
 $("attrLicenseRow").onclick=()=>{draft.license=draft.license==="क्रिएटिव कॉमन्स"?"स्टैंडर्ड भारत प्रचारक लाइसेंस":"क्रिएटिव कॉमन्स";$("attrLicenseVal").textContent=draft.license;};
@@ -1655,7 +1655,7 @@ function openLongWatchPage(p){
   activeReelPost=p;
   const prof=profiles[p.uid]||{},me=auth.currentUser,likes=Array.isArray(p.likes)?p.likes:[],fol=Array.isArray(prof.followers)?prof.followers:[];
   const lv=$("lwVideo"),li=$("lwImg");
-  if(p.mediaUrl&&(!p.photoData||/\.(mp4|webm|ogg|mov)/i.test(p.mediaUrl)||p.mediaUrl.includes("cloudinary.com"))){li.style.display="none";lv.style.display="block";lv.src=p.mediaUrl;lv.filter=p.filter||"none";lv.playbackRate=Number(p.speed||1);setupVideoAds(lv);playAdOnWatch(()=>lv.play().catch(()=>{}));}
+  if(p.mediaUrl&&(!p.photoData||/\.(mp4|webm|ogg|mov)/i.test(p.mediaUrl)||p.mediaUrl.includes("cloudinary.com"))){li.style.display="none";lv.style.display="block";lv.src=p.mediaUrl;lv.style.filter=p.filter||"none";lv.playbackRate=Number(p.speed||1);setupVideoAds(lv);playAdOnWatch(()=>lv.play().catch(()=>{}));}
   else{lv.style.display="none";lv.pause();li.style.display="block";li.src=p.photoData||p.thumbData||"logo.png";playAdOnWatch(()=>{});}
   $("lwTitle").textContent=p.title||"भारत प्रचारक वीडियो";$("lwMeta").textContent=`${fmtCount((p.views||0)+1)} व्यू • ${fmtDate(p.createdAt)}`;
   $("lwChAv").src=prof.photo||p.authorPhoto||"logo.png";$("lwChName").textContent=prof.name||p.authorName||"चैनल";$("lwChSubs").textContent=`${fmtCount(fol.length)} सदस्य`;
@@ -1733,7 +1733,7 @@ onSnapshot(query(collection(db,"reports"),orderBy("createdAt","desc")),snap=>{re
 
 function thumbHTML(p){const f=p.filter?`style="filter:${p.filter}"`:"";if(p.thumbData)return`<img src="${p.thumbData}" ${f}/>`;if(p.photoData)return`<img src="${p.photoData}" ${f}/>`;if(p.mediaUrl)return`<video src="${p.mediaUrl}" ${f} muted playsinline preload="metadata"></video>`;return`<img src="logo.png"/>`;}
 
-// होम पेज पर अब कोई ऊपर वाला विज्ञापन कार्ड नहीं आएगा — क्लिक करते ही वीडियो के जस्ट पहले ऐड चलेगा
+// होम पेज पर कोई ऊपर वाला विज्ञापन कार्ड नहीं आएगा — क्लिक करते ही वीडियो के जस्ट पहले ऐड चलेगा
 function renderFeed(){
   const box=$("feedView");box.innerHTML="";const me=auth.currentUser;
   let list=posts.filter(p=>{const vis=p.visibility||"सार्वजनिक";if(vis==="निजी")return Boolean(me&&p.uid===me.uid);if(vis==="सिर्फ़ सब्सक्राइबर"){if(me&&p.uid===me.uid)return true;return Boolean(me&&(profiles[p.uid]?.followers||[]).includes(me.uid));}return true;});
