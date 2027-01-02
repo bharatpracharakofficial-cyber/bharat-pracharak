@@ -231,6 +231,7 @@
   .m-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
   .xbtn{background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer}
 
+  /* नया रेडियो बटन ऑप्शन */
   .radio-row{
     display:flex;align-items:center;gap:14px;padding:13px 10px;border-radius:10px;
     cursor:pointer;color:#fff;font-size:.94rem;font-weight:600;background:none;border:none;width:100%;text-align:left;
@@ -243,6 +244,7 @@
   .radio-row.active .r-circ{border-color:#fff}
   .radio-row.active .r-circ::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
 
+  /* इन-ऐप टोस्ट सूचना */
   #bpToast{
     position:fixed;left:50%;bottom:80px;transform:translateX(-50%);
     background:#262626;color:#fff;border:1px solid #ff6b00;padding:10px 18px;
@@ -250,7 +252,7 @@
     display:none;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.7);
   }
 
-  /* बी क्लिप क्रिएट हब */
+  /* नया बी क्लिप क्रिएट हब */
   .create-hub{display:flex;flex-direction:column;height:100%;justify-content:space-between;padding:18px 14px;background:radial-gradient(circle at top,#1d2638,#0a0a0a 65%);overflow-y:auto}
   .chub-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
   .chub-card{background:#1c1c1c;border:1px solid #333;border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer;color:#fff}
@@ -258,6 +260,7 @@
   .chub-card b{font-size:.94rem;display:block}
   .chub-card small{color:#aaa;font-size:.74rem;display:block;margin-top:4px}
 
+  /* AI Create हब (VClip / Studio) */
   .ai-hub-banner{background:linear-gradient(135deg,#2a1830,#141d2e,#1b2a1a);border:1px solid #3a3a3a;border-radius:16px;padding:24px 16px;margin:10px 0 14px;display:flex;justify-content:space-between;align-items:center}
   .ai-hub-actions{display:flex;gap:10px;overflow-x:auto;padding:6px 0 14px;scrollbar-width:none}
   .ai-hub-actions::-webkit-scrollbar{display:none}
@@ -284,13 +287,14 @@
   .jmat-pill input{flex:1;background:none;border:none;color:#fff;font-size:.95rem;outline:none;margin:0;padding:8px 4px}
   .jmat-send{width:38px;height:38px;border-radius:50%;background:#c2e7ff;color:#001d35;border:none;font-size:1.05rem;font-weight:900;cursor:pointer;flex-shrink:0}
 
+  /* AI पैनल / सपोर्ट चैट बबल्स */
   .ai-chat-area{flex:1;overflow-y:auto;padding:10px;background:#111;border:1px solid #2a2a2a;border-radius:10px;margin:10px 0;max-height:300px;display:flex;flex-direction:column;gap:8px}
   .ai-msg{padding:9px 12px;border-radius:12px;font-size:.86rem;line-height:1.45;max-width:90%;word-break:break-word;white-space:pre-wrap}
   .ai-msg.user{align-self:flex-end;background:#ff6b00;color:#fff}
   .ai-msg.bot{align-self:flex-start;background:#242424;color:#f1f1f1;border:1px solid #383838}
   .ss-preview{max-width:140px;max-height:140px;border-radius:8px;border:1px solid #444;margin-top:6px;display:block}
 
-  /* लाइव वीडियो कैमरा */
+  /* लाइव वीडियो कैमरा (180 सेकंड + साइड टूलबार + मोड स्विचर) */
   .live-cam-wrap{position:relative;width:100%;height:100%;background:#000;display:flex;flex-direction:column;overflow:hidden}
   .live-cam-wrap video{width:100%;height:100%;object-fit:cover;flex:1}
   .cam-side-bar{
@@ -437,6 +441,7 @@
   .ed-btn-dark{flex:1;background:#272727;color:#fff;border:none;border-radius:24px;padding:12px;font-size:.9rem;font-weight:700;cursor:pointer}
   .ed-btn-light{flex:1;background:#f1f1f1;color:#0f0f0f;border:none;border-radius:24px;padding:12px;font-size:.9rem;font-weight:800;cursor:pointer}
 
+  /* जानकारी जोड़ें स्क्रीन */
   .details-wrap{width:100%;height:100%;background:#0f0f0f;display:flex;flex-direction:column;overflow-y:auto}
   .det-head{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #222;position:sticky;top:0;background:#0f0f0f;z-index:10}
   .det-top-box{display:flex;gap:12px;padding:14px;border-bottom:1px solid #222;align-items:flex-start}
@@ -516,6 +521,7 @@
   .c-msg b{color:#ffab40}
   .row{display:flex;gap:8px;align-items:center}
 
+  /* बॉटम नेविगेशन */
   .bnav{
     position:fixed;bottom:0;left:0;right:0;height:56px;background:#0f0f0f;
     border-top:1px solid #272727;display:flex;justify-content:space-around;align-items:center;z-index:200;
@@ -968,7 +974,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
-<!-- ===== एट्रिब्यूट व अन्य सब-मॉडल ===== -->
+<!-- ===== एट्रिब्यूट सब-स्क्रीन ===== -->
 <div class="modal full" id="attrModal" style="z-index:680;">
   <div class="details-wrap">
     <div class="det-head"><button class="ep-ico" id="attrBackBtn">←</button><b style="font-size:1.05rem;">एट्रिब्यूट</b></div>
@@ -984,8 +990,15 @@ window.addEventListener('DOMContentLoaded',()=>{
     <div class="det-head"><button class="ep-ico" id="aiUseBackBtn">←</button><b style="font-size:1.05rem;">एआई का इस्तेमाल</b></div>
     <div style="padding:16px;">
       <p style="font-size:.94rem;font-weight:700;margin-bottom:10px;line-height:1.45;">क्या आपने इनमें से किसी भी तरह का कॉन्टेंट जनरेट करने या ओरिजिनल कॉन्टेंट में बदलाव करने के लिए एआई का इस्तेमाल किया था?</p>
+      <ul style="font-size:.86rem;color:#ccc;line-height:1.6;padding-left:18px;margin-bottom:18px;">
+        <li>किसी असल व्यक्ति को कुछ ऐसा कहते या करते हुए दिखाया गया हो जो उसने कभी कहा या किया ही न हो</li>
+        <li>किसी असल इवेंट या जगह के फुटेज में बदलाव किया गया हो</li>
+        <li>ऐसा सीन जनरेट किया गया हो जो असल दिखता है, लेकिन है नहीं</li>
+        <li>ऐसा संगीत तैयार करना जो वीडियो का मुख्य आकर्षण हो</li>
+      </ul>
       <button class="radio-row" id="aiUseYesBtn" data-aiopt="yes"><span class="r-circ"></span><span>हां</span></button>
       <button class="radio-row active" id="aiUseNoBtn" data-aiopt="no"><span class="r-circ"></span><span>नहीं</span></button>
+      <p style="font-size:.78rem;color:#999;margin-top:16px;line-height:1.5;">भारत प्रचारक की नीति के मुताबिक, आपको हमें बताना होगा कि आपने एआई का इस्तेमाल कैसे किया है। "हां" चुनने पर आपके कॉन्टेंट में एक लेबल जोड़ दिया जाएगा।</p>
     </div>
   </div>
 </div>
@@ -1004,7 +1017,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   </div>
 </div>
 
-<!-- ===== लॉन्ग वीडियो वॉच पेज (+ Pre-roll / Mid-roll / Post-roll विज्ञापन ओवरले) ===== -->
+<!-- ===== लॉन्ग वीडियो वॉच पेज (+ Pre-roll / Mid-roll / Post-roll विज्ञापन ओवरले — ऑटोप्ले फिक्स्ड) ===== -->
 <div class="modal full" id="longWatchModal">
   <div class="watch-wrap">
     <div class="watch-player-box">
@@ -1014,11 +1027,14 @@ window.addEventListener('DOMContentLoaded',()=>{
 
       <!-- वीडियो आरंभ होने से ठीक पहले व बीच/अंत में चलने वाला विज्ञापन -->
       <div id="adOverlay" style="display:none;position:absolute;inset:0;background:#000;z-index:25;flex-direction:column;justify-content:center;align-items:center;">
-        <video id="adVideoEl" playsinline style="width:100%;height:100%;object-fit:contain;display:none;"></video>
+        <video id="adVideoEl" playsinline webkit-playsinline autoplay muted style="width:100%;height:100%;object-fit:contain;display:none;"></video>
         <img id="adImgEl" style="width:100%;height:100%;object-fit:contain;display:none;" alt="Ad"/>
         <div id="adClickBadge" style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,.78);color:#ffd54f;padding:5px 10px;border-radius:6px;font-size:.75rem;font-weight:800;cursor:pointer;">
           विज्ञापन • <span id="adTitleTxt"></span>
         </div>
+        <button id="adUnmuteBtn" style="display:none;position:absolute;top:10px;right:10px;background:rgba(0,0,0,.8);color:#fff;border:1px solid #ffd54f;border-radius:18px;padding:4px 10px;font-size:.74rem;font-weight:700;cursor:pointer;">
+          🔊 आवाज़ चालू करें
+        </button>
         <button id="skipAdBtn" style="display:none;position:absolute;right:12px;bottom:14px;background:rgba(0,0,0,.88);color:#fff;border:1px solid #fff;border-radius:20px;padding:8px 16px;font-size:.82rem;font-weight:800;cursor:pointer;">
           स्किप करें ›
         </button>
@@ -1067,7 +1083,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 <!-- ===== फुल-स्क्रीन "बी क्लिप" प्लेयर (स्वाइप + बीच में वीडियो ऐड) ===== -->
 <div class="modal full" id="reelPlayerModal">
   <div class="reel-wrap" id="reelSwipeZone">
-    <video class="reel-video" id="reelVideo" playsinline loop autoplay></video>
+    <video class="reel-video" id="reelVideo" playsinline webkit-playsinline loop autoplay></video>
     <img id="reelImg" style="display:none;width:100%;height:100%;object-fit:contain;" alt=""/>
     <div class="reel-ov-text" id="reelOvText" style="display:none;"></div>
     <div class="reel-swipe-hint">↕️ अगली रील के लिए ऊपर-नीचे स्वाइप करें</div>
@@ -1383,8 +1399,8 @@ onSnapshot(query(collection(db,"payout_requests"),orderBy("createdAt","desc")),s
 
 $("notifBtn").onclick=()=>{
   const box=$("notifListArea"), recent=posts.slice(0,8);
-  const updateHTML=appNotifications.slice(0,10).map(n=>`<div class="st-list-item" style="border-color:#ff6b00;background:#1d140c;"><div style="width:40px;height:40px;border-radius:8px;background:#ff6b00;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📢</div><div style="flex:1"><div style="font-size:.84rem;font-weight:800;color:#ffd54f;">${n.title||'नया ऐप अपडेट'}</div><div style="font-size:.78rem;color:#fff;margin-top:2px;">${n.message||''}</div></div></div>`).join("");
-  const vidHTML=recent.map(pt=>`<div class="st-list-item" style="cursor:pointer;" data-nid="${pt.id}"><img src="${pt.thumbData||pt.photoData||'logo.png'}" onerror="this.src='logo.png'"/><div style="flex:1"><div style="font-size:.84rem;font-weight:700;">${pt.authorName||'चैनल'}</div><div style="font-size:.76rem;color:#aaa;">${pt.title||''}</div></div></div>`).join("");
+  const updateHTML=appNotifications.slice(0,10).map(n=>`<div class="st-list-item" style="border-color:#ff6b00;background:#1d140c;"><div style="width:40px;height:40px;border-radius:8px;background:#ff6b00;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📢</div><div style="flex:1"><div style="font-size:.84rem;font-weight:800;color:#ffd54f;">${n.title||'नया ऐप अपडेट'}</div><div style="font-size:.78rem;color:#fff;margin-top:2px;">${n.message||''}</div><div style="font-size:.7rem;color:#aaa;margin-top:2px;">${fmtDate(n.createdAt)}</div></div></div>`).join("");
+  const vidHTML=recent.map(pt=>`<div class="st-list-item" style="cursor:pointer;" data-nid="${pt.id}"><img src="${pt.thumbData||pt.photoData||'logo.png'}" onerror="this.src='logo.png'"/><div style="flex:1"><div style="font-size:.84rem;font-weight:700;">${pt.authorName||'चैनल'} ने नया वीडियो डाला</div><div style="font-size:.76rem;color:#aaa;">${pt.title||''}</div></div></div>`).join("");
   box.innerHTML=(updateHTML+vidHTML)||`<div class="notice">अभी कोई नई सूचना नहीं है।</div>`;
   box.querySelectorAll("[data-nid]").forEach(el=>el.onclick=()=>{const mp=posts.find(x=>x.id===el.dataset.nid);$("notifModal").style.display="none";if(mp)openPost(mp);});
   if(appNotifications.length) localStorage.setItem("bp_last_notif_seen",appNotifications[0].id);
@@ -1571,7 +1587,11 @@ $("attrAiRow").onclick=()=>$("aiUseModal").style.display="flex";
 $("aiUseBackBtn").onclick=()=>$("aiUseModal").style.display="none";
 $("aiUseYesBtn").onclick=()=>{draft.isAI="yes";$("attrAiVal").textContent="हां";$("aiUseModal").style.display="none";};
 $("aiUseNoBtn").onclick=()=>{draft.isAI="no";$("attrAiVal").textContent="नहीं";$("aiUseModal").style.display="none";};
-$("attrCatRow").onclick=()=>{$("catListArea").innerHTML=CATEGORIES.map(c=>`<button class="radio-row ${draft.topic===c?'active':''}" data-catval="${c}"><span class="r-circ"></span><span>${c}</span></button>`).join("");$("catListArea").querySelectorAll("[data-catval]").forEach(btn=>btn.onclick=()=>{draft.topic=btn.dataset.catval;$("attrCatVal").textContent=draft.topic;$("catSheetModal").style.display="none";});$("catSheetModal").style.display="flex";};
+$("attrCatRow").onclick=()=>{
+  $("catListArea").innerHTML=CATEGORIES.map(c=>`<button class="radio-row ${draft.topic===c?'active':''}" data-catval="${c}"><span class="r-circ"></span><span>${c}</span></button>`).join("");
+  $("catListArea").querySelectorAll("[data-catval]").forEach(btn=>btn.onclick=()=>{draft.topic=btn.dataset.catval;$("attrCatVal").textContent=draft.topic;$("catSheetModal").style.display="none";});
+  $("catSheetModal").style.display="flex";
+};
 $("closeCatSheet").onclick=()=>$("catSheetModal").style.display="none";
 $("attrTagsRow").onclick=()=>openInputSheet("टैग","",draft.tags||"","",v=>{if(v!==null){draft.tags=v.trim();$("attrTagsVal").textContent=draft.tags||"टैग लिखें...";}});
 $("attrLicenseRow").onclick=()=>{draft.license=draft.license==="क्रिएटिव कॉमन्स"?"स्टैंडर्ड भारत प्रचारक लाइसेंस":"क्रिएटिव कॉमन्स";$("attrLicenseVal").textContent=draft.license;};
@@ -1620,30 +1640,49 @@ $("vmShareBtn").onclick=()=>{$("vidMenuModal").style.display="none";sharePost(me
 $("vmReportBtn").onclick=()=>{$("vidMenuModal").style.display="none";reportPost(menuTargetPost);};
 $("vmStudioBtn").onclick=()=>{$("vidMenuModal").style.display="none";studioTab="cont";go("studio");};
 
-// ===== लॉन्ग वीडियो वॉच पेज + Pre-roll / Mid-roll / Post-roll विज्ञापन =====
+// ===== लॉन्ग वीडियो वॉच पेज + Pre-roll / Mid-roll / Post-roll विज्ञापन (ब्लैक स्क्रीन फिक्स्ड) =====
 let adMidTimes=[], adPlayedCount=0, adSkipTimer=null;
 function playAdOnWatch(onDone){
   const activeAds=adsList.filter(a=>a.active!==false && a.mediaUrl);
   if(!activeAds.length){onDone&&onDone();return;}
   const ad=activeAds[Math.floor(Math.random()*activeAds.length)];
-  const lv=$("lwVideo"),ov=$("adOverlay"),av=$("adVideoEl"),ai=$("adImgEl"),skipBtn=$("skipAdBtn"),waitTxt=$("adWaitTxt");
+  const lv=$("lwVideo"),ov=$("adOverlay"),av=$("adVideoEl"),ai=$("adImgEl"),skipBtn=$("skipAdBtn"),waitTxt=$("adWaitTxt"),unmuteBtn=$("adUnmuteBtn");
   lv.pause();
   $("adTitleTxt").textContent=ad.title||"प्रायोजित";
   $("adClickBadge").onclick=()=>{if(ad.link)window.open(ad.link.startsWith("http")?ad.link:"https://"+ad.link,"_blank");};
-  ov.style.display="flex";skipBtn.style.display="none";waitTxt.style.display="block";
+  ov.style.display="flex";skipBtn.style.display="none";waitTxt.style.display="block";unmuteBtn.style.display="none";
   let sec=5;waitTxt.textContent=`${sec} सेकंड में स्किप...`;
   if(adSkipTimer)clearInterval(adSkipTimer);
   adSkipTimer=setInterval(()=>{sec--;if(sec<=0){clearInterval(adSkipTimer);waitTxt.style.display="none";skipBtn.style.display="block";}else waitTxt.textContent=`${sec} सेकंड में स्किप...`;},1000);
   const finishAd=()=>{if(adSkipTimer)clearInterval(adSkipTimer);av.pause();ov.style.display="none";onDone&&onDone();};
   skipBtn.onclick=finishAd;
-  if(ad.type==="video"){ai.style.display="none";av.style.display="block";av.src=ad.mediaUrl;av.currentTime=0;av.play().catch(()=>{});av.onended=finishAd;}
-  else{av.style.display="none";ai.style.display="block";ai.src=ad.mediaUrl;setTimeout(()=>{if(ov.style.display==="flex")skipBtn.style.display="block";},5000);}
+
+  const isVidUrl = ad.type==="video" || /\.(mp4|webm|ogg|mov)/i.test(ad.mediaUrl) || ad.mediaUrl.includes("cloudinary.com");
+  if(isVidUrl){
+    ai.style.display="none";
+    av.style.display="block";
+    av.src=ad.mediaUrl;
+    av.muted=true; // ब्लैक स्क्रीन / ऑटोप्ले ब्लॉक रोकने के लिए
+    av.currentTime=0;
+    av.load();
+    av.play().catch(()=>{});
+    unmuteBtn.style.display="block";
+    unmuteBtn.textContent="🔊 आवाज़ चालू करें";
+    unmuteBtn.onclick=()=>{ av.muted=!av.muted; unmuteBtn.textContent=av.muted?"🔊 आवाज़ चालू करें":"🔇 मूक करें"; };
+    av.onended=finishAd;
+    av.onerror=finishAd;
+  }else{
+    av.style.display="none";
+    ai.style.display="block";
+    ai.src=ad.mediaUrl;
+    setTimeout(()=>{if(ov.style.display==="flex")skipBtn.style.display="block";},5000);
+  }
 }
 function setupVideoAds(videoEl){
   adMidTimes=[];adPlayedCount=0;
   videoEl.onloadedmetadata=()=>{
     const d=videoEl.duration||0;
-    if(d>=540)adMidTimes=[d*0.25,d*0.50,d*0.75]; // ~10 मिनट = 4 ऐड (शुरू + 3 बीच/अंत)
+    if(d>=540)adMidTimes=[d*0.25,d*0.50,d*0.75]; // ~10 मिनट = 4 ऐड
     else if(d>=110)adMidTimes=[d*0.50]; // ~2 मिनट = 2 ऐड
     else adMidTimes=[];
   };
@@ -1662,6 +1701,7 @@ function openLongWatchPage(p){
   const isFol=Boolean(me&&fol.includes(me.uid));$("lwSubBtn").textContent=isFol?"सदस्य ✓":"सदस्य बनें";$("lwSubBtn").classList.toggle("on",isFol);
   $("lwLikeCnt").textContent=fmtCount(likes.length);$("lwLikeBtn").classList.toggle("on",Boolean(me&&likes.includes(me.uid)));
   const isSaved=savedIds.includes(p.id);$("lwSaveLbl").textContent=isSaved?"सेव ✓":"सेव";$("lwSaveBtn").classList.toggle("on",isSaved);
+  $("lwChClick").onclick=()=>{if(adSkipTimer)clearInterval(adSkipTimer);$("adVideoEl").pause();$("adOverlay").style.display="none";$("lwVideo").pause();$("longWatchModal").style.display="none";viewTargetUid=p.uid;chTab="all";go("channel");};
   $("longWatchModal").style.display="flex";pushNavState("longWatch");listenCommentsPreview(p.id);
 }
 let unsubPreview=null;
@@ -1683,7 +1723,9 @@ function openReelPlayer(p,skipPush=false){
   const rv=$("reelVideo"),ri=$("reelImg");
   if(showAdNow){
     const ad=activeAds[Math.floor(Math.random()*activeAds.length)];
-    ri.style.display="none";rv.style.display="block";rv.src=ad.mediaUrl;rv.muted=false;rv.play().catch(()=>{});
+    const isVidAd = ad.type==="video" || /\.(mp4|webm|ogg|mov)/i.test(ad.mediaUrl) || ad.mediaUrl.includes("cloudinary.com");
+    if(isVidAd){ ri.style.display="none";rv.style.display="block";rv.src=ad.mediaUrl;rv.muted=true;rv.load();rv.play().catch(()=>{}); }
+    else{ rv.style.display="none";rv.pause();ri.style.display="block";ri.src=ad.mediaUrl; }
     $("reelTitleTxt").textContent="विज्ञापन • "+(ad.title||"प्रायोजित");
   }else{
     if(p.mediaUrl&&(!p.photoData||/\.(mp4|webm|ogg|mov)/i.test(p.mediaUrl)||p.mediaUrl.includes("cloudinary.com"))){ri.style.display="none";rv.style.display="block";rv.src=p.mediaUrl;rv.style.filter=p.filter||"none";rv.playbackRate=Number(p.speed||1);rv.muted=false;rv.play().catch(()=>{});}
@@ -1761,51 +1803,248 @@ function renderFeed(){
 }
 
 function renderLiveGate(){$("liveGateMsg").textContent="लाइव चैट सक्रिय है।";}
-function renderChannelView(){const box=$("channelView"),u=auth.currentUser,targetUid=viewTargetUid||u?.uid;if(!targetUid)return go("you");const p=profiles[targetUid]||{},myPosts=posts.filter(x=>x.uid===targetUid);box.innerHTML=`<div class="you-top"><button class="ep-ico" id="chBackBtn">←</button><b>${p.name||'चैनल'}</b></div><div class="ch-head"><img src="${p.photo||'logo.png'}" onerror="this.src='logo.png'"/><div><h2>${p.name||'चैनल'}</h2><small>${p.handle||'@creator'}</small></div></div><div class="feed-grid">${myPosts.map(pt=>`<div class="v-card"><div class="v-thumb">${thumbHTML(pt)}</div><div class="v-info"><div class="v-title">${pt.title||''}</div></div></div>`).join("")}</div>`;$("chBackBtn").onclick=()=>go("you");}
+function renderChannelView(){
+  const box=$("channelView"),u=auth.currentUser,targetUid=viewTargetUid||u?.uid;if(!targetUid)return go("you");
+  const isMyChannel=Boolean(u&&targetUid===u.uid),p=profiles[targetUid]||{},fol=Array.isArray(p.followers)?p.followers.length:0,myPosts=posts.filter(x=>x.uid===targetUid);
+  const tabPosts=chTab==="all"?myPosts:myPosts.filter(x=>chTab==="community"?(x.category==="community"||x.category==="text"):x.category===chTab);
+  const isFol=Boolean(u&&Array.isArray(p.followers)&&p.followers.includes(u.uid));
+  box.innerHTML=`<div class="you-top"><button class="ep-ico" id="chBackBtn">←</button><b style="flex:1">${p.name||'चैनल'}</b></div><div class="ch-banner"><img src="${p.banner||'logo.png'}" alt=""/></div><div class="ch-head"><img src="${p.photo||'logo.png'}" onerror="this.src='logo.png'"/><div style="flex:1"><h2>${p.name||'चैनल'}</h2><div style="color:#aaa;font-size:.82rem;">${p.handle||'@creator'} • ${fmtCount(fol)} सदस्य • ${myPosts.length} अपलोड</div></div></div><div class="ch-bio" id="chAboutTrigger">${(p.description||'चैनल पर आपका स्वागत है।').slice(0,95)} <span class="ch-more">...और देखें</span></div><div class="you-btns">${isMyChannel?`<button class="btn-pill-dark" id="chStatsBtn">📊 आंकड़े</button><button class="btn-pill-light" id="chGoEditBtn">✏️ प्रोफ़ाइल बदलें</button>`:`<button class="btn-pill-light" id="chSubOtherBtn">${isFol?'सदस्य ✓':'सदस्य बनें'}</button>`}</div><div class="ch-tabs"><button class="ch-tab ${chTab==='all'?'active':''}" data-ct="all">होम पेज</button><button class="ch-tab ${chTab==='long'?'active':''}" data-ct="long">वीडियो</button><button class="ch-tab ${chTab==='short'?'active':''}" data-ct="short">बी क्लिप</button><button class="ch-tab ${chTab==='community'?'active':''}" data-ct="community">पोस्ट</button></div><div class="feed-grid">${tabPosts.map(pt=>`<div class="v-card"><div class="v-thumb">${thumbHTML(pt)}</div><div class="v-info"><div class="v-title">${pt.title||''}</div></div></div>`).join("")}</div>`;
+  $("chBackBtn").onclick=()=>go("you");
+  $("chAboutTrigger").onclick=()=>go("about");
+  if($("chStatsBtn"))$("chStatsBtn").onclick=()=>go("analytics");
+  if($("chGoEditBtn"))$("chGoEditBtn").onclick=()=>go("editProfile");
+  if($("chSubOtherBtn"))$("chSubOtherBtn").onclick=async()=>{if(!u){$("loginModal").style.display="flex";return;}await updateDoc(doc(db,"profiles",targetUid),{followers:isFol?arrayRemove(u.uid):arrayUnion(u.uid)});};
+  box.querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>{chTab=b.dataset.ct;renderChannelView();});
+}
 function renderAnalyticsView(){go("studio");}
 function renderAboutView(){go("channel");}
-function renderEditProfile(){const box=$("editProfileView"),u=auth.currentUser;if(!u)return go("you");const p=profiles[u.uid]||{};box.innerHTML=`<div class="you-top"><button class="ep-ico" id="epBackBtn">←</button><b>प्रोफ़ाइल बदलें</b></div><div class="ep-banner"><div class="ep-avatar"><img src="${p.photo||u.photoURL||'logo.png'}" onerror="this.src='logo.png'"/></div></div><div style="padding:14px;"><button class="btn-p" id="epDoneBtn">सेव</button></div>`;$("epBackBtn").onclick=()=>go("channel");$("epDoneBtn").onclick=()=>go("channel");}
-
-function renderStudio(){
-  const box=$("studioView"),u=auth.currentUser;if(!u)return go("you");updateBottomBars("studio");
-  const p=profiles[u.uid]||{},fol=(p.followers||[]).length,myPostsList=posts.filter(x=>x.uid===u.uid),myPosts=myPostsList.length;
-  const wh=Number(p.watchHours||0),sViews=Number(p.shortViews||0),earn=Number(p.earningsINR||0);
-  const eligible=fol>=1500&&myPosts>=5&&(wh>=4500||sViews>=5000000);
-  const isMonetized=Boolean(p.monetized===true && p.monetizeCode && p.monetizeCode===p.monetizeApprovedCode);
-  const hasApplied=Boolean(p.monetizeApplied===true && !isMonetized);
-  const pay=p.payoutDetails||{};
-
-  let bodyHTML="";
-  if(studioTab==="earn"){
-    let paymentHTML = isMonetized ? `
-      <div style="margin-top:14px;border-top:1px solid #333;padding-top:12px;">
-        <h4 style="color:#81c784;">✅ मोनेटाइजेशन चालू • पेमेंट सेटिंग्स</h4>
-        <label class="lbl">1. बैंक का नाम</label><select id="payBankName"><option value="">बैंक चुनें...</option>${INDIAN_BANKS.map(b=>`<option value="${b}" ${pay.bankName===b?'selected':''}>${b}</option>`).join("")}</select>
-        <label class="lbl">IFSC कोड</label><input type="text" id="payIfsc" value="${pay.ifsc||''}"/>
-        <label class="lbl">खाता नंबर</label><input type="text" id="payAccNo" value="${pay.accNo||''}"/>
-        <label class="lbl">खाताधारक नाम</label><input type="text" id="payHolder" value="${pay.holderName||''}"/>
-        <label class="lbl">2. UPI ID</label><input type="text" id="payUpi" value="${pay.upi||''}"/>
-        <label class="lbl">3. USDT नेटवर्क</label><select id="payUsdtNet"><option value="TRC20" ${pay.usdtNet==='TRC20'?'selected':''}>TRC20</option><option value="BEP20" ${pay.usdtNet==='BEP20'?'selected':''}>BEP20</option></select>
-        <label class="lbl">USDT वॉलेट एड्रेस</label><input type="text" id="payUsdtAddr" value="${pay.usdtAddr||''}"/>
-        <button class="btn-p" id="savePayoutBtn">💾 पेमेंट सेव करें</button>
-      </div>` : `<div style="margin-top:14px;padding:14px;background:#141414;border:1px solid #333;border-radius:10px;text-align:center;">🔒 ${hasApplied?`आवेदन भेजा गया (कोड: <b>${p.monetizeCode}</b>)`:'मोनेटाइजेशन मंज़ूर होने के बाद पेमेंट सेटिंग्स यहां खुलेंगी।'}</div>`;
-    bodyHTML=`<h3>ज़रूरी शर्तें</h3><div class="plbl"><span>${fol} सदस्य</span><span>1,500</span></div><div class="plbl"><span>${myPosts} वीडियो</span><span>5</span></div>${paymentHTML}<button class="btn-p" id="applyNowBtn" ${eligible&&!isMonetized&&!hasApplied?'':'style="background:#444;"'}>${isMonetized?'✅ चालू':(hasApplied?'⏳ जांच में':'अभी आवेदन करें')}</button>`;
-  }else{
-    bodyHTML=`<h3>Studio (${studioTab})</h3><div class="st-grid"><div class="st-box"><b>${fol}</b><small>सदस्य</small></div><div class="st-box"><b>${myPosts}</b><small>वीडियो</small></div><div class="st-box"><b>₹${earn}</b><small>कमाई</small></div></div>`;
-  }
-  box.innerHTML=`<div class="you-top"><button class="ep-ico" id="stBackBtn">←</button><b>▶️ Studio</b></div><div class="you-card" style="margin-bottom:76px;">${bodyHTML}</div>`;
-  $("stBackBtn").onclick=()=>go("you");
-  if($("applyNowBtn"))$("applyNowBtn").onclick=async()=>{if(p.monetizeApplied)return showToast("आवेदन पहले ही हो चुका है।");const code=`BP-${Math.floor(1000+Math.random()*9000)}-${Math.random().toString(36).substring(2,4).toUpperCase()}`;await updateDoc(doc(db,"profiles",u.uid),{monetizeApplied:true,monetizeCode:code,monetizeAppliedAt:serverTimestamp()});showToast(`✅ कोड: ${code}`);};
-  if($("savePayoutBtn"))$("savePayoutBtn").onclick=async()=>{await updateDoc(doc(db,"profiles",u.uid),{payoutDetails:{bankName:$("payBankName").value,ifsc:$("payIfsc").value,accNo:$("payAccNo").value,holderName:$("payHolder").value,upi:$("payUpi").value,usdtNet:$("payUsdtNet").value,usdtAddr:$("payUsdtAddr").value}});showToast("✅ सेव हो गया!");};
+function renderEditProfile(){
+  const box=$("editProfileView"),u=auth.currentUser;if(!u)return go("you");
+  const p=profiles[u.uid]||{};
+  box.innerHTML=`<div class="you-top"><button class="ep-ico" id="epBackBtn">←</button><b>चैनल की प्रोफ़ाइल में बदलाव करें</b></div><div class="ep-banner"><img class="bg" src="${p.banner||'logo.png'}" alt=""/><div class="ep-avatar"><img src="${p.photo||u.photoURL||'logo.png'}" onerror="this.src='logo.png'"/></div></div><div style="padding:14px;"><button class="btn-p" id="epDoneBtn">सेव करके चैनल देखें</button></div>`;
+  $("epBackBtn").onclick=()=>go("channel");$("epDoneBtn").onclick=()=>go("channel");
 }
 
+// ===== क्रिएटर स्टूडियो (सभी पुरानी शर्तें, नीली प्रोग्रेस बार, 4,500 घंटे, 50 लाख व्यू व पेमेंट सेटिंग्स — कुछ भी नहीं हटाया गया) =====
+function renderStudio(){
+  const box=$("studioView"),u=auth.currentUser;if(!u){go("you");return;}
+  updateBottomBars("studio");
+  const p=profiles[u.uid]||{},fol=Array.isArray(p.followers)?p.followers.length:0,myPostsList=posts.filter(x=>x.uid===u.uid),myPosts=myPostsList.length;
+  const totalLikes=myPostsList.reduce((sum,pt)=>sum+(Array.isArray(pt.likes)?pt.likes.length:0),0),totalViews=myPostsList.reduce((sum,pt)=>sum+Number(pt.views||0),0);
+  const totalComments=myPostsList.reduce((sum,pt)=>sum+Number(pt.commentsCount||0),0),totalShares=myPostsList.reduce((sum,pt)=>sum+Number(pt.shares||0),0);
+  const wh=Number(p.watchHours||0),sViews=Number(p.shortViews||0),earn=Number(p.earningsINR||0);
+
+  let bodyHTML="";
+  if(studioTab==="dash"){
+    const latest=myPostsList[0];
+    bodyHTML=`
+      <h3 style="margin-bottom:6px;">डैशबोर्ड</h3>
+      <div class="st-grid"><div class="st-box"><b>${fol}</b><small>कुल सदस्य</small></div><div class="st-box"><b>${fmtCount(totalViews)}</b><small>कुल व्यूज़</small></div><div class="st-box"><b>${totalLikes}</b><small>कुल लाइक</small></div></div>
+      <div style="margin-top:14px;background:#121212;border:1px solid #262626;border-radius:10px;padding:12px;">
+        <div style="font-size:.82rem;color:#ffd54f;font-weight:700;margin-bottom:6px;">ताज़ा अपलोड</div>
+        ${latest ? `<div style="font-weight:700;font-size:.94rem;">${latest.title||latest.text||'पोस्ट'}</div><div style="font-size:.76rem;color:#aaa;margin-top:4px;">👁️ ${fmtCount(latest.views||0)} • ❤️ ${(latest.likes||[]).length}</div>` : `<div style="font-size:.84rem;color:#aaa;">अभी कोई वीडियो या बी क्लिप अपलोड नहीं है।</div>`}
+      </div>
+      <button class="btn-p" id="stOpenVclipHubBtn">⚡ VClip / AI Create हब खोलें</button>
+      <button class="btn-pill-dark" id="stUploadBtn" style="width:100%;margin-top:8px;">+ नया वीडियो / बी क्लिप डालें</button>`;
+  }else if(studioTab==="cont"){
+    bodyHTML=`
+      <h3 style="margin-bottom:6px;">कॉन्टेंट (${myPosts})</h3>
+      ${myPostsList.length ? myPostsList.map(pt=>`<div class="st-list-item"><img src="${pt.photoData||pt.thumbData||'logo.png'}" onerror="this.src='logo.png'"/><div style="flex:1;min-width:0;"><div style="font-size:.86rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pt.title||pt.text||'पोस्ट'}</div><div style="font-size:.74rem;color:#aaa;margin-top:2px;">👁️ ${fmtCount(pt.views||0)} • ❤️ ${(pt.likes||[]).length}</div></div><button class="del-btn" data-del="${pt.id}" title="डिलीट करें">🗑️</button></div>`).join("") : `<div class="notice">अभी कोई कॉन्टेंट अपलोड नहीं किया गया है।</div>`}
+      <button class="btn-p" id="stUploadBtn">+ नया अपलोड करें</button>`;
+  }else if(studioTab==="ana"){
+    bodyHTML=`
+      <h3 style="margin-bottom:4px;">📊 Analytics</h3>
+      <div style="font-size:.8rem;color:#aaa;margin-bottom:12px;">अब तक का कुल डेटा</div>
+      <div class="ana-metrics">
+        <div class="ana-m-item"><span class="ana-m-ico">👁️</span><div class="ana-m-val">${fmtCount(totalViews)}</div><div class="ana-m-lbl">व्यू</div></div>
+        <div class="ana-m-item"><span class="ana-m-ico">👍</span><div class="ana-m-val">${fmtCount(totalLikes)}</div><div class="ana-m-lbl">पसंद</div></div>
+        <div class="ana-m-item"><span class="ana-m-ico">💬</span><div class="ana-m-val">${fmtCount(totalComments)}</div><div class="ana-m-lbl">टिप्पणियां</div></div>
+        <div class="ana-m-item"><span class="ana-m-ico">↗️</span><div class="ana-m-val">${fmtCount(totalShares)}</div><div class="ana-m-lbl">शेयर</div></div>
+      </div>
+      <div class="st-box" style="margin-top:8px;"><b>${fol.toLocaleString("en-IN")}</b><small>कुल सदस्य</small></div>`;
+  }else if(studioTab==="comm"){
+    const commPosts=myPostsList.filter(pt=>pt.category==="community"||pt.category==="text");
+    bodyHTML=`
+      <h3 style="margin-bottom:6px;">कम्युनिटी</h3>
+      ${commPosts.length ? commPosts.map(pt=>`<div class="st-list-item"><div style="flex:1;"><div style="font-size:.86rem;font-weight:700;">${pt.title||'कम्युनिटी पोस्ट'}</div><div style="font-size:.76rem;color:#bbb;margin-top:2px;">${pt.text||''}</div></div><button class="del-btn" data-del="${pt.id}">🗑️</button></div>`).join("") : `<div class="notice" style="padding:14px;">अभी कोई कम्युनिटी पोस्ट नहीं है।</div>`}
+      <button class="btn-p" id="stOpenChatBtn">💬 लाइव चैट खोलें</button>`;
+  }else if(studioTab==="support"){
+    bodyHTML=`
+      <h3 style="margin-bottom:4px;">🆘 AI सपोर्ट हेल्पलाइन</h3>
+      <p style="font-size:.78rem;color:#aaa;margin-bottom:8px;">अपनी समस्या या नई डिमांड लिखें और साथ में <b>स्क्रीनशॉट</b> भी जोड़ें।</p>
+      <div class="ai-chat-area" id="supChatArea" style="max-height:200px;"><div class="ai-msg bot">नमस्ते ${p.name||'दोस्त'}! भारत प्रचारक सपोर्ट में आपका स्वागत है। आपको किस चीज़ में मदद चाहिए?</div></div>
+      <div id="supSSPreviewBox"></div>
+      <div class="row" style="margin-bottom:8px;"><button class="btn-pill-dark" id="supAttachSSBtn" style="flex:0;white-space:nowrap;padding:8px 12px;">📷 स्क्रीनशॉट जोड़ें</button><input type="text" id="supMsgIn" placeholder="समस्या या डिमांड लिखें..." style="margin-top:0;flex:1;"/></div>
+      <button class="btn-p" id="supSendBtn" style="margin-top:0;">सपोर्ट टीम को भेजें</button>`;
+  }else{
+    const fPct=Math.min(100,Math.round((fol/1500)*100)),vPct=Math.min(100,Math.round((myPosts/5)*100)),wPct=Math.min(100,Math.round((wh/4500)*100)),sPct=Math.min(100,Math.round((sViews/5000000)*100));
+    const eligible = fol>=1500 && myPosts>=5 && (wh>=4500 || sViews>=5000000);
+    const isMonetized = Boolean(p.monetized === true && p.monetizeCode && p.monetizeApprovedCode && p.monetizeCode === p.monetizeApprovedCode);
+    const hasApplied = Boolean(p.monetizeApplied === true && !isMonetized);
+    const pay = p.payoutDetails || {};
+
+    let paymentSectionHTML = "";
+    if(isMonetized){
+      paymentSectionHTML = `
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #333;">
+        <h4 style="color:#81c784;margin-bottom:4px;">✅ मोनेटाइजेशन चालू • पेमेंट / विड्रॉल सेटिंग्स</h4>
+        <div style="font-size:.74rem;color:#aaa;margin-bottom:6px;">अप्रूवल कोड: <b style="color:#ffd54f;">${p.monetizeApprovedCode}</b></div>
+        <div style="font-size:.78rem;color:#81c784;margin-bottom:8px;">उपलब्ध बैलेंस: <b>₹${earn.toLocaleString('en-IN')}</b> ${pay.bankVerified?'• ✅ बैंक वेरीफाइड':''}</div>
+
+        <label class="lbl">1. बैंक का नाम (प्रमुख व ग्रामीण बैंक)</label>
+        <select id="payBankName">
+          <option value="">बैंक चुनें...</option>
+          ${INDIAN_BANKS.map(b=>`<option value="${b}" ${pay.bankName===b?'selected':''}>${b}</option>`).join("")}
+        </select>
+        <label class="lbl">IFSC कोड</label>
+        <input type="text" id="payIfsc" placeholder="जैसे: SBIN0001234" value="${pay.ifsc||''}"/>
+        <label class="lbl">बैंक खाता नंबर</label>
+        <input type="text" id="payAccNo" placeholder="खाता नंबर लिखें" value="${pay.accNo||''}"/>
+        <label class="lbl">खाताधारक / ओनर का नाम</label>
+        <input type="text" id="payHolder" placeholder="पूरा नाम (बैंक के अनुसार)" value="${pay.holderName||''}"/>
+
+        <label class="lbl" style="margin-top:14px;">2. UPI ID (ऊपर के उसी बैंक खाते से जुड़ी हो)</label>
+        <input type="text" id="payUpi" placeholder="example@upi" value="${pay.upi||''}"/>
+
+        <label class="lbl" style="margin-top:14px;">3. USDT वॉलेट नेटवर्क (दोनों ऑप्शन)</label>
+        <select id="payUsdtNet">
+          <option value="TRC20" ${pay.usdtNet==='TRC20'?'selected':''}>TRC20 (Tron नेटवर्क)</option>
+          <option value="BEP20" ${pay.usdtNet==='BEP20'?'selected':''}>BEP20 (BNB Smart Chain नेटवर्क)</option>
+        </select>
+        <label class="lbl">USDT वॉलेट एड्रेस</label>
+        <input type="text" id="payUsdtAddr" placeholder="USDT एड्रेस पेस्ट करें" value="${pay.usdtAddr||''}"/>
+
+        <button class="btn-pill-dark" id="savePayoutBtn" style="width:100%;margin-top:12px;">💾 पेमेंट डिटेल सेव करें</button>
+        <button class="btn-p" id="reqWithdrawBtn" style="margin-top:8px;">💰 विड्रॉल रिक्वेस्ट भेजें</button>
+      </div>`;
+    } else if(hasApplied) {
+      paymentSectionHTML = `
+      <div style="margin-top:16px;padding:14px;background:#1d180c;border:1px solid #ffab40;border-radius:10px;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:6px;">⏳</div>
+        <div style="font-size:.86rem;color:#ffd54f;font-weight:700;">आपका आवेदन ओनर के पास जा चुका है!</div>
+        <div style="font-size:.76rem;color:#ccc;margin-top:4px;">आपका यूनिक ट्रैकिंग कोड: <b style="color:#fff;">${p.monetizeCode}</b></div>
+        <div style="font-size:.74rem;color:#aaa;margin-top:4px;">ओनर द्वारा इसी कोड को Approve करते ही बैंक, UPI और USDT की सेटिंग्स अपने-आप खुल जाएंगी।</div>
+      </div>`;
+    } else {
+      paymentSectionHTML = `
+      <div style="margin-top:16px;padding:14px;background:#141414;border:1px solid #333;border-radius:10px;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:6px;">🔒</div>
+        <div style="font-size:.86rem;color:#ffd54f;font-weight:700;">मोनेटाइजेशन मंज़ूर होने के बाद पेमेंट सेटिंग्स यहां खुलेंगी।</div>
+        <div style="font-size:.76rem;color:#aaa;margin-top:4px;">शर्तें पूरी होने पर आवेदन करें। केवल आपके चैनल का रैंडम कोड अप्रूव होने पर ही यह खुलेगा।</div>
+      </div>`;
+    }
+
+    bodyHTML=`
+      <h3 style="margin-bottom:8px;">ज़रूरी शर्तें</h3>
+      <div class="plbl"><span>${fol} सदस्य</span><span>1,500</span></div><div class="pbg"><div class="pfill" style="width:${fPct}%"></div></div>
+      <div class="plbl"><span>${myPosts} वीडियो अपलोड किया गया</span><span>5</span></div><div class="psub">पिछले 90 दिनों में</div><div class="pbg"><div class="pfill" style="width:${vPct}%"></div></div>
+      <div style="text-align:center;color:#aaa;font-size:.78rem;margin:14px 0 4px;">इनमें से कोई एक शर्त पूरी होनी चाहिए</div>
+      <div class="plbl"><span>देखने का मान्य घंटा ${wh}</span><span>4,500</span></div><div class="pbg"><div class="pfill" style="width:${wPct}%"></div></div>
+      <div class="plbl"><span>बी क्लिप को मिला मान्य व्यू ${sViews.toLocaleString('en-IN')}</span><span>50 लाख</span></div><div class="pbg"><div class="pfill" style="width:${sPct}%"></div></div>
+
+      ${paymentSectionHTML}
+
+      <h4 style="margin-top:16px;margin-bottom:8px;">अगले चरण</h4>
+      <button class="btn-p" id="applyNowBtn" ${eligible && !isMonetized && !hasApplied?'':'style="background:#444;color:#aaa;"'}>
+        ${isMonetized ? '✅ मोनेटाइजेशन चालू है' : (hasApplied ? '⏳ आवेदन जांच में है' : 'अभी आवेदन करें')}
+      </button>`;
+  }
+
+  box.innerHTML=`
+    <div class="you-top"><button class="ep-ico" id="stBackBtn">←</button><b style="flex:1;font-size:1.05rem;">▶️ Studio</b></div>
+    <div class="you-card" style="margin-bottom:76px;">${bodyHTML}</div>`;
+
+  $("stBackBtn").onclick=()=>go("you");
+  box.querySelectorAll("[data-del]").forEach(btn=>{btn.onclick=async()=>{try{await deleteDoc(doc(db,"posts",btn.dataset.del));showToast("✅ पोस्ट डिलीट हो गई!");}catch(err){showToast("डिलीट नहीं हो पाया।");}};});
+  if($("stOpenVclipHubBtn"))$("stOpenVclipHubBtn").onclick=openBclipCreateHub;
+  if($("stUploadBtn"))$("stUploadBtn").onclick=openPlusMenu;
+  if($("stOpenChatBtn"))$("stOpenChatBtn").onclick=()=>go("live");
+
+  if($("applyNowBtn")){
+    $("applyNowBtn").onclick=async()=>{
+      if(p.monetized === true && p.monetizeCode === p.monetizeApprovedCode) return showToast("✅ आपका मोनेटाइजेशन पहले से चालू है।");
+      if(p.monetizeApplied === true) return showToast("⏳ आपका आवेदन पहले ही जा चुका है। कोड: " + (p.monetizeCode||""));
+      if(!(fol>=1500&&myPosts>=5&&(wh>=4500||sViews>=5000000))){
+        showToast("अभी सभी ज़रूरी शर्तें पूरी नहीं हुई हैं।");
+        return;
+      }
+      const randNum = Math.floor(1000 + Math.random()*9000);
+      const randChar = Math.random().toString(36).substring(2,4).toUpperCase();
+      const uniqueCode = `BP-${randNum}-${randChar}`;
+      try{
+        await updateDoc(doc(db,"profiles",u.uid),{
+          monetizeApplied: true,
+          monetizeCode: uniqueCode,
+          monetizeAppliedAt: serverTimestamp()
+        });
+        showToast(`✅ आवेदन भेज दिया गया! आपका कोड: ${uniqueCode}`);
+      }catch(_){showToast("आवेदन भेजने में दिक्कत आई।");}
+    };
+  }
+
+  if($("savePayoutBtn")){
+    $("savePayoutBtn").onclick=async()=>{
+      const bankName=$("payBankName").value.trim(),ifsc=$("payIfsc").value.trim(),accNo=$("payAccNo").value.trim(),holderName=$("payHolder").value.trim();
+      const upi=$("payUpi").value.trim(),usdtNet=$("payUsdtNet").value,usdtAddr=$("payUsdtAddr").value.trim();
+      if(!bankName && !usdtAddr) return showToast("कृपया बैंक खाता या USDT वॉलेट डिटेल भरें।");
+      try{
+        await updateDoc(doc(db,"profiles",u.uid),{payoutDetails:{bankName,ifsc,accNo,holderName,upi,usdtNet,usdtAddr,bankVerified:false,updatedAt:new Date().toISOString()}});
+        showToast("✅ पेमेंट सेटिंग्स सुरक्षित सेव हो गईं!");
+      }catch(_){showToast("सेव नहीं हो पाया।");}
+    };
+  }
+  if($("reqWithdrawBtn")){
+    $("reqWithdrawBtn").onclick=async()=>{
+      const pay = (profiles[u.uid]||{}).payoutDetails || {};
+      if(!pay.bankName && !pay.usdtAddr) return showToast("पहले ऊपर अपनी बैंक या USDT डिटेल सेव करें।");
+      try{
+        await addDoc(collection(db,"payout_requests"),{
+          uid:u.uid,authorName:p.name||u.displayName||"क्रिएटर",amountINR:earn,
+          method:pay.bankName?`Bank (${pay.bankName})`:`USDT (${pay.usdtNet})`,
+          details:pay.bankName?`${pay.accNo} | ${pay.ifsc} | ${pay.holderName}`:`${pay.usdtAddr}`,
+          upi:pay.upi||"",status:"pending",createdAt:serverTimestamp()
+        });
+        showToast("✅ विड्रॉल रिक्वेस्ट ओनर एडमिन पैनल में भेज दी गई!");
+      }catch(_){showToast("रिक्वेस्ट नहीं भेजी जा सकी।");}
+    };
+  }
+
+  if($("supAttachSSBtn")){
+    $("supAttachSSBtn").onclick=()=>{$("supportSSIn").value="";$("supportSSIn").click();};
+    $("supportSSIn").onchange=e=>{
+      const f=e.target.files[0];if(!f)return;const r=new FileReader();
+      r.onload=ev=>{const im=new Image();im.onload=()=>{
+        const cv=document.createElement("canvas"),sc=Math.min(1,700/im.width);cv.width=im.width*sc;cv.height=im.height*sc;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+        supportSSData=cv.toDataURL("image/jpeg",.72);$("supSSPreviewBox").innerHTML=`<img src="${supportSSData}" class="ss-preview"/>`;
+      };im.src=ev.target.result;};r.readAsDataURL(f);
+    };
+    $("supSendBtn").onclick=async()=>{
+      const msg = $("supMsgIn").value.trim();if(!msg && !supportSSData) return showToast("कृपया समस्या लिखें या स्क्रीनशॉट जोड़ें।");
+      const btn=$("supSendBtn");btn.disabled=true;btn.textContent="भेजा जा रहा है...";
+      try{
+        await addDoc(collection(db,"support_tickets"),{uid:u.uid,authorName:p.name||u.displayName||"यूज़र",authorHandle:p.handle||"",message:msg||"(स्क्रीनशॉट भेजा गया)",screenshot:supportSSData||"",status:"open",createdAt:serverTimestamp()});
+        const ca = $("supChatArea");const ub = document.createElement("div");ub.className="ai-msg user";ub.textContent=msg||"📷 स्क्रीनशॉट भेजा";ca.appendChild(ub);
+        const bb = document.createElement("div");bb.className="ai-msg bot";bb.textContent="✅ धन्यवाद! आपका संदेश और स्क्रीनशॉट एडमिन टीम तक पहुँच गया है।";ca.appendChild(bb);
+        ca.scrollTop=ca.scrollHeight;$("supMsgIn").value="";supportSSData="";$("supSSPreviewBox").innerHTML="";
+      }catch(err){showToast("सपोर्ट भेजने में दिक्कत आई।");}
+      finally{btn.disabled=false;btn.textContent="सपोर्ट टीम को भेजें";}
+    };
+  }
+}
+
+// ===== "आप" पेज (+ निजी "👑 ओनर ऐप" पैनल) =====
 function renderYou(){
   const box=$("youView"),u=auth.currentUser;
-  if(!u){box.innerHTML=`<div class="you-top"><button class="acct-btn" id="openAccBtn">खाते ▾</button></div><div class="you-card" style="text-align:center;"><h3>गुप्त मोड</h3><button class="btn-p" id="youLoginBtn">लॉगिन करें</button></div>`;$("openAccBtn").onclick=openAccountMenu;$("youLoginBtn").onclick=()=>$("loginModal").style.display="flex";return;}
-  const p=profiles[u.uid]||{},isOwner=(u.email||"").toLowerCase()===OWNER_EMAIL.toLowerCase();
+  if(!u){
+    box.innerHTML=`<div class="you-top"><button class="acct-btn" id="openAccBtn">खाते ▾</button></div><div class="you-card" style="text-align:center;"><h3>गुप्त मोड</h3><button class="btn-p" id="youLoginBtn">लॉगिन करें</button></div>`;
+    $("openAccBtn").onclick=openAccountMenu;$("youLoginBtn").onclick=()=>$("loginModal").style.display="flex";return;
+  }
+  const p=profiles[u.uid]||{},fol=Array.isArray(p.followers)?p.followers.length:0,earn=Number(p.earningsINR||0),myPosts=posts.filter(x=>x.uid===u.uid).length;
+  const isOwner=(u.email||"").toLowerCase()===OWNER_EMAIL.toLowerCase();
 
   let adminHTML="";
   if(isOwner){
+    const totalUsers=Object.keys(profiles).length,totalChannels=Object.values(profiles).filter(x=>x.channelCreated).length,totalPosts=posts.length;
     const adsHTML = adsList.map(ad=>`
       <div style="background:#121212;border:1px solid #333;border-radius:8px;padding:8px;margin-top:6px;font-size:.78rem;display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <div><b>${ad.title||'विज्ञापन'}</b> • <span style="color:${ad.active!==false?'#81c784':'#aaa'};">${ad.active!==false?'चालू':'बंद'}</span> ${ad.days?`• ${ad.days} दिन`:''}</div>
@@ -1815,18 +2054,22 @@ function renderYou(){
         </div>
       </div>`).join("");
 
+    const ticketsHTML = supportTickets.slice(0,10).map(t=>`<div style="background:#121212;border:1px solid #333;border-radius:10px;padding:10px;margin-top:8px;"><div style="font-size:.8rem;color:#ffd54f;font-weight:700;">${t.authorName||'यूज़र'} ${t.authorHandle||''} • ${fmtDate(t.createdAt)}</div><div style="font-size:.84rem;color:#fff;margin-top:4px;">${t.message||''}</div>${t.screenshot?`<img src="${t.screenshot}" class="ss-preview"/>`:""}</div>`).join("");
+    const repHTML = reportsList.slice(0,5).map(r=>`<div style="background:#241212;border:1px solid #5c2a2a;border-radius:8px;padding:8px;margin-top:6px;font-size:.8rem;"><b>${r.postTitle}</b> — ${r.reason}</div>`).join("");
+    const payHTML = payoutsList.slice(0,8).map(pr=>`<div style="background:#121212;border:1px solid #333;border-radius:8px;padding:8px;margin-top:6px;font-size:.78rem;"><b>${pr.authorName}</b> • ₹${pr.amountINR||0} • ${pr.method}<div style="color:#aaa;">${pr.details}</div>${pr.status==='pending'?`<button class="btn-app" data-markpaid="${pr.id}" style="margin-top:6px;background:#2e7d32;color:#fff;border:none;">✅ भुगतान किया (Mark Paid)</button>`:`<span style="color:#81c784;font-weight:700;">✅ Paid</span>`}</div>`).join("");
+
     const channelsHTML = Object.entries(profiles).map(([uid,ch])=>{
       const isMon=Boolean(ch.monetized===true && ch.monetizeCode && ch.monetizeCode===ch.monetizeApprovedCode);
       const applied=Boolean(ch.monetizeApplied===true && !isMon);
       const cPay=ch.payoutDetails||{};
       return `
       <div style="background:#121212;border:1px solid ${isMon?'#2e7d32':(applied?'#ffab40':'#333')};border-radius:10px;padding:10px;margin-top:8px;font-size:.78rem;">
-        <div><b style="color:#ffd54f;">${ch.name||'चैनल'}</b> • UID: <small style="color:#aaa;">${uid}</small></div>
+        <div><b style="color:#ffd54f;">${ch.name||'चैनल'}</b> (${ch.handle||'@user'}) • UID: <small style="color:#aaa;">${uid}</small></div>
         <div style="margin-top:3px;">
           ${isMon ? `<span style="color:#81c784;font-weight:700;">✅ मोनेटाइज (पैसा भेजना है: ₹${ch.earningsINR||0})</span>` : `<span style="color:#aaa;font-weight:700;">🔒 नॉन-मोनेटाइज (पैसा नहीं भेजना है — पूरी कमाई ओनर की)</span>`}
         </div>
         ${ch.monetizeCode?`<div style="color:#ffd54f;margin-top:2px;">🔑 कोड: <b>${ch.monetizeCode}</b></div>`:''}
-        ${(cPay.bankName||cPay.upi||cPay.usdtAddr)?`<div style="color:#ddd;margin-top:4px;">🏦 ${cPay.bankName||''} ${cPay.accNo||''} • UPI: ${cPay.upi||''} • USDT: ${cPay.usdtAddr||''}</div>`:''}
+        ${(cPay.bankName||cPay.upi||cPay.usdtAddr)?`<div style="color:#ddd;margin-top:4px;">🏦 ${cPay.bankName||''} ${cPay.accNo||''} | IFSC: ${cPay.ifsc||''} • UPI: ${cPay.upi||''} • USDT: ${cPay.usdtAddr||''}</div>`:''}
         <button class="btn-app" data-togglemon="${uid}" data-curmon="${isMon}" data-mcode="${ch.monetizeCode||''}" style="margin-top:6px;background:${isMon?'#c62828':(applied?'#2e7d32':'#333')};color:#fff;border:none;">
           ${isMon?'🔒 मोनेटाइज बंद करें':(applied?'✅ इसी कोड से Approve करें':'🔒 आवेदन का इंतज़ार')}
         </button>
@@ -1835,9 +2078,17 @@ function renderYou(){
 
     adminHTML=`
       <div class="you-card" style="border-color:#ff6b00;background:#1d140c;">
-        <h4 style="color:#ffd54f;">👑 ओनर ऐप पैनल (कुल चैनल: ${Object.keys(profiles).length})</h4>
+        <h4 style="color:#ffd54f;margin-bottom:4px;">👑 ओनर ऐप / एडमिन पैनल (सिर्फ़ आपको दिखेगा)</h4>
+        <div class="st-grid"><div class="st-box"><b>${totalUsers}</b><small>कुल जुड़े लोग</small></div><div class="st-box"><b>${totalChannels}</b><small>कुल चैनल</small></div><div class="st-box"><b>${totalPosts}</b><small>कुल वीडियो/पोस्ट</small></div></div>
 
-        <div style="margin-top:12px;border-top:1px solid #442a15;padding-top:10px;">
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid #442a15;">
+          <b style="font-size:.86rem;color:#ffd54f;">📢 सभी को नया अपडेट नोटिफिकेशन भेजें</b>
+          <input type="text" id="adminNotifTitle" placeholder="शीर्षक (जैसे: नया अपडेट 2027)" style="margin-top:6px;"/>
+          <textarea id="adminNotifMsg" rows="2" placeholder="अपडेट का मैसेज लिखें..." style="margin-top:6px;"></textarea>
+          <button class="btn-p" id="adminSendNotifBtn" style="margin-top:8px;">🔔 सभी यूज़र्स को भेजें</button>
+        </div>
+
+        <div style="margin-top:14px;border-top:1px solid #442a15;padding-top:10px;">
           <b style="color:#ffd54f;">📣 नया विज्ञापन (गैलरी से फ़ोटो/वीडियो — लिंक वैकल्पिक)</b>
           <input type="text" id="adminAdTitle" placeholder="विज्ञापन टाइटल"/>
           <select id="adminAdType"><option value="video">वीडियो ऐड (गैलरी)</option><option value="poster">फ़ोटो / पोस्टर ऐड (गैलरी)</option></select>
@@ -1853,14 +2104,37 @@ function renderYou(){
           <b style="color:#ffd54f;">📋 सभी चैनल (UID, मोनेटाइज स्टेटस व पेमेंट हिसाब)</b>
           ${channelsHTML}
         </div>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid #442a15;">
+          <b style="font-size:.86rem;color:#81c784;">💰 Pending Payouts (${payoutsList.filter(x=>x.status==='pending').length})</b>
+          ${payHTML || `<div style="font-size:.8rem;color:#aaa;margin-top:4px;">कोई पेंडिंग पेआउट नहीं है।</div>`}
+        </div>
+
+        <div style="margin-top:12px;"><b style="font-size:.86rem;color:#ffab40;">📩 यूज़र सपोर्ट व डिमांड (${supportTickets.length})</b>${ticketsHTML || `<div style="font-size:.8rem;color:#aaa;margin-top:6px;">अभी कोई नया सपोर्ट मैसेज नहीं है।</div>`}</div>
+        <div style="margin-top:12px;"><b style="font-size:.86rem;color:#ff8a80;">🚨 रिपोर्ट (${reportsList.length})</b>${repHTML || `<div style="font-size:.8rem;color:#aaa;margin-top:4px;">कोई नई रिपोर्ट नहीं है।</div>`}</div>
       </div>`;
   }
 
-  box.innerHTML=`<div class="you-top"><button class="acct-btn" id="openAccBtn">खाते ▾</button></div><div class="you-head"><img src="${p.photo||u.photoURL||'logo.png'}" onerror="this.src='logo.png'"/><div><h2>${p.name||u.displayName||'खाता'}</h2><small>${u.email||''}</small></div></div><div class="you-btns"><button class="btn-pill-light" id="chViewBtn">चैनल देखें</button><button class="btn-pill-dark" id="openStudioBtn">Studio खोलें</button></div>${adminHTML}`;
+  box.innerHTML=`
+    <div class="you-top"><button class="acct-btn" id="openAccBtn">खाते ▾</button></div>
+    <div class="you-head"><img src="${p.photo||u.photoURL||'logo.png'}" onerror="this.src='logo.png'"/><div><h2>${p.name||u.displayName||'खाता'}</h2><small>${u.email||''}</small></div></div>
+    <div class="you-btns"><button class="btn-pill-light" id="chViewBtn">चैनल देखें</button><button class="btn-pill-dark" id="chEditBtn">प्रोफ़ाइल बदलें</button><button class="btn-pill-dark" id="openStudioBtn">Studio खोलें</button></div>
+    ${adminHTML}
+    <div class="you-card"><h4 style="margin-bottom:4px;">मेरा चैनल डैशबोर्ड</h4><div class="st-grid"><div class="st-box"><b>${fol}</b><small>सब्सक्राइबर</small></div><div class="st-box"><b>${myPosts}</b><small>अपलोड</small></div><div class="st-box"><b style="color:#81c784;">₹${earn.toLocaleString('en-IN')}</b><small>कमाई</small></div></div></div>`;
+
   $("openAccBtn").onclick=openAccountMenu;
   if($("chViewBtn"))$("chViewBtn").onclick=()=>{viewTargetUid=u.uid;go("channel");};
+  if($("chEditBtn"))$("chEditBtn").onclick=()=>go("editProfile");
   if($("openStudioBtn"))$("openStudioBtn").onclick=()=>{studioTab="earn";go("studio");};
 
+  if($("adminSendNotifBtn")){
+    $("adminSendNotifBtn").onclick=async()=>{
+      const title=$("adminNotifTitle").value.trim()||"नया ऐप अपडेट",message=$("adminNotifMsg").value.trim();
+      if(!message)return showToast("मैसेज लिखें।");
+      await addDoc(collection(db,"app_notifications"),{title,message,createdAt:serverTimestamp()});
+      $("adminNotifTitle").value="";$("adminNotifMsg").value="";showToast("✅ सभी यूज़र्स को भेज दिया गया!");
+    };
+  }
   if($("adminAddAdBtn")){
     $("adminAddAdBtn").onclick=async()=>{
       const title=$("adminAdTitle").value.trim()||"भारत प्रचारक विज्ञापन";
@@ -1882,6 +2156,7 @@ function renderYou(){
   }
   box.querySelectorAll("[data-togglead]").forEach(btn=>btn.onclick=async()=>{await updateDoc(doc(db,"ads",btn.dataset.togglead),{active:btn.dataset.adact!=="true"});showToast("अपडेट हो गया!");});
   box.querySelectorAll("[data-delad]").forEach(btn=>btn.onclick=async()=>{await deleteDoc(doc(db,"ads",btn.dataset.delad));showToast("✅ विज्ञापन हटा दिया गया!");});
+  box.querySelectorAll("[data-markpaid]").forEach(btn=>btn.onclick=async()=>{await updateDoc(doc(db,"payout_requests",btn.dataset.markpaid),{status:"paid"});showToast("✅ भुगतान मार्क हो गया!");});
   box.querySelectorAll("[data-togglemon]").forEach(btn=>btn.onclick=async()=>{const uid=btn.dataset.togglemon,cur=btn.dataset.curmon==="true",mcode=btn.dataset.mcode||"";if(!cur&&!mcode)return showToast("🔒 पहले आवेदन ज़रूरी है।");await updateDoc(doc(db,"profiles",uid),cur?{monetized:false,monetizeApprovedCode:""}:{monetized:true,monetizeApprovedCode:mcode});showToast(!cur?`✅ ${mcode} मोनेटाइज चालू!`:"🔒 मोनेटाइज बंद!");});
 }
 
